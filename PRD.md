@@ -1010,6 +1010,7 @@ Achievements are stored in localStorage as `pop_achievements` (JSON array of unl
 | `pop_highscores` | JSON array | All completed run records (max 50) |
 | `pop_save` | JSON object | Saved game state (full state snapshot for resume) |
 | `pop_achievements` | JSON array | Unlocked achievement IDs |
+| `pop_sideways` | "1" | Player chose "play sideways anyway" on a portrait phone (game turned 90° in CSS) |
 
 ### 12.6 towns.json — Array of 3 Town objects
 
@@ -1136,7 +1137,8 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 | `interview-screen.js` | ~659 | `start()` | Full interview flow: Q1→Q2→result. Typewriter dialogue system. Notesheet with tier-colored dots. Feedback system: tier borders, points badges, feedback lines. Portrait tint and body animation. Instant-perish handling (FIRED stamp). |
 | `publish-screen.js` | ~218 | `render()`, `showSleep()` | Headline selection (currently bypassed by main.js — auto-picks first headline). Sleep phase: deficit change display, mood text, continue button. Per-town date display. |
 | `results-screen.js` | ~358 | `render()` | Two-phase reveal. Phase 1: scoring breakdown with dot meters. Phase 2: side-by-side newspaper comparison (per-town mastheads), deficit update, boss sticky note fly-in. Staggered animations. |
-| `transition-screen.js` | ~144 | `show()` | Day header with day number, name, date, deficit color, mood text. 3-second auto-advance. Town-aware date display. |
+| `transition-screen.js` | ~148 | `show()` | Day header with day number, name, date, deficit color, mood text. 3-second auto-advance. Town-aware date display. Focusable: Enter continues. |
+| `a11y.js` | ~17 | `keyClickable()` | Makes a clickable non-button element keyboard-usable (tabindex, role=button, Enter/Space). Used for the title, lead cards and day transitions. |
 | `gameover-screen.js` | ~227 | `showPerished()`, `showSurvived()` | Both endings. Stats grid. Cold epilogue text. Perished: varies by days survived. Survived: varies by deficit severity. Town-advance callback for non-final towns. |
 | `components.js` | ~133 | `buildWeekStrip()`, `updateWeekStrip()`, `updateDeficitMeter()`, `updateClock()`, `updateWindowSky()`, `getDeficitColor()` | Persistent HUD updates. Deficit color interpolation (lerpColor between RGB values). Week strip day coloring. Clock phase mapping. |
 | `npc-sprites.js` | ~1202 | `renderSprite()` | 84 CSS pixel art NPC definitions. Each sprite = array of {x,y,w,h,cls,style} pixel blocks. Renders as absolutely-positioned divs inside a 120×160 container. Includes sprite-body wrapper for animations. |

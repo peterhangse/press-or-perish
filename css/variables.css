@@ -352,6 +352,19 @@ button {
   75% { transform: rotate(0deg); }
 }
 
+#rotate-anyway {
+  margin-top: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #2a1f12;
+  background: #e8dfc8;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
 /* Show rotate hint only on small portrait screens */
 @media (max-width: 640px) and (orientation: portrait) {
   #rotate-hint {
@@ -360,6 +373,9 @@ button {
   #game-wrapper {
     display: none;
   }
+  /* "Play sideways anyway": the game is turned 90° in CSS (see scaleCanvas) */
+  html.sideways #rotate-hint { display: none; }
+  html.sideways #game-wrapper { display: block; }
 }
 
 /* ============================================

@@ -34,9 +34,27 @@
   cursor: default;
 }
 
+/* Glow only — the title stays put so it is easy to click */
 @keyframes title-pulse {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+.start-hint {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--paper);
+  opacity: 0.7;
+  text-align: center;
+}
+
+[role="button"]:focus-visible,
+button:focus-visible,
+.start-title:focus-visible {
+  outline: 2px solid #f0c040;
+  outline-offset: 3px;
 }
 
 /* Container for everything below the title — hidden until title click */

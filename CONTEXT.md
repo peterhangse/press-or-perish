@@ -71,3 +71,14 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 - Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras (nu `v=14`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
+## Tillgänglighet och mobil (dec 2026)
+
+- Tangentbord: `js/ui/a11y.js` (`keyClickable`) gör titeln, leadkorten och
+  dagsövergångarna fokuserbara (Tab) och klickbara med Enter/mellanslag. Enter eller
+  mellanslag på startskärmen startar. Fokusring via `:focus-visible`.
+- Titeln pulserar bara i ljusstyrka (ingen skalning) och har en hjälprad under sig.
+- Stående mobil: vändningsuppmaningen har knappen "Play sideways anyway" som vrider
+  spelet 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd/höjd); valet sparas
+  i `pop_sideways`.
+- Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=15`.

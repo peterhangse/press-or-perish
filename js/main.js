@@ -3,6 +3,7 @@
  * Press or Perish · Roguelike Journalism Game
  */
 
+import { keyClickable } from './ui/a11y.js';
 import * as GameState from './engine/game-state.js';
 import * as DayGenerator from './engine/day-generator.js';
 import * as ScoringEngine from './engine/scoring-engine.js';
@@ -55,7 +56,14 @@ function getTownStories() {
 // — Init —
 async function boot() {
   // Scale canvas to fit browser — listen on visualViewport too for mobile
+  // "Play sideways anyway" on portrait phones (remembered)
+  try { if (localStorage.getItem('pop_sideways') === '1') document.documentElement.classList.add('sideways'); } catch (e) { /* private mode */ }
   scaleCanvas();
+  document.getElementById('rotate-anyway')?.addEventListener('click', () => {
+    document.documentElement.classList.add('sideways');
+    try { localStorage.setItem('pop_sideways', '1'); } catch (e) { /* private mode */ }
+    scaleCanvas();
+  });
   window.addEventListener('resize', scaleCanvas);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', scaleCanvas);
@@ -107,6 +115,17 @@ async function boot() {
   // Title logo-button: click to start music + reveal menu
   const titleEl = document.getElementById('start-title');
   const revealEl = document.getElementById('start-reveal');
+  keyClickable(titleEl, 'Press or Perish — start');
+  titleEl.focus({ preventScroll: true });
+  // Enter or Space anywhere on the start screen starts, as the hint says
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && !titleEl.classList.contains('settled')
+        && (document.activeElement === document.body || document.activeElement === titleEl)
+        && titleEl.offsetParent) {
+      e.preventDefault();
+      titleEl.click();
+    }
+  });
   titleEl.addEventListener('click', () => {
     if (titleEl.classList.contains('settled')) return;
     // Warm up SFX AudioContext on first gesture
@@ -116,8 +135,14 @@ async function boot() {
     AudioManager.play('title');
     // Settle title and reveal menu
     titleEl.classList.add('settled');
+    titleEl.removeAttribute('role');
+    titleEl.tabIndex = -1;
+    document.getElementById('start-hint')?.remove();
     setTimeout(() => {
       revealEl.classList.add('visible');
+      document.getElementById('btn-continue')?.offsetParent
+        ? document.getElementById('btn-continue').focus({ preventScroll: true })
+        : document.getElementById('btn-new-run')?.focus({ preventScroll: true });
       if (muteBtn) muteBtn.style.display = '';
       AchievementsUI.showButton();
       // Show dev buttons
@@ -160,8 +185,12 @@ async function boot() {
 function scaleCanvas() {
   const wrapper = document.getElementById('game-wrapper');
   const hudH = 34;
-  const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  let vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+  let vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  // Portrait phone where the player chose "play sideways anyway": lay the game
+  // out for the long side and turn it 90° (clicks follow CSS transforms).
+  const sideways = document.documentElement.classList.contains('sideways') && vh > vw && vw <= 640;
+  if (sideways) [vw, vh] = [vh, vw];
 
   const totalH = 360 + hudH;
 
@@ -178,7 +207,7 @@ function scaleCanvas() {
 
   // Update the CSS custom property — everything keyed to --canvas-w adapts
   document.documentElement.style.setProperty('--canvas-w', newW + 'px');
-  wrapper.style.transform = `translate(-50%, -50%) scale(${s})`;
+  wrapper.style.transform = `translate(-50%, -50%)${sideways ? ' rotate(90deg)' : ''} scale(${s})`;
 }
 
 /**

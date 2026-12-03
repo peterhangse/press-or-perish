@@ -4,6 +4,7 @@
 
 import * as ScreenManager from './screen-manager.js';
 import * as SFX from '../engine/sfx-engine.js';
+import { keyClickable } from './a11y.js';
 
 let currentLeads = [];
 let selectedIndex = null;
@@ -168,6 +169,7 @@ export function render(leads, day, bossNote, callback, townConfig) {
     card.appendChild(npcLine);
 
     card.addEventListener('click', () => selectLead(i));
+    keyClickable(card, `Lead: ${headline.textContent}`);
     grid.appendChild(card);
   });
 

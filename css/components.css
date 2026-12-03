@@ -219,7 +219,9 @@
   opacity: 0.55;
   cursor: pointer;
   z-index: 200;
-  padding: 3px 7px;
+  padding: 3px 8px;
+  min-height: 24px;
+  min-width: 40px;
   transition: opacity 0.2s, background 0.2s;
   line-height: 1;
 }

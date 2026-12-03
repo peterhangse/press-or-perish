@@ -4,6 +4,7 @@
 
 import * as SFX from '../engine/sfx-engine.js';
 import { getDeficitColor } from './components.js';
+import { keyClickable } from './a11y.js';
 
 const DAY_NAMES = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
 const DAY_DATES = [
@@ -48,7 +49,7 @@ export function show(day, deficit, onDone, extraOpts = {}) {
 
     const hint = document.createElement('div');
     hint.className = 'transition-hint';
-    hint.textContent = 'Click to continue';
+    hint.textContent = 'Click or press Enter to continue';
     container.appendChild(hint);
 
     SFX.play('ambientTick');
@@ -60,6 +61,8 @@ export function show(day, deficit, onDone, extraOpts = {}) {
       if (onDone) onDone();
     };
     container.addEventListener('click', finish);
+    keyClickable(container, 'Continue');
+    container.focus({ preventScroll: true });
     setTimeout(finish, 5000);
     return;
   }
@@ -114,7 +117,7 @@ export function show(day, deficit, onDone, extraOpts = {}) {
   // Click to skip hint
   const hint = document.createElement('div');
   hint.className = 'transition-hint';
-  hint.textContent = 'Click to continue';
+  hint.textContent = 'Click or press Enter to continue';
   container.appendChild(hint);
 
   // Auto-advance after 3 seconds, or click to skip
@@ -127,6 +130,8 @@ export function show(day, deficit, onDone, extraOpts = {}) {
     if (onDone) onDone();
   };
   container.addEventListener('click', finish);
+  keyClickable(container, 'Continue');
+  container.focus({ preventScroll: true });
   setTimeout(finish, 3000);
 }
 

@@ -9,23 +9,34 @@
   <!-- Critical: paint correct background BEFORE any CSS/JS loads -->
   <style>html,body{background:#2a1f12;margin:0;padding:0;overflow:hidden;width:100%;height:100%}</style>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Playfair+Display:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css?v=16">
-  <link rel="stylesheet" href="css/components.css?v=16">
-  <link rel="stylesheet" href="css/onboarding.css?v=16">
-  <link rel="stylesheet" href="css/desk.css?v=16">
-  <link rel="stylesheet" href="css/interview.css?v=16">
-  <link rel="stylesheet" href="css/publish.css?v=16">
-  <link rel="stylesheet" href="css/results.css?v=16">
-  <link rel="stylesheet" href="css/transition.css?v=16">
-  <link rel="stylesheet" href="css/sprites.css?v=16">
-  <link rel="stylesheet" href="css/achievements.css?v=16">
+  <link rel="stylesheet" href="css/variables.css?v=17">
+  <link rel="stylesheet" href="css/components.css?v=17">
+  <link rel="stylesheet" href="css/onboarding.css?v=17">
+  <link rel="stylesheet" href="css/desk.css?v=17">
+  <link rel="stylesheet" href="css/interview.css?v=17">
+  <link rel="stylesheet" href="css/publish.css?v=17">
+  <link rel="stylesheet" href="css/results.css?v=17">
+  <link rel="stylesheet" href="css/transition.css?v=17">
+  <link rel="stylesheet" href="css/sprites.css?v=17">
+  <link rel="stylesheet" href="css/achievements.css?v=17">
 </head>
 <body bgcolor="#2a1f12">
-  <!-- Rotate hint for portrait mobile -->
+  <!-- Upright phones: choose version here. 2D is laid out for a phone held sideways, 3D works upright. -->
   <div id="rotate-hint">
-    <div class="rotate-icon">&#x1F4F1;</div>
-    <div>Rotate your phone for the best experience</div>
-    <button type="button" id="rotate-anyway">Screen rotation locked? Play sideways anyway</button>
+    <div class="rotate-title">PRESS OR PERISH</div>
+    <div class="start-versions">
+      <button type="button" class="start-version" id="rotate-anyway">
+        <img src="img/2d.jpg" alt="" width="320" height="180">
+        <span class="start-version-name">2D</span>
+        <span class="start-version-text">The original. Turn your phone sideways.</span>
+      </button>
+      <a class="start-version" href="3d/">
+        <img src="img/3d.jpg" alt="" width="320" height="180">
+        <span class="start-version-name">3D</span>
+        <span class="start-version-text">Inside the newsroom. Works upright.</span>
+      </a>
+    </div>
+    <div class="rotate-note">Same game, two looks. Your week carries over.</div>
   </div>
 
   <!-- Game wrapper — scales HUD + canvas together -->
@@ -44,7 +55,7 @@
           <div class="deficit-fill" id="deficit-fill"></div>
         </div>
         <div class="deficit-value" id="deficit-value">0</div>
-        <div class="deficit-warning" id="deficit-warning">15 from perishing</div>
+        <div class="deficit-warning" id="deficit-warning">10 from perishing</div>
       </div>
     </div>
 
@@ -56,13 +67,26 @@
       <!-- START SCREEN -->
       <div class="screen" id="screen-start">
         <div class="start-title" id="start-title">PRESS OR PERISH</div>
-        <div class="start-hint" id="start-hint">Click the title or press Enter to start</div>
+        <div class="start-versions" id="start-versions">
+          <button type="button" class="start-version" id="btn-2d">
+            <img src="img/2d.jpg" alt="" width="320" height="180">
+            <span class="start-version-name">2D</span>
+            <span class="start-version-text">The original</span>
+          </button>
+          <a class="start-version" id="btn-3d" href="3d/">
+            <img src="img/3d.jpg" alt="" width="320" height="180">
+            <span class="start-version-name">3D</span>
+            <span class="start-version-text">Inside the newsroom</span>
+          </a>
+        </div>
+        <div class="start-hint" id="start-hint">Same game, two looks. Your week carries over.</div>
         <div class="start-reveal" id="start-reveal">
           <button class="start-btn" id="btn-continue" style="display:none">Continue</button>
           <div class="start-save-info" id="start-save-info" style="display:none"></div>
           <button class="start-btn" id="btn-new-run">New Game</button>
           <button class="start-btn start-btn-secondary" id="btn-tutorial">Tutorial</button>
           <button class="start-btn start-btn-secondary" id="btn-highscores">Highscores</button>
+          <a class="start-switch" id="start-switch" href="3d/">Play in 3D instead</a>
           <div class="start-bestscore" id="start-bestscore"></div>
           <div class="start-byline">Created by Peter Hang.</div>
         </div>
@@ -95,6 +119,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=16"></script>
+  <script type="module" src="js/main.js?v=17"></script>
 </body>
 </html>

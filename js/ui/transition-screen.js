@@ -3,6 +3,7 @@
  */
 
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
 import { getDeficitColor } from './components.js';
 import { keyClickable } from './a11y.js';
 
@@ -23,6 +24,7 @@ const DAY_DATES = [
  * @param {Object} [extraOpts] - Extra options like customTitle, customSubtitle, dates, bossName, townConfig
  */
 export function show(day, deficit, onDone, extraOpts = {}) {
+  Rum.stad(extraOpts.townConfig?.id);
   const container = document.getElementById('screen-transition');
   container.innerHTML = '';
 

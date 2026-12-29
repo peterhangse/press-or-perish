@@ -4,6 +4,7 @@
 
 import * as CompetitorAI from '../engine/competitor-ai.js';
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
 
 /**
  * Show end-of-day results
@@ -21,6 +22,7 @@ import * as SFX from '../engine/sfx-engine.js';
  * @param {Function} opts.onContinue - Callback when player continues
  */
 export function render(opts) {
+  Rum.kvall(opts);
   const container = document.getElementById('screen-results');
   container.innerHTML = '';
 
@@ -175,6 +177,7 @@ function showPhase2(wrapper, opts) {
     setTimeout(() => {
       sticky.classList.add('visible');
       SFX.play('note');
+      Rum.chef(opts.bossQuote);
     }, 1200 + 600);
   }
 

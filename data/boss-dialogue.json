@@ -89,7 +89,7 @@
     "onboarding": {
       "intro": "Welcome! It's good to have someone young on the team.",
       "rules": "Every morning you'll find today's leads on the desk. Pick one — just one — and dig.",
-      "threat": "If we fall fifteen points behind Regionbladet... there's no job left.",
+      "threat": "If we fall ten points behind Regionbladet... there's no job left.",
       "start": "Got it? Good. Get to work."
     }
   },
@@ -183,7 +183,7 @@
     "onboarding": {
       "intro": "So you're the one from Småstad. I heard you impressed Gunnar. That won't impress me.",
       "rules": "Same as before — leads on the desk, pick one, dig. But this town is different. The mill watches everything.",
-      "threat": "Fall fifteen points behind Fabriksbladet and you're done. I don't do second chances.",
+      "threat": "Fall ten points behind Fabriksbladet and you're done. I don't do second chances.",
       "start": "This isn't a small-town paper anymore. Get to work."
     }
   },

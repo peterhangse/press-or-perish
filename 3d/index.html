@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Same game as /index.html. Everything is loaded from the site root, and the import map below swaps two files. -->
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Press or Perish 3D – a 1970s newspaper game</title>
+  <meta name="description" content="Press or Perish: you are a reporter in 1970s small-town Småland. Chase leads, interview sources and file your story before the deadline. A browser game.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232a1f12'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' text-anchor='middle' fill='%23e8dfc8'%3EP%3C/text%3E%3C/svg%3E">
+  <!-- Critical: paint correct background BEFORE any CSS/JS loads -->
+  <style>html,body{background:#2a1f12;margin:0;padding:0;overflow:hidden;width:100%;height:100%}</style>
+  <link rel="stylesheet" href="css/variables.css?v=17">
+  <link rel="stylesheet" href="css/components.css?v=17">
+  <link rel="stylesheet" href="css/onboarding.css?v=17">
+  <link rel="stylesheet" href="css/desk.css?v=17">
+  <link rel="stylesheet" href="css/interview.css?v=17">
+  <link rel="stylesheet" href="css/publish.css?v=17">
+  <link rel="stylesheet" href="css/results.css?v=17">
+  <link rel="stylesheet" href="css/transition.css?v=17">
+  <link rel="stylesheet" href="css/sprites.css?v=17">
+  <link rel="stylesheet" href="css/achievements.css?v=17">
+  <link rel="stylesheet" href="3d/3d.css?v=17">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+      "./js/rum.js": "./3d/js/rummet.js",
+      "./js/engine/audio-manager.js": "./3d/js/audio-manager.js"
+    }
+  }
+  </script>
+</head>
+<body bgcolor="#2a1f12">
+  <canvas id="bild" aria-hidden="true"></canvas>
+
+  <!-- Game wrapper — scales HUD + canvas together -->
+  <div id="game-wrapper">
+
+    <!-- HUD bar — sits above the canvas in the "black area" -->
+    <div id="hud-bar">
+      <div id="game-clock">
+        <span class="clock-time" id="clock-time">08:00</span>
+        <span class="clock-phase" id="clock-phase">Morning</span>
+      </div>
+      <div id="week-strip"></div>
+      <div id="deficit-meter">
+        <div class="deficit-label">DEFICIT</div>
+        <div class="deficit-bar">
+          <div class="deficit-fill" id="deficit-fill"></div>
+        </div>
+        <div class="deficit-value" id="deficit-value">0</div>
+        <div class="deficit-warning" id="deficit-warning">10 from perishing</div>
+      </div>
+    </div>
+
+    <!-- 640x360 game canvas -->
+    <div id="game-canvas">
+
+      <!-- Screen container — one visible at a time -->
+      <div id="screen-container">
+      <!-- START SCREEN -->
+      <div class="screen" id="screen-start">
+        <div class="start-title" id="start-title">PRESS OR PERISH</div>
+        <div class="start-hint" id="start-hint">Tap the title to start</div>
+        <div id="start-laddar"></div>
+        <div class="start-reveal" id="start-reveal">
+          <button class="start-btn" id="btn-continue" style="display:none">Continue</button>
+          <div class="start-save-info" id="start-save-info" style="display:none"></div>
+          <button class="start-btn" id="btn-new-run">New Game</button>
+          <button class="start-btn start-btn-secondary" id="btn-tutorial">Tutorial</button>
+          <button class="start-btn start-btn-secondary" id="btn-highscores">Highscores</button>
+          <a class="start-switch" id="start-switch" href="./">Play the original in 2D</a>
+          <div class="start-bestscore" id="start-bestscore"></div>
+          <div class="start-byline">Created by Peter Hang. Voices are AI-generated.</div>
+        </div>
+      </div>
+
+      <!-- ONBOARDING SCREENS -->
+      <div class="screen" id="screen-onboarding"></div>
+
+      <!-- DAY TRANSITION -->
+      <div class="screen" id="screen-transition"></div>
+
+      <!-- MORNING DESK -->
+      <div class="screen" id="screen-desk"></div>
+
+      <!-- INTERVIEW -->
+      <div class="screen" id="screen-interview"></div>
+
+      <!-- PUBLISH + SLEEP -->
+      <div class="screen" id="screen-publish"></div>
+
+      <!-- RESULTS -->
+      <div class="screen" id="screen-results"></div>
+
+      <!-- GAME OVER -->
+      <div class="screen" id="screen-gameover"></div>
+    </div>
+
+      <!-- Flash overlay for hard cuts -->
+      <div id="flash-overlay"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js?v=17"></script>
+</body>
+</html>

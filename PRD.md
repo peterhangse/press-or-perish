@@ -62,6 +62,8 @@ Each town is a self-contained 5-day run with its own stories (40 per town, 120 t
 ## 2. HOW TO PLAY — FULL PLAYER JOURNEY
 
 ### 2.1 First Launch: Start Screen
+The start screen first asks which version to play: **2D, the original**, or **3D, inside the newsroom**. Both run the same game, texts, rules, music, save file, achievements and highscores, so a week started in one can be continued in the other. The menu in each version has a link to the other. The 2D original must always remain available. On an upright phone the choice is shown at once: 2D is laid out sideways, 3D has its own upright layout. The 3D page lives in `3d/`, see CONTEXT.md.
+
 The game opens to a desktop-style start screen with the title **"PRESS OR PERISH"** in large typewritten text. The title is initially non-interactive — clicking it triggers the title music and reveals the menu below.
 
 **Menu options:**
@@ -1010,7 +1012,6 @@ Achievements are stored in localStorage as `pop_achievements` (JSON array of unl
 | `pop_highscores` | JSON array | All completed run records (max 50) |
 | `pop_save` | JSON object | Saved game state (full state snapshot for resume) |
 | `pop_achievements` | JSON array | Unlocked achievement IDs |
-| `pop_sideways` | "1" | Player chose "play sideways anyway" on a portrait phone (game turned 90° in CSS) |
 
 ### 12.6 towns.json — Array of 3 Town objects
 

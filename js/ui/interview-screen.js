@@ -6,6 +6,7 @@ import * as InterviewEngine from '../engine/interview-engine.js';
 import * as ScreenManager from './screen-manager.js';
 import { renderSprite } from './npc-sprites.js';
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
 
 let currentStory = null;
 let currentNPC = null;
@@ -33,6 +34,7 @@ export function start(story, baseNpc, callback, options = {}) {
   currentStory = story;
   currentNPC = npc;
   onComplete = callback;
+  Rum.intervju(story, npc);
   disabledQ1 = options.disabledArchetypes || [];
 
   const container = document.getElementById('screen-interview');
@@ -200,6 +202,7 @@ function showQ1Options() {
  * Handle Q1 selection
  */
 function handleQ1(archetype, questionText) {
+  Rum.fragad(archetype);
   SFX.play('click');
   const dialogue = document.getElementById('interview-dialogue');
   const questions = document.getElementById('interview-questions');
@@ -304,6 +307,7 @@ function showQ2Options(q1Archetype) {
  * Handle Q2 selection — resolves interview
  */
 function handleQ2(q1Archetype, q2Index, questionText) {
+  Rum.fragad(q1Archetype);
   SFX.play('click');
   const dialogue = document.getElementById('interview-dialogue');
   const questions = document.getElementById('interview-questions');
@@ -457,41 +461,54 @@ function addDialogueLine(container, speaker, text, type) {
  * Typewrite a dialogue line word-by-word, then call onDone
  */
 function typewriteDialogue(container, speaker, text, type, onDone) {
+  const rost = Rum.replik(text);
   // Replace {name} placeholder with player name
   text = text.replace(/\{name\}/g, localStorage.getItem('pop_player_name') || 'kid');
 
   const line = document.createElement('div');
   line.className = `dialogue-line ${type}`;
-
   const speakerEl = document.createElement('span');
   speakerEl.className = 'speaker';
   speakerEl.textContent = speaker;
-
   const textEl = document.createElement('span');
   textEl.className = 'typewriter-cursor';
-  textEl.textContent = '';
-
   line.appendChild(speakerEl);
   line.appendChild(textEl);
   container.appendChild(line);
 
   const words = text.split(' ');
   let i = 0;
+  let timer = 0;
+  let done = false;
+  let step = 0; // ms per word when a voice reads the line
 
-  function nextWord() {
-    if (i < words.length) {
-      textEl.textContent += (i > 0 ? ' ' : '') + words[i];
-      i++;
-      SFX.play('tick');
-      container.scrollTop = container.scrollHeight;
-      setTimeout(nextWord, 100 + Math.random() * 60);
-    } else {
-      // Remove cursor
-      textEl.classList.remove('typewriter-cursor');
-      if (onDone) onDone();
-    }
+  function finish() {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    container.removeEventListener('click', finish);
+    textEl.textContent = text;
+    textEl.classList.remove('typewriter-cursor');
+    Rum.prat(0);
+    if (Rum.aktiv) container.scrollTop = container.scrollHeight;
+    if (onDone) onDone();
+    if (Rum.aktiv) container.scrollTop = container.scrollHeight;
   }
-  nextWord();
+  function nextWord() {
+    if (done) return;
+    if (i >= words.length) { finish(); return; }
+    textEl.textContent += (i > 0 ? ' ' : '') + words[i];
+    i++;
+    if (!step) { SFX.play('tick'); Rum.prat(0.25 + Math.random() * 0.5); }
+    container.scrollTop = container.scrollHeight;
+    timer = setTimeout(nextWord, step || 100 + Math.random() * 60);
+  }
+  // In 3D a tap on the conversation shows the whole line at once
+  if (Rum.aktiv) setTimeout(() => container.addEventListener('click', finish), 50);
+  rost.then((r) => {
+    if (r) step = Math.max(60, (r.d * 930) / words.length);
+    nextWord();
+  });
 }
 
 /**
@@ -615,6 +632,7 @@ function addNote(text, tier, bonus) {
  * Apply a color tint overlay on the portrait based on expression
  */
 function applyExpressionTint(expression) {
+  Rum.uttryck(expression);
   const portrait = document.querySelector('.npc-portrait');
   if (!portrait) return;
 

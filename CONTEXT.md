@@ -5,6 +5,26 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 5 dagar × 3 städer utan att bli sparkad. Ren vanilla JS/HTML/CSS, **ingen build,**
 **ingen backend** — dombaserad rendering, inte `<canvas>`.
 
+## Två versioner, ett spel (dec 2026)
+
+Spelaren väljer 2D eller 3D på startsidan. **2D är originalet och ska alltid finnas kvar.**
+Taggen `original-2d` pekar på spelet som det såg ut innan 3D kom till.
+
+- `index.html` = 2D. `3d/index.html` = samma spel med 3D-rum bakom.
+- Båda kör samma `js/`, `css/`, `data/` och `audio/`. En ändring i en text eller en regel syns i båda.
+- `js/rum.js` är krokarna: tomma funktioner som spelet anropar när ett rum kan reagera.
+  `3d/index.html` byter via sin import map ut `js/rum.js` mot `3d/js/rummet.js` och
+  `js/engine/audio-manager.js` mot `3d/js/audio-manager.js`. En ny krok måste finnas i båda filerna.
+- Ska något bara gälla 3D: `if (Rum.aktiv)`. Utseendet för 3D ligger i `3d/3d.css`, som laddas sist.
+- `3d/index.html` är en kopia av `index.html` med `<base href="../">`. Ändras HTML-strukturen
+  i den ena ska den andra ändras också.
+- Sparfil, topplista och prestationer delas (samma localStorage), så en vecka går att fortsätta i den andra.
+- Saknas WebGL eller fallerar en fil visar 3D-sidan 2D-utseendet i stället.
+- three.js laddas från jsDelivr. Rösterna är AI-gjorda (Kokoro-82M, Apache 2.0) och märkta så på startsidan.
+  Småstad är helt inläst, Industristad delvis, Kuststad inte. Rader utan röst skrivs ut med skrivmaskinsljud.
+- **Trafik:** Firebase gratisnivå är 10 GB i månaden för hela sajten, och går den över stängs även 2D av.
+  Lägg därför inget tungt i `3d/` i onödan. Första 3D-besöket hämtar ungefär 7 MB, varje intervju 0,7 MB till.
+
 ## Teknik (verifierat)
 
 - Vanilla JS ES-moduler + `fetch()` av JSON. Ingen ramverksfil, ingen buntare.
@@ -12,7 +32,7 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 - **UI-språk = engelska** (`lang="en"`) med svensk krydda (namn, platser,
   stämplar som "MOTTAGET"). OBS: äldre beskrivningar påstod svensk UI — det är
   inaktuellt; det är ett internationellt val enligt PRD.
-- All grafik är CSS pixel-art (div-block), inga bildfiler. Google Fonts.
+- 2D: all grafik är CSS pixel-art (div-block). Enda bildfilerna är valkorten i `img/`. Google Fonts.
 - Ljud: 3 MP3-spår i `audio/` + 12 SFX syntade live i Web Audio (`sfx-engine.js`).
 
 ## Struktur
@@ -24,6 +44,8 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 | `js/ui/` | 11 DOM-renderare: desk, interview, publish, results, transition, gameover, onboarding, components (HUD), npc-sprites, achievements-ui, screen-manager |
 | `data/` | 4 JSON: `stories.json` (120), `npcs.json` (84), `boss-dialogue.json`, `towns.json` (3) |
 | `css/` | 10 tematiska ark (variabler + town-teman `town-{id}`) |
+| `js/rum.js` | Krokar för 3D, gör ingenting i 2D |
+| `3d/` | 3D-versionen: rum, figurer, röster, texturer och eget utseende |
 | `tools/` | Python-auditverktyg (stdlib) — `validate.py`, `audit_prd.py` m.fl. |
 | `PRD.md` | 17 sektioners kravdokument v2.0 (maskinläsbar versionsrad + räknare) |
 
@@ -71,7 +93,7 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras (nu `v=16`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=17`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -80,8 +102,9 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
   dagsövergångarna fokuserbara (Tab) och klickbara med Enter/mellanslag. Enter eller
   mellanslag på startskärmen startar. Fokusring via `:focus-visible`.
 - Titeln pulserar bara i ljusstyrka (ingen skalning) och har en hjälprad under sig.
-- Stående mobil: vändningsuppmaningen har knappen "Play sideways anyway" som vrider
-  spelet 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd/höjd); valet sparas
-  i `pop_sideways`.
+- Stående mobil: valet mellan 2D och 3D visas direkt (`#rotate-hint`). 2D-kortet vrider
+  spelet 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd/höjd) och det rättar in sig
+  när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
+  3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=16`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=17`.

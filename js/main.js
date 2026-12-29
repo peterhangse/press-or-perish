@@ -22,6 +22,7 @@ import * as AudioManager from './engine/audio-manager.js';
 import * as SFX from './engine/sfx-engine.js';
 import * as Achievements from './engine/achievements.js';
 import * as AchievementsUI from './ui/achievements-ui.js';
+import * as Rum from './rum.js';
 
 // — Game data cache —
 let gameData = null;
@@ -56,13 +57,13 @@ function getTownStories() {
 // — Init —
 async function boot() {
   // Scale canvas to fit browser — listen on visualViewport too for mobile
-  // "Play sideways anyway" on portrait phones (remembered)
-  try { if (localStorage.getItem('pop_sideways') === '1') document.documentElement.classList.add('sideways'); } catch (e) { /* private mode */ }
   scaleCanvas();
   document.getElementById('rotate-anyway')?.addEventListener('click', () => {
+    // The 2D game on an upright phone: laid out sideways, and right way up as soon as the phone is turned.
+    // Not remembered, so the choice between 2D and 3D is always there at the start.
     document.documentElement.classList.add('sideways');
-    try { localStorage.setItem('pop_sideways', '1'); } catch (e) { /* private mode */ }
     scaleCanvas();
+    document.getElementById('start-title').click();
   });
   window.addEventListener('resize', scaleCanvas);
   if (window.visualViewport) {
@@ -138,7 +139,8 @@ async function boot() {
     titleEl.removeAttribute('role');
     titleEl.tabIndex = -1;
     document.getElementById('start-hint')?.remove();
-    setTimeout(() => {
+    document.getElementById('start-versions')?.remove();
+    Promise.all([Rum.klar, new Promise((resolve) => setTimeout(resolve, 400))]).then(() => {
       revealEl.classList.add('visible');
       document.getElementById('btn-continue')?.offsetParent
         ? document.getElementById('btn-continue').focus({ preventScroll: true })
@@ -148,7 +150,7 @@ async function boot() {
       // Show dev buttons
       const devBtn = document.getElementById('dev-skip-btn');
       if (devBtn) devBtn.style.display = '';
-    }, 400);
+    });
   });
 
   // Wire onboarding complete event
@@ -160,6 +162,9 @@ async function boot() {
     }
     startDayZero();
   });
+
+  // Choice between the original and the 3D version (only on the 2D page)
+  document.getElementById('btn-2d')?.addEventListener('click', () => titleEl.click());
 
   // Show best score if exists
   const best = localStorage.getItem('pop_best_score');
@@ -183,11 +188,12 @@ async function boot() {
  * Width is clamped to [640, 960] game-pixels to prevent ultra-wide distortion.
  */
 function scaleCanvas() {
+  if (Rum.aktiv) { Rum.skala(); return; }
   const wrapper = document.getElementById('game-wrapper');
   const hudH = 34;
   let vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
   let vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-  // Portrait phone where the player chose "play sideways anyway": lay the game
+  // Portrait phone where the player chose 2D: lay the game
   // out for the long side and turn it 90° (clicks follow CSS transforms).
   const sideways = document.documentElement.classList.contains('sideways') && vh > vw && vw <= 640;
   if (sideways) [vw, vh] = [vh, vw];
@@ -240,6 +246,7 @@ function startNewRun() {
  * Start tutorial (onboarding + day zero)
  */
 function startTutorial() {
+  Rum.stad('smastad');
   state = GameState.createState();
   state.runNumber = (parseInt(localStorage.getItem('pop_run_count') || '0')) + 1;
   localStorage.setItem('pop_run_count', state.runNumber);
@@ -1062,7 +1069,10 @@ function showTownAdvance(nextTown) {
   activeTownConfig = DataLoader.getTownConfig(gameData.towns, state.currentTown);
 
   // Save state at new town start
+  // (as day 1: day 0 is never saved, and without a save a player who leaves here loses the new town)
+  state.day = 1;
   GameState.saveToLocalStorage(state);
+  state.day = 0;
   refreshContinueButton();
 
   // Show full onboarding cutscene for the new town

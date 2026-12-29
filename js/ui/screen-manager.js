@@ -4,6 +4,7 @@
  */
 
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
 
 const screens = {};
 let currentScreen = null;
@@ -41,6 +42,7 @@ export function switchTo(screenId, flash = false) {
     return;
   }
   target.classList.add('active');
+  Rum.skarm(screenId);
   currentScreen = screenId;
 
   // Sync viewport background via data attributes on <body>

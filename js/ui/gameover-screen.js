@@ -3,6 +3,20 @@
  */
 
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
+
+/** What the editor says on the last evening (3D version only) */
+function addBoss(container, survived, opts) {
+  const text = Rum.slut(survived, opts.finalDeficit, opts.playerName || 'kid');
+  if (!text) return;
+  const note = document.createElement('div');
+  note.className = 'gameover-boss';
+  note.textContent = text;
+  const name = document.createElement('b');
+  name.textContent = opts.bossName || 'Gunnar';
+  note.appendChild(name);
+  container.appendChild(note);
+}
 
 /**
  * Show game over: PERISHED (fired)
@@ -35,6 +49,7 @@ export function showPerished(opts) {
   epilogue.className = 'gameover-epilogue';
   epilogue.textContent = getPerishedEpilogue(opts.daysCompleted, opts.playerName || 'kid', opts.townName || 'Småstad');
   container.appendChild(epilogue);
+  addBoss(container, false, opts);
 
   // Stats (cumulative across all towns)
   const stats = document.createElement('div');
@@ -93,6 +108,7 @@ export function showSurvived(opts) {
   epilogue.className = 'gameover-epilogue';
   epilogue.textContent = `${opts.bossName || 'Gunnar'} nods briefly. "You can stay, ${opts.playerName || 'kid'}. For now." ${opts.competitorName || 'Regionbladet'} moves on. ${opts.paperName || 'Småstad Paper'} lives another day. That's enough.`;
   container.appendChild(epilogue);
+  addBoss(container, true, opts);
 
   // Stats (cumulative across all towns)
   const stats = document.createElement('div');

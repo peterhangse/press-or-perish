@@ -5,6 +5,7 @@
 import * as ScreenManager from './screen-manager.js';
 import * as SFX from '../engine/sfx-engine.js';
 import { keyClickable } from './a11y.js';
+import * as Rum from '../rum.js';
 
 let currentLeads = [];
 let selectedIndex = null;
@@ -100,6 +101,7 @@ export function render(leads, day, bossNote, callback, townConfig) {
     const card = document.createElement('div');
     card.className = 'lead-card';
     card.dataset.index = i;
+    card.dataset.typ = lead.source_type;
 
     // Paper aging — each card gets a noticeably different paper tone
     const paperColors = townConfig?.id === 'industristad'
@@ -166,6 +168,12 @@ export function render(leads, day, bossNote, callback, townConfig) {
     card.appendChild(badge);
     card.appendChild(headline);
     card.appendChild(leadText);
+    if (Rum.aktiv && lead.preview) {
+      const preview = document.createElement('div');
+      preview.className = 'lead-preview';
+      preview.textContent = lead.preview;
+      card.appendChild(preview);
+    }
     card.appendChild(npcLine);
 
     card.addEventListener('click', () => selectLead(i));
@@ -207,6 +215,9 @@ export function render(leads, day, bossNote, callback, townConfig) {
   if (day === 0 && bossNote) {
     showFlyInNote(container, bossNote, pinnedNote);
   }
+
+  container.dataset.und = document.getElementById('deficit-value').textContent;
+  Rum.bord(leads, day, bossNote, container);
 }
 
 /**

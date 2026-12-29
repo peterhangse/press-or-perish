@@ -4,6 +4,7 @@
 
 import * as ScreenManager from './screen-manager.js';
 import * as SFX from '../engine/sfx-engine.js';
+import * as Rum from '../rum.js';
 
 // Onboarding sequence steps
 const SEQUENCE = [
@@ -139,6 +140,7 @@ export function start() {
  * @param {Function} onComplete - Called when cutscene ends
  */
 export function startTownAdvance(townConfig, playerName, onComplete) {
+  Rum.stad(townConfig.id);
   enteredName = playerName || enteredName || 'kid';
   advanceCallback = onComplete;
   currentStep = 0;
@@ -291,6 +293,7 @@ function showStep(container, sequence) {
   }
 
   const step = sequence[currentStep];
+  Rum.steg(step, sequence);
 
   // For consecutive boss steps, keep the boss frame — only update speech bubble
   const prevBossFrame = container.querySelector('.onboarding-boss');

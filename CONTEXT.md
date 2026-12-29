@@ -21,7 +21,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Sparfil, topplista och prestationer delas (samma localStorage), så en vecka går att fortsätta i den andra.
 - Saknas WebGL eller fallerar en fil visar 3D-sidan 2D-utseendet i stället.
 - three.js laddas från jsDelivr. Rösterna är AI-gjorda (Kokoro-82M, Apache 2.0) och märkta så på startsidan.
-  Småstad är helt inläst, Industristad delvis, Kuststad inte. Rader utan röst skrivs ut med skrivmaskinsljud.
+  Småstad och Industristad är helt inlästa, Kuststad inte (bara chefen Ragnar). Rader utan röst skrivs ut med skrivmaskinsljud.
 - **Trafik:** Firebase gratisnivå är 10 GB i månaden för hela sajten, och går den över stängs även 2D av.
   Lägg därför inget tungt i `3d/` i onödan. Bild-, modell- och ljudfiler i `3d/` ligger i webbläsarens cache i sju dagar,
   så en ändrad fil behöver ett nytt namn. Första 3D-besöket hämtar ungefär 7 MB, varje intervju 0,7 MB till.

@@ -454,6 +454,12 @@ function addDialogueLine(container, speaker, text, type) {
   container.scrollTop = container.scrollHeight;
 }
 
+// A new window size can change how much of the conversation fits: keep the latest answer in view
+window.addEventListener('resize', () => {
+  const dialogue = document.getElementById('interview-dialogue');
+  if (dialogue) requestAnimationFrame(() => { dialogue.scrollTop = dialogue.scrollHeight; });
+});
+
 /**
  * Typewrite a dialogue line word-by-word, then call onDone
  */

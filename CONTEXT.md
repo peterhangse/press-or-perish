@@ -106,7 +106,12 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=20`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=21`).
+- **Bugtest:** `tools/bugtest/` innehåller en testrobot som spelar slumpmässigt och kontrollerar regler efter varje steg.
+  `apa.py` spelar (Chrome, `--motor webkit` för Safari, `--motor firefox`), `regler.js` är reglerna, `regler.mjs` prövar
+  alla utfall och all text, `ovrigt.py` tar tangentbord, minne och trasigt nät, `kontrast.py` mäter läsbarhet.
+  Kör `apa.py --plantera NAMN` ibland: den lägger in ett känt fel som roboten ska hitta. Kör alltid 3D i webkit före publicering.
+  Safaris motor kraschade i december 2026 av en övergång på `filter` som Chrome inte brydde sig om.
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -120,4 +125,4 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
   3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=20`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=21`.

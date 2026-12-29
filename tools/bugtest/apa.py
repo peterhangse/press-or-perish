@@ -49,7 +49,7 @@ with sync_playwright() as p:
                         ny=f'{k["skarm"]} · {f}' not in brott; notera(f'{k["skarm"]} · {f}')
                         if ny and a.bilder: g.screenshot(path=f'{a.bilder}_{len(brott):02d}.png')
             nu=g.evaluate("(()=>{const s=document.querySelector('.screen.active');return s.id+s.innerText.length+document.querySelectorAll('.screen.active *').length+document.getElementById('hud-bar').innerText})()"); stilla=stilla+1 if nu==forr else 0; forr=nu
-            if stilla>=45: notera(f'fastnat: {k["skarm"]} har inte ändrats på {stilla} steg'); stilla=0; logg.append('ladda om'); g.reload(); continue
+            if stilla>=45: notera(f'fastnat: {k["skarm"]} har inte ändrats på {stilla} steg'); print('    LÄGE',g.evaluate("(()=>{const s=document.querySelector('.screen.active'),i=document.querySelector('input'),b=document.querySelector('.onboarding-continue'),m=innerWidth/2;return JSON.stringify({klass:s.className,vid:window.__rum?.vidBordet,blad:window.__rum?.blad?.().map(x=>{const v=x.position.clone().project(__rum.kam());return [Math.round((v.x+1)/2*innerWidth),Math.round((1-v.y)/2*innerHeight)]}).slice(0,3),mitt:document.elementFromPoint(m,innerHeight*.5)?.className,panel:document.querySelector('.achievements-panel')?.className,falt:i&&[i.id,i.value],knapp:b&&[b.disabled,b.style.pointerEvents],inmatning:document.activeElement.id})})()")); print('    LOGG',' > '.join(map(str,logg[-60:-40])));  stilla=0; g.screenshot(path=f'{a.bilder or "/tmp/apa"}_fast{len(logg)}.png'); logg.append('ladda om'); g.reload(); continue
             r=R.random()
             if not a.lugn and r<.10:
                 h=R.choice(['tangent','tangent','storlek','dubbel','punkt','ljud','prest','omladda'])
@@ -64,8 +64,8 @@ with sync_playwright() as p:
                 elif h=='dubbel': klick("(()=>{const k=__regler.knappar().filter(e=>e.closest('.screen.active')&&!e.matches('a'));if(!k.length)return;const e=k[Math.floor(k.length/2)];e.click();e.click()})()",'dubbelklick')
                 continue
             v=g.evaluate("""([d3,r1,r2])=>{const Q=s=>document.querySelector(s),K=__regler.knappar(),akt=Q('.screen.active');
-              const panel=Q('.achievements-panel.open .achievements-close,.achievements-close,.highscore-close,.highscore-overlay button'); if(panel&&__regler.syns(panel)){panel.click();return 'stäng panel'}
-              const inp=Q('#diploma-name,.name-prompt-input'); if(inp&&__regler.syns(inp)&&!inp.value.trim()){inp.value=['Peter','Åsa-Britt','X','<b>Q</b>'][Math.floor(r1*4)];inp.dispatchEvent(new Event('input',{bubbles:true}));return 'namn '+inp.value}
+              const panel=Q('.achievements-panel.open .achievements-close,.achievements-close,.highscore-close,.highscore-overlay button'); if(panel){panel.click();return 'stäng panel'}
+              const inp=[...document.querySelectorAll('#diploma-name,.name-prompt-input')].find(e=>__regler.syns(e)); if(inp&&!inp.value.trim()){inp.value=['Peter','Åsa-Britt','X','<b>Q</b>'][Math.floor(r1*4)];inp.dispatchEvent(new Event('input',{bubbles:true}));return 'namn '+inp.value}
               const bak=Q('.flyin-backdrop'); if(bak){bak.click();return 'stäng lapp'}
               if(akt.id==='screen-desk'){const inv=Q('.desk-investigate-btn'); const kort=[...document.querySelectorAll('.lead-card')]; if(!kort.length)return 'vänta'; if(d3){ if(!window.__rum.vidBordet){akt.click();return 'ner till bordet'} if(!akt.classList.contains('laser')){return ['papper',Math.floor(r1*kort.length)]} if(r2<.35){const b=[...document.querySelectorAll('.las-rad button')].filter(e=>!e.disabled);b[Math.floor(r1*b.length)]?.click();return 'bläddra'} inv.click();return 'undersök'}
                 if(r2<.6||!Q('.lead-card.selected')){kort[Math.floor(r1*kort.length)].click();return 'välj tips'} inv.click();return 'undersök'}

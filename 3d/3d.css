@@ -235,3 +235,4 @@ html.i3d:not(.staende) .npc-expression-hint{max-width:84%}
 /* An unlocked achievement lands over the room, never over the score or the button */
 .i3d .achievement-unlock-overlay{align-items:flex-start;justify-content:flex-start;padding:46px 0 0 14px}.staende.i3d .achievement-unlock-overlay{justify-content:center;padding:44px 0 0}
 .staende.i3d .npc-title{white-space:normal;max-width:78%}
+.i3d .question-archetype{color:#5a4a34;opacity:1!important}.i3d .start-byline{opacity:1;color:#cfc4a8}

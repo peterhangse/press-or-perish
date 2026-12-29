@@ -401,3 +401,21 @@ button {
     animation: none !important;
   }
 }
+
+/* ============================================
+   READABLE TEXT ON DARK
+   These lines were dark on dark and could not be read (contrast 1.0–3.1).
+   Only the text colour is changed.
+   ============================================ */
+html:not(.i3d) .desk-selected-label,
+html:not(.i3d) .start-save-info,
+html:not(.i3d) .interview-phase-label,
+html:not(.i3d) .start-byline { color: #b3a582; opacity: 1; }
+html:not(.i3d) .start-btn-secondary { color: #b3a582; border-color: #6d6045; }
+html:not(.i3d) .feedback-line.tier-0 { color: #c9a08a; }
+html:not(.i3d) .feedback-line.tier-1 { color: #c4b060; }
+html:not(.i3d) .feedback-line.tier-2,
+html:not(.i3d) .feedback-line.tier-3 { color: #7fb870; }
+html:not(.i3d) #game-wrapper .clock-phase,
+html:not(.i3d) #game-wrapper .deficit-warning { color: #a89a78; }
+html:not(.i3d) .desk-selected-label { padding-left: 40px; }

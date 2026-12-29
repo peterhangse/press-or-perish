@@ -24,6 +24,8 @@ import * as SFX from './engine/sfx-engine.js';
 import * as Achievements from './engine/achievements.js';
 import * as AchievementsUI from './ui/achievements-ui.js';
 import * as Rum from './rum.js';
+import * as Poster from './ui/poster.js';
+import * as Versions from './ui/version-chooser.js';
 
 // — Game data cache —
 let gameData = null;
@@ -59,14 +61,9 @@ function getTownStories() {
 async function boot() {
   // Scale canvas to fit browser — listen on visualViewport too for mobile
   scaleCanvas();
-  document.getElementById('rotate-anyway')?.addEventListener('click', () => {
-    // The 2D game on an upright phone: laid out sideways, and right way up as soon as the phone is turned.
-    // Not remembered, so the choice between 2D and 3D is always there at the start.
-    document.documentElement.classList.add('sideways');
-    scaleCanvas();
-    document.getElementById('start-title').click();
-  });
   window.addEventListener('resize', scaleCanvas);
+  // On an upright phone the menu stands and the 2D game lies down
+  new MutationObserver(scaleCanvas).observe(document.getElementById('screen-start'), { attributes: true, attributeFilter: ['class'] });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', scaleCanvas);
   }
@@ -96,11 +93,10 @@ async function boot() {
   Components.buildWeekStrip();
 
   // Wire start screen
-  document.getElementById('btn-new-run').addEventListener('click', () => { SFX.play('click'); startNewRun(); });
-  document.getElementById('btn-tutorial').addEventListener('click', () => { SFX.play('click'); startTutorial(); });
+  document.getElementById('btn-new-run').addEventListener('click', () => { SFX.play('click'); Versions.choose('new', startNewRun); });
 
   // Wire continue button (resume saved game)
-  document.getElementById('btn-continue').addEventListener('click', () => { SFX.play('click'); resumeSavedGame(); });
+  document.getElementById('btn-continue').addEventListener('click', () => { SFX.play('click'); Versions.open(Versions.last(), 'continue', resumeSavedGame); });
   refreshContinueButton();
 
   // Add persistent mute button on the game-wrapper (visible across all screens)
@@ -128,61 +124,55 @@ async function boot() {
   // Add dev skip buttons
   addDevButtons();
 
-  // A balance trial says so on the start screen, with the way back
-  if (balance.id) addTrialLabel();
-
-  // Title logo-button: click to start music + reveal menu
-  const titleEl = document.getElementById('start-title');
-  const revealEl = document.getElementById('start-reveal');
-  keyClickable(titleEl, 'Press or Perish — start');
-  titleEl.focus({ preventScroll: true });
-  // Enter or Space anywhere on the start screen starts, as the hint says
-  document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && !titleEl.classList.contains('settled')
-        && (document.activeElement === document.body || document.activeElement === titleEl)
-        && titleEl.offsetParent) {
-      e.preventDefault();
-      titleEl.click();
-    }
-  });
-  titleEl.addEventListener('click', () => {
-    if (titleEl.classList.contains('settled')) return;
-    // Warm up SFX AudioContext on first gesture
+  // Browsers allow sound after the first tap or key press, so the title music starts there
+  const wake = () => {
+    for (const t of ['pointerup', 'click', 'keydown']) document.removeEventListener(t, wake, true);
     SFX.warmUp();
-    SFX.play('click');
-    // Start title music
-    AudioManager.play('title');
-    // Settle title and reveal menu
-    titleEl.classList.add('settled');
-    titleEl.removeAttribute('role');
-    titleEl.tabIndex = -1;
-    document.getElementById('start-hint')?.remove();
-    document.getElementById('start-versions')?.remove();
-    Promise.all([Rum.klar, new Promise((resolve) => setTimeout(resolve, 400))]).then(() => {
-      revealEl.classList.add('visible');
-      document.getElementById('btn-continue')?.offsetParent
-        ? document.getElementById('btn-continue').focus({ preventScroll: true })
-        : document.getElementById('btn-new-run')?.focus({ preventScroll: true });
-      if (muteBtn) muteBtn.style.display = '';
-      AchievementsUI.showButton();
-      // Show dev buttons
-      const devBtn = document.getElementById('dev-skip-btn');
-      if (devBtn) devBtn.style.display = '';
-    });
+    if (AudioManager.getActiveTrack()) AudioManager.retryPlay();
+    else AudioManager.play('title');
+  };
+  for (const t of ['pointerup', 'click', 'keydown']) document.addEventListener(t, wake, true);
+
+  // The menu is open from the start. In 3D it waits until the room is ready.
+  Poster.start();
+  const revealEl = document.getElementById('start-reveal');
+  Rum.klar.then(() => {
+    revealEl.classList.add('visible');
+    if (muteBtn) muteBtn.style.display = '';
+    AchievementsUI.showButton();
+    const devBtn = document.getElementById('dev-skip-btn');
+    if (devBtn) devBtn.style.display = '';
+    // The version was chosen on another page: go straight on
+    const action = location.hash.slice(1);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (action === 'new') startNewRun();
+    else if (action === 'continue' && GameState.loadFromLocalStorage()) resumeSavedGame();
+  });
+  // Enter or Space in the menu presses the first button
+  document.addEventListener('keydown', (e) => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || document.activeElement !== document.body) return;
+    const first = [...revealEl.querySelectorAll('.start-btn')].find((b) => b.offsetParent);
+    if (!first || !revealEl.classList.contains('visible') || document.querySelector('#screen-start > [class*=overlay]')) return;
+    e.preventDefault();
+    first.click();
   });
 
   // Wire onboarding complete event
   document.addEventListener('onboarding-complete', (e) => {
-    const name = e.detail?.playerName || '';
-    if (name) {
-      state.playerName = name;
-      localStorage.setItem('pop_player_name', name);
-    }
-    startDayZero();
+    const go = (name) => {
+      if (name) {
+        state.playerName = name;
+        localStorage.setItem('pop_player_name', name);
+      }
+      if (e.detail?.skipped || state.runNumber > 1) startDay(1);
+      else startDayZero();
+    };
+    const name = e.detail?.playerName || localStorage.getItem('pop_player_name') || '';
+    // Skipped before the diploma was signed: only the name is needed
+    if (!name) showNamePrompt(go, returnToStart);
+    else go(name);
   });
-
-  // Choice between the original and the 3D version (only on the 2D page)
-  document.getElementById('btn-2d')?.addEventListener('click', () => titleEl.click());
+  document.addEventListener('onboarding-back', returnToStart);
 
   // Show best score if exists
   const best = localStorage.getItem('pop_best_score');
@@ -211,9 +201,20 @@ function scaleCanvas() {
   const hudH = 34;
   let vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
   let vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-  // Portrait phone where the player chose 2D: lay the game
-  // out for the long side and turn it 90° (clicks follow CSS transforms).
-  const sideways = document.documentElement.classList.contains('sideways') && vh > vw && vw <= 640;
+  // Upright phone: lay the 2D game out for the long side and turn it 90° (clicks follow CSS transforms).
+  const tall = vh > vw;
+  const upright = tall && vw <= 640;
+  const menu = document.getElementById('screen-start').classList.contains('active');
+  const root = document.documentElement;
+  root.classList.toggle('meny-upp', tall && menu);
+  if (tall && menu) {
+    const s = upright ? Math.min(vw / 250, vh / 440) : Math.min(vw / 420, vh / 746);
+    root.style.setProperty('--canvas-w', vw / s + 'px');
+    root.style.setProperty('--canvas-h', vh / s - hudH + 'px');
+    wrapper.style.transform = `translate(-50%, -50%) scale(${s})`;
+    return;
+  }
+  const sideways = upright;
   if (sideways) [vw, vh] = [vh, vw];
 
   const totalH = 360 + hudH;
@@ -231,43 +232,20 @@ function scaleCanvas() {
 
   // Update the CSS custom property — everything keyed to --canvas-w adapts
   document.documentElement.style.setProperty('--canvas-w', newW + 'px');
+  document.documentElement.style.setProperty('--canvas-h', '360px');
   wrapper.style.transform = `translate(-50%, -50%)${sideways ? ' rotate(90deg)' : ''} scale(${s})`;
 }
 
 /**
- * Start a new run (skip onboarding + day zero)
+ * Start a new game. The first time: the opening scenes, the trial day, then Monday.
+ * Someone who has played before meets the editor for one line about last time, then it is Monday.
+ * "Skip intro scenes" goes straight to Monday, see the onboarding-complete listener in boot().
+ * An old week is kept until Monday morning, so it is safe to turn back.
  */
 function startNewRun() {
-  // Clear any existing save — fresh run
-  GameState.clearSave();
-  refreshContinueButton();
-
-  state = GameState.createState();
-  state.runNumber = (parseInt(localStorage.getItem('pop_run_count') || '0')) + 1;
-  localStorage.setItem('pop_run_count', state.runNumber);
-
-  // Set town config for first town
-  activeTownConfig = DataLoader.getTownConfig(gameData.towns, state.currentTown);
-
-  // Switch to game soundtrack (looped)
-  AudioManager.play('game');
-
-  // Ask for name before starting
-  showNamePrompt((name) => {
-    state.playerName = name;
-    localStorage.setItem('pop_player_name', name);
-    startDay(1);
-  });
-}
-
-/**
- * Start tutorial (onboarding + day zero)
- */
-function startTutorial() {
   Rum.stad('smastad');
   state = GameState.createState();
   state.runNumber = (parseInt(localStorage.getItem('pop_run_count') || '0')) + 1;
-  localStorage.setItem('pop_run_count', state.runNumber);
 
   // Set town config for first town
   activeTownConfig = DataLoader.getTownConfig(gameData.towns, state.currentTown);
@@ -275,7 +253,10 @@ function startTutorial() {
   // Switch to game soundtrack (looped)
   AudioManager.play('game');
 
-  Onboarding.start();
+  const name = localStorage.getItem('pop_player_name') || '';
+  const played = state.runNumber > 1 && name;
+  const lastRun = JSON.parse(localStorage.getItem('pop_highscores') || '[]').at(-1);
+  Onboarding.start(name, played ? (lastRun ? (lastRun.survived ? 'won' : 'lost') : 'met') : null);
 }
 
 /**
@@ -436,6 +417,7 @@ function showDayZeroResults(story, interviewResult) {
 function startDay(dayNum) {
   state.day = dayNum;
   GameState.resetDay(state);
+  if (dayNum === 1 && state.runNumber) localStorage.setItem('pop_run_count', state.runNumber);
 
   // Auto-save at the start of each real day (skip Day Zero)
   if (dayNum >= 1) {
@@ -452,7 +434,13 @@ function startDay(dayNum) {
   TransitionScreen.show(state.day, state.deficit, () => {
     // After transition, show desk
     showDesk();
-  }, { townConfig: getTownConfig() });
+  }, { townConfig: getTownConfig(), stake: todaysStake() });
+}
+
+/** What today takes to keep the job */
+function todaysStake() {
+  const range = CompetitorAI.getCompetitorRange(state.day, getTownConfig());
+  return { ...ScoringEngine.getStake(state.deficit, range), range, max: balance.max, rival: getTownConfig()?.competitorName || 'Regionbladet' };
 }
 
 /**
@@ -463,6 +451,9 @@ function showDesk() {
   const townStories = getTownStories();
   const leads = DayGenerator.generateDayLeads(state.day, townStories, state.usedStoryIds);
   state.todayLeads = leads.map(l => l.id);
+
+  // The whole day the bar on top says what it takes
+  Components.updateStake(todaysStake());
 
   // Get boss note for today
   const bossNote = getBossNote(state.day, state.deficit);
@@ -511,7 +502,7 @@ function startInterview(story) {
 
     // Move to publish
     showPublish(story, result);
-  }, { townConfig: getTownConfig() });
+  }, { townConfig: getTownConfig(), onPoints: (points) => Components.updateStake(todaysStake(), points) });
 }
 
 /**
@@ -732,10 +723,10 @@ function getBossNote(day, deficit) {
   const bossName = getTownConfig()?.bossName || 'Gunnar';
 
   // Check deficit-specific notes first
-  if (deficit <= -10 && notes.danger) {
+  if (deficit <= -7 && notes.danger) {
     return { text: injectName(pickUnused(notes.danger, state.usedBossNotes)), name: bossName };
   }
-  if (deficit <= -5 && notes.warning) {
+  if (deficit <= -4 && notes.warning) {
     return { text: injectName(pickUnused(notes.warning, state.usedBossNotes)), name: bossName };
   }
 
@@ -769,9 +760,9 @@ function getBossQuote(deficit, day) {
   if (!quotes) return '';
 
   let pool;
-  if (deficit <= -12)     pool = quotes.critical;
-  else if (deficit <= -8) pool = quotes.bad;
-  else if (deficit <= -3) pool = quotes.warning;
+  if (deficit <= -7)      pool = quotes.critical;
+  else if (deficit <= -5) pool = quotes.bad;
+  else if (deficit <= -2) pool = quotes.warning;
   else if (deficit >= 5)  pool = quotes.great;
   else if (deficit >= 2)  pool = quotes.good;
   else                    pool = quotes.neutral;
@@ -924,14 +915,32 @@ function showHighscoreBoard() {
 /**
  * Show a quick name prompt for New Game (no tutorial)
  */
-function showNamePrompt(callback) {
-  const startScreen = document.getElementById('screen-start');
+function showNamePrompt(callback, onBack) {
+  if (document.querySelector('.name-prompt-overlay')) return;
   // Create modal overlay
   const overlay = document.createElement('div');
   overlay.className = 'name-prompt-overlay';
   
   const card = document.createElement('div');
   card.className = 'name-prompt-card';
+
+  // Way back: the cross, Escape or a click beside the card
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'name-prompt-close';
+  close.setAttribute('aria-label', 'Back');
+  close.textContent = '✕';
+  const back = () => {
+    if (!overlay.isConnected) return;
+    SFX.play('click');
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+    onBack();
+  };
+  const onKey = (e) => { if (e.key === 'Escape') back(); };
+  close.addEventListener('click', back);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) back(); });
+  document.addEventListener('keydown', onKey);
   
   const label = document.createElement('div');
   label.className = 'name-prompt-label';
@@ -962,6 +971,7 @@ function showNamePrompt(callback) {
     if (!name) return;
     SFX.play('stamp');
     overlay.remove();
+    document.removeEventListener('keydown', onKey);
     callback(name);
   }
   
@@ -970,11 +980,12 @@ function showNamePrompt(callback) {
     if (e.key === 'Enter') submit();
   });
   
+  card.appendChild(close);
   card.appendChild(label);
   card.appendChild(input);
   card.appendChild(btn);
   overlay.appendChild(card);
-  startScreen.appendChild(overlay);
+  document.querySelector('.screen.active').appendChild(overlay);
   
   setTimeout(() => input.focus(), 100);
 }
@@ -1114,11 +1125,6 @@ function showTownAdvance(nextTown) {
 function returnToStart() {
   AudioManager.play('title');
   ScreenManager.switchTo('start');
-  // Re-settle the title so the menu is visible
-  const titleEl = document.getElementById('start-title');
-  const revealEl = document.getElementById('start-reveal');
-  if (titleEl) titleEl.classList.add('settled');
-  if (revealEl) revealEl.classList.add('visible');
   // Update continue button state
   refreshContinueButton();
 }
@@ -1131,20 +1137,6 @@ function isDevMode() {
   const host = location.hostname;
   return host === 'localhost' || host === '127.0.0.1' || host === ''
     || new URLSearchParams(location.search).has('dev');
-}
-
-/**
- * Balance trial (?balans=a or b): name it on the start screen and link back to the real game
- */
-function addTrialLabel() {
-  const label = document.createElement('div');
-  label.className = 'trial-label';
-  label.textContent = `Trial ${balance.name} · `;
-  const back = document.createElement('a');
-  back.href = `${location.pathname}?balans=0`;
-  back.textContent = 'Back to the real game';
-  label.appendChild(back);
-  document.getElementById('screen-start').appendChild(label);
 }
 
 /**

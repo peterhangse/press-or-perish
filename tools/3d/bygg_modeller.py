@@ -172,7 +172,7 @@ for a in(.4,1.9,4.2): m.stang('emalj',(.02*math.cos(a),.02*math.sin(a),.034),(.0
 m.spara()
 m=M('vaggklocka'); m.rulle('bakelit',0,0,0,.17,.05,rot=(pi/2,0,0),mitt=True,bev=.01); m.rulle('emalj',0,-.022,0,.148,.012,rot=(pi/2,0,0),mitt=True)
 for i in range(12): a=i*pi/6; m.lada('svart',.125*math.sin(a),-.0295,.125*math.cos(a)-.012,.008 if i%3 else .014,.003,.024,0,rot=(0,a,0))
-m.lada('svart',.028,-.031,-.0325+.022,.012,.003,.085,0,rot=(0,2.15,0)); m.lada('svart',.05,-.033,-.001,.008,.003,.12,0,rot=(0,pi/2,0)); m.rulle('massing',0,-.034,0,.009,.006,rot=(pi/2,0,0),mitt=True); m.spara()
+m.rulle('massing',0,-.034,0,.009,.006,rot=(pi/2,0,0),mitt=True); m.spara()
 m=M('anslagstavla'); m.lada('tra_morkt',0,0,0,1.3,.03,.85,.006); m.lada('kork',0,-.012,.03,1.24,.02,.79,0)
 for i in range(13): b=rnd.uniform(.1,.24); m.lada(rnd.choice(('papper','papper','tidning')),rnd.uniform(-.48,.48),-.0245-i*.0006,rnd.uniform(.08,.52),b,.0015,b*rnd.uniform(.9,1.4),0,rot=(0,byt(.12),0))
 for i in range(9): m.klot(rnd.choice(('plat_rod','massing')),rnd.uniform(-.5,.5),-.034,rnd.uniform(.2,.74),.008)

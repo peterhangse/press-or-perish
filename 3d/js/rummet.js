@@ -21,7 +21,7 @@ export const aktiv = true;
 
 const V = a => new THREE.Vector3(a[0], a[2], -a[1]);               // layout.json has z up, three.js has y up
 const lugn = matchMedia('(prefers-reduced-motion:reduce)').matches, liten = Math.min(innerWidth, innerHeight) < 560, vanta = s => new Promise(r => setTimeout(r, s * 1000));
-const staende = () => innerHeight > innerWidth, rot = document.documentElement, pek = rot.classList.contains('pek'); // pek = the version for a large touch screen, see touch/
+const staende = () => innerHeight > innerWidth, rot = document.documentElement, pek = rot.classList.contains('pek'); // pek = a large screen, see large.css
 let pa = false, r, scen, kam, komp, bloom, ton, L, F, BOSS, INFO, stadId = 'smastad', chefer;
 const tex = {}, mats = {}, modell = {}, rum = {}, figurer = {}; let PLATS = {}, nu = null, tid = 'morgon', person = null, damm, regn, bas = {}, hog = [];
 
@@ -58,6 +58,7 @@ async function bygg() {
   }
   mats.siluett = new THREE.MeshBasicMaterial({ color: '#1a202b' }); for (const n of ['tapet', 'tra_morkt', 'golv', 'linoleum']) bas[n] = { c: mats[n].color.clone(), map: mats[n].map, nm: mats[n].normalMap };
   const g = await allt; for (const n of [...new Set(Object.values(L.rum).flatMap(x => (x.delar || []).map(d => d.modell)))]) { const q = modell[n] = new THREE.Group(), o = g.getObjectByName(n); q.add(o); kla(o, !/^(rum_|stad)/.test(n)); }
+  utanVisare(modell.vaggklocka); new MutationObserver(stallKlockan).observe(document.getElementById('clock-time'), { childList: true, characterData: true, subtree: true });
   vader(); addEventListener('resize', storlek); storlek(); addEventListener('pointermove', e => { mus.x = e.clientX / innerWidth * 2 - 1; mus.y = e.clientY / innerHeight * 2 - 1; });
   await Promise.all(['26px "Special Elite"', '26px "Courier Prime"', '26px "Bebas Neue"', '26px "Reenie Beanie"'].map(f => document.fonts.load(f).catch(() => 0)));
   gaTill('redaktion'); satt(chefer.smastad); person.uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); skift(staende() ? 0 : -.2, 0, true); requestAnimationFrame(ruta);
@@ -83,7 +84,7 @@ const platsFor = s => PLATS[stadId]?.[s.id] || 'kafe';
 const himlar = {}; function himmel([a, b]) { return himlar[a + b] ||= (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, a); g.addColorStop(.55, b); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(); }
 function byggRum(n) {
   const d = L.rum[n], g = new THREE.Group(), still = new THREE.Group(); g.visible = false; let ut = d.utsikt;
-  for (const p of d.delar) { const o = modell[p.modell].clone(); o.position.copy(V([p.x, p.y, p.z])); o.rotation.y = p.rot * Math.PI / 180; o.scale.setScalar(p.skala); still.add(o); if (p.modell === 'stad') ut = [p.x, p.y, p.z]; }
+  for (const p of d.delar) { const o = modell[p.modell].clone(); o.position.copy(V([p.x, p.y, p.z])); o.rotation.y = p.rot * Math.PI / 180; o.scale.setScalar(p.skala); still.add(o); if (p.modell === 'vaggklocka') g.add(visare(o)); if (p.modell === 'stad') ut = [p.x, p.y, p.z]; }
   g.add(slaIhop(still)); if (ut) { g.userData.stad = utsikt(V(ut)); g.add(g.userData.stad); }
   g.userData.ljus = L.ljus[n].map(l => { let a; const c = new THREE.Color(l.farg);
     if (l.typ === 'punkt') a = new THREE.PointLight(c, l.lumen / 95, l.radie * 1.6, 1.7);
@@ -91,6 +92,24 @@ function byggRum(n) {
     else { a = new THREE.SpotLight(c, l.typ === 'spot' ? l.lumen / 95 : l.lumen / 62, l.typ === 'spot' ? 4 : 12, (l.vinkel || 56) * Math.PI / 180, .9, 1.55); a.target.position.copy(V(l.mot)); g.add(a.target); }
     a.position.copy(V([l.x, l.y, l.z])); if (l.skugga || (l.typ === 'yta' && !liten)) { a.castShadow = true; a.shadow.mapSize.setScalar(l.typ === 'punkt' ? 512 : 1024); a.shadow.bias = -.0012; a.shadow.normalBias = .018; a.shadow.radius = 5; a.shadow.camera.near = .06; } g.add(a); return { a, tid: l.tid }; });
   g.userData.hemi = new THREE.HemisphereLight('#fff', '#fff', 1); g.add(g.userData.hemi); scen.add(g); rum[n] = g;
+}
+/** Hands for the wall clock. They sit on the axle and show the same time as the bar on top. */
+const urverk = [];
+function visare(klocka) {
+  const g = new THREE.Group(); g.position.copy(klocka.position); g.rotation.copy(klocka.rotation);
+  const hand = (l, b, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b, l, .003).translate(0, l * .5 - .018, 0), mats.svart); m.position.z = z; g.add(m); return m; };
+  urverk.push({ tim: hand(.09, .012, .032), min: hand(.13, .008, .036) }); stallKlockan(); return g;
+}
+function stallKlockan() {
+  const [t, m] = (document.getElementById('clock-time')?.textContent || '08:00').split(':').map(Number);
+  for (const u of urverk) { u.min.rotation.z = -m / 60 * Math.PI * 2; u.tim.rotation.z = -(t % 12 + m / 60) / 12 * Math.PI * 2; }
+}
+/** The clock model came with two loose hands beside the axle. Only the twelve marks are kept. */
+function utanVisare(o) {
+  o.updateMatrixWorld(true); const p = new THREE.Vector3(), c = new THREE.Vector3();
+  o.traverse(d => { if (!d.isMesh || d.material.name !== 'svart') return; const a = d.geometry.attributes.position, i = d.geometry.index, kvar = [];
+    for (let k = 0; k < i.count; k += 3) { c.set(0, 0, 0); for (let n = 0; n < 3; n++) c.add(p.fromBufferAttribute(a, i.getX(k + n)).applyMatrix4(d.matrixWorld)); c.divideScalar(3); const v = Math.round(Math.atan2(c.x, c.y) / (Math.PI / 6)) * Math.PI / 6; if (Math.hypot(c.x - .125 * Math.sin(v), c.y - .125 * Math.cos(v)) < .016) kvar.push(i.getX(k), i.getX(k + 1), i.getX(k + 2)); }
+    d.geometry = d.geometry.clone(); d.geometry.setIndex(kvar); });
 }
 /** What each town puts outside the window: chimneys in Industristad, cranes and masts in Kuststad */
 function utsikt(p) {
@@ -215,7 +234,8 @@ export function skarm(id) {
 let forra = null;
 export function steg(s, alla) {
   Ljud.avbryt(); const avsked = alla.some(q => q.type === 'town-unlock'), boss = s.type === 'boss';
-  if (boss) { const i = alla.filter(q => q.type === 'boss').indexOf(s), f = chefFil(); setTimeout(() => Ljud.saga(f, (avsked ? 'farval_' : 'intro_') + i), 260); }
+  if (s.again) setTimeout(() => Ljud.saga('gunnar_igen', s.again), 260);
+  else if (boss) { const i = alla.filter(q => q.type === 'boss').indexOf(s), f = chefFil(); setTimeout(() => Ljud.saga(f, (avsked ? 'farval_' : 'intro_') + i), 260); }
   document.getElementById('screen-onboarding').dataset.steg = s.type; if (!pa) return; const forst = s === alla[0]; if (forst) { rensaBord(); forra = null; }
   if (boss) { if (forra !== 'boss') { gaTill('redaktion', avsked ? 'kvall' : 'morgon'); satt(chefer[stadId]); const u = uppvy(); kamera([[u[0][0] - .5, u[0][1] - .5, u[0][2] + .18], u[1]], 0); kamera(u, 2.4); staende() ? skift(0, .06, true) : skift(.17, 0, true); } person.uttryck({ warm: 'open', serious: 'guarded', intense: 'hostile' }[s.mood] || s.mood); dampa(1); }
   else if (s.type === 'title-card') { dampa(.12); }
@@ -256,7 +276,7 @@ export function chef(text) {
 export function kvall(opts) { Ljud.avbryt(); if (!pa) return; gaTill('redaktion', 'kvall'); satt(chefer[stadId]); const d = opts.deficitAfter; person.uttryck(d <= -5 ? 'hostile' : d >= 2 ? 'open' : 'guarded'); const u = uppvy(); kamera([[-.6, -.3, 1.5], u[1]], 0); kamera(u, 3); staende() ? skift(.22, .27, true) : skift(.2, 0, true); dampa(1); }
 /** The last evening. Returns what the editor says. */
 export function slut(klarade, d, namn) {
-  const b = BOSS?.[stadId], k = d >= 5 ? 'dominant' : d >= -3 ? 'decent' : 'barely', t = b ? (klarade ? b.gameover_survived[k] : b.gameover_fired.text).replace(/\{name\}/g, namn) : ''; Ljud.avbryt(); setTimeout(() => Ljud.saga(chefFil(), klarade ? k : 'fired'), 1500);
+  const b = BOSS?.[stadId], k = d > 0 ? 'dominant' : d >= -5 ? 'decent' : 'barely', t = b ? (klarade ? b.gameover_survived[k] : b.gameover_fired.text).replace(/\{name\}/g, namn) : ''; Ljud.avbryt(); setTimeout(() => Ljud.saga(chefFil(), klarade ? k : 'fired'), 1500);
   if (pa) { rensaBord(); gaTill('redaktion', 'kvall'); satt(chefer[stadId]).uttryck(klarade ? 'neutral' : 'hostile'); const u = uppvy(); kamera(u, 0); kamera([[-.9, -.55, 1.7], u[1]], 14); staende() ? skift(0, .26, true) : skift(.22, 0, true); dampa(.8); } return t;
 }
 

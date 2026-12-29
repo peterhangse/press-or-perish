@@ -190,7 +190,7 @@ function getPerishedEpilogue(days, name, townName) {
  * Survived message based on final deficit
  */
 function getSurvivedMessage(deficit) {
-  if (deficit >= 0) {
+  if (deficit > 0) {
     return 'You beat the competition. Not by much, but enough.';
   }
   if (deficit >= -5) {

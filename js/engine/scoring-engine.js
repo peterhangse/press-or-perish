@@ -2,21 +2,10 @@
  * SCORING ENGINE — Points, deficit, and end-of-day math
  * Pure functions. No DOM. Portable to Godot.
  *
- * Formula: Total = base_value + (tier * 2)
- * Range: 2 (lowest base, tier 0) to 14 (base 8, tier 3)
+ * Points per interview are counted in interview-engine.js with the numbers in balance.js: 1 to 13.
  * Deficit: player_score - competitor_score, cumulative
  * Threshold: -10 = PERISHED
  */
-
-/**
- * Calculate points earned for a story interview
- * @param {number} baseValue - Story base value (2-8)
- * @param {number} tier - Tier reached (0-3)
- * @returns {number} Total points
- */
-export function calculatePoints(baseValue, tier) {
-  return baseValue + (tier * 2);
-}
 
 /**
  * Calculate deficit change for the day
@@ -56,6 +45,15 @@ export function getDeficitSeverity(deficit) {
  */
 export function getDeficitFillPercent(deficit) {
   return Math.min(100, Math.max(0, (Math.abs(deficit) / 10) * 100));
+}
+
+/**
+ * What today takes. `safe` is enough whatever the competitor prints, below `chance` nothing can save you.
+ * @param {number} deficit - Deficit this morning
+ * @param {{min: number, max: number}} range - The competitor's possible scores today
+ */
+export function getStake(deficit, range) {
+  return { safe: Math.max(0, range.max - deficit - 9), chance: Math.max(0, range.min - deficit - 9) };
 }
 
 /**

@@ -30,7 +30,7 @@ with sync_playwright() as p:
         def byt(r):
             s=r.fetch(); t=s.text(); n=andra(t); assert n!=t,'plantering tog inte: '+a.plantera; r.fulfill(response=s,body=n)
         g.route(m,byt)
-    g.add_init_script(SNABB); g.add_init_script("addEventListener('DOMContentLoaded',()=>{"+REG+"})"); U=a.url+('3d/' if D3 else 'touch/' if PEK else '')+a.fraga; g.goto(U)
+    g.add_init_script(SNABB); g.add_init_script("addEventListener('DOMContentLoaded',()=>{"+REG+"})"); U=a.url+('3d/' if D3 else '?kiosk=20' if PEK else '')+a.fraga; g.goto(U)
     if a.stad:
         i={'smastad':0,'industristad':1,'kuststad':2}[a.stad]; g.evaluate("s=>localStorage.setItem('pop_save',JSON.stringify(s))",{'saveVersion':2,'savedAt':'x','day':1,'deficit':0,'playerName':'Peter','runNumber':1,'dayHistory':[],'usedStoryIds':[],'usedBossQuotes':[],'usedBossNotes':[],'currentTown':a.stad,'townIndex':i,'townHistory':[]}); g.reload()
     def klick(js,namn): logg.append(namn); return g.evaluate(js)
@@ -64,11 +64,12 @@ with sync_playwright() as p:
                 elif h=='dubbel': klick("(()=>{const k=__regler.knappar().filter(e=>e.closest('.screen.active')&&!e.matches('a'));if(!k.length)return;const e=k[Math.floor(k.length/2)];e.click();e.click()})()",'dubbelklick')
                 continue
             v=g.evaluate("""([d3,r1,r2])=>{const Q=s=>document.querySelector(s),K=__regler.knappar(),akt=Q('.screen.active');
-              const panel=Q('.achievements-panel.open .achievements-close,.achievements-close,.highscore-close,.highscore-overlay button'); if(panel){panel.click();return 'stäng panel'}
+              const panel=Q('.achievements-panel.open .ach-close-btn,.achievements-panel.open .achievements-close,.achievements-close,.highscore-close,.highscore-overlay button'); if(panel){panel.click();return 'stäng panel'}
               const inp=[...document.querySelectorAll('#diploma-name,.name-prompt-input')].find(e=>__regler.syns(e)); if(inp&&!inp.value.trim()){inp.value=['Peter','Åsa-Britt','X','<b>Q</b>'][Math.floor(r1*4)];inp.dispatchEvent(new Event('input',{bubbles:true}));return 'namn '+inp.value}
+              const val=Q(`.version-card[data-version="${d3?'3d':'2d'}"]`); if(val){if(r1<.2){Q('.version-back').click();return 'ångra valet'} val.click();return 'välj version'}
               const bak=Q('.flyin-backdrop'); if(bak){bak.click();return 'stäng lapp'}
               const pek=document.documentElement.classList.contains('pek'); if(pek){const v=Q('.vila-knapp');if(v&&r1<.7){v.click();return 'är kvar'} const t=[...document.querySelectorAll('.tangent:not(:disabled)')];if(t.length){const e=r2<.25&&!Q('.klar').disabled?Q('.klar'):t[Math.floor(r1*t.length)];e.click();return 'tangent '+e.textContent} if(akt.id==='screen-desk'&&!akt.classList.contains('vid-bordet')&&document.querySelector('.lead-card')&&!Q('.flyin-backdrop')){akt.click();return 'ner till bordet'}}
-              if(akt.id==='screen-desk'){const inv=Q('.desk-investigate-btn'); const kort=[...document.querySelectorAll('.lead-card')]; if(!kort.length)return 'vänta'; if(d3){ if(!window.__rum.vidBordet){akt.click();return 'ner till bordet'} if(!akt.classList.contains('laser')){return ['papper',Math.floor(r1*kort.length)]} if(r2<.35){const b=[...document.querySelectorAll('.las-rad button')].filter(e=>!e.disabled);b[Math.floor(r1*b.length)]?.click();return 'bläddra'} inv.click();return 'undersök'}
+              if(akt.id==='screen-desk'){const inv=Q('.desk-investigate-btn'); const kort=[...document.querySelectorAll('.lead-card')]; if(!kort.length)return 'vänta'; if(d3&&!pek){ if(!window.__rum.vidBordet){akt.click();return 'ner till bordet'} if(!akt.classList.contains('laser')){return ['papper',Math.floor(r1*kort.length)]} if(r2<.35){const b=[...document.querySelectorAll('.las-rad button')].filter(e=>!e.disabled);b[Math.floor(r1*b.length)]?.click();return 'bläddra'} inv.click();return 'undersök'}
                 if(r2<.6||!Q('.lead-card.selected')){kort[Math.floor(r1*kort.length)].click();return 'välj tips'} inv.click();return 'undersök'}
               let k=K.filter(e=>(akt.contains(e)||e.closest('[class*=overlay],[class*=prompt]'))&&!e.matches('a,.mute-btn,.achievements-btn,.boss-note-close')); if(akt.id==='screen-start'&&k.length>1&&r2<.75){const c=Q('#btn-continue');if(c&&__regler.syns(c)){c.click();return 'fortsätt'}} if(akt.id==='screen-start'&&r2>.97){const l=K.find(e=>e.matches('#start-switch,#btn-3d'));} 
               if(!k.length){ if(akt.id==='screen-interview'&&d3)Q('.interview-dialogue')?.click(); return 'vänta'} const e=k[Math.floor(r1*k.length)]; const t=(e.textContent||e.id).trim().slice(0,28); e.click(); return 'klick '+__regler.namn(e)+' '+t}""",[D3,R.random(),R.random()])

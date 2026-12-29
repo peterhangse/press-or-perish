@@ -2,6 +2,7 @@
  * TRANSITION SCREEN — Day header with fade-in animations
  */
 
+import { finger } from './touch.js';
 import * as SFX from '../engine/sfx-engine.js';
 import * as Rum from '../rum.js';
 import { getDeficitColor } from './components.js';
@@ -51,7 +52,7 @@ export function show(day, deficit, onDone, extraOpts = {}) {
 
     const hint = document.createElement('div');
     hint.className = 'transition-hint';
-    hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
+    hint.textContent = finger() ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
     container.appendChild(hint);
 
     SFX.play('ambientTick');
@@ -116,14 +117,24 @@ export function show(day, deficit, onDone, extraOpts = {}) {
   mood.textContent = getMoodText(day, deficit);
   container.appendChild(mood);
 
+  // What today takes. The competitor is never a surprise, so a lost week is lost on the choices.
+  const stake = day > 0 && extraOpts.stake;
+  const danger = stake && deficit <= -7;
+  if (stake) {
+    const el = document.createElement('div');
+    el.className = `transition-stake${danger ? ' danger' : ''}`;
+    el.textContent = getStakeText(stake);
+    container.appendChild(el);
+  }
+
   // Click to skip hint
   const hint = document.createElement('div');
   hint.className = 'transition-hint';
-  hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
+  hint.textContent = finger() ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
   container.appendChild(hint);
 
-  // Auto-advance after 3 seconds, or click to skip
-  SFX.play('ambientTick');
+  // Auto-advance, or click to skip
+  SFX.play(danger ? 'tension' : 'ambientTick');
   let done = false;
   const finish = () => {
     if (done) return;
@@ -134,7 +145,15 @@ export function show(day, deficit, onDone, extraOpts = {}) {
   container.addEventListener('click', finish);
   keyClickable(container, 'Continue');
   container.focus({ preventScroll: true });
-  setTimeout(finish, 3000);
+  setTimeout(finish, stake ? 6500 : 3000);
+}
+
+/** One or two short sentences: what the rival will print, and what that takes */
+function getStakeText({ safe, chance, range, max, rival }) {
+  const them = `${rival} will score ${range.min}–${range.max} today.`;
+  if (safe < 2) return them;
+  if (safe <= max) return `${them} You need ${safe} to be sure you keep your job.`;
+  return `${them} Nothing is safe today. Below ${chance} and you are out.`;
 }
 
 /**
@@ -143,9 +162,8 @@ export function show(day, deficit, onDone, extraOpts = {}) {
 function getMoodText(day, deficit) {
   if (day === 0) return 'Time to show them what you\'ve got.';
   if (day === 1) return 'A fresh start.';
-  if (deficit <= -12) return 'This could be your last day.';
-  if (deficit <= -8) return 'The pressure is crushing.';
-  if (deficit <= -5) return 'The pressure builds. The competition leads.';
-  if (deficit >= 0) return 'You\'re ahead. Keep it up.';
+  if (deficit <= -7) return day === 5 ? 'One last front page.' : 'This could be your last day.';
+  if (deficit <= -4) return 'The pressure builds. The competition leads.';
+  if (deficit > 0) return 'You\'re ahead. Keep it up.';
   return 'Another day. Another chance.';
 }

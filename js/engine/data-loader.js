@@ -2,6 +2,8 @@
  * DATA LOADER — Fetches JSON data files
  */
 
+import { setApproaches } from './balance.js';
+
 let storiesCache = null;
 let npcsCache = null;
 let bossCache = null;
@@ -11,12 +13,14 @@ let townsCache = null;
  * Load all game data
  */
 export async function loadAllData() {
-  const [stories, npcs, boss, towns] = await Promise.all([
+  const [stories, npcs, boss, towns, approaches] = await Promise.all([
     loadStories(),
     loadNPCs(),
     loadBossDialogue(),
     loadTowns(),
+    fetch('data/approaches.json').then((r) => r.json()),
   ]);
+  setApproaches(approaches);
   return { stories, npcs, boss, towns };
 }
 

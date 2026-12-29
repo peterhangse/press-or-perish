@@ -62,22 +62,23 @@ Each town is a self-contained 5-day run with its own stories (40 per town, 120 t
 ## 2. HOW TO PLAY — FULL PLAYER JOURNEY
 
 ### 2.1 First Launch: Start Screen
-The start screen first asks which version to play: **2D, the original**, **3D, inside the newsroom**, or **Touch, for a big touch screen**. All run the same game, texts, rules, music, achievements and endings. 2D and 3D share one save file, so a week started in one can be continued in the other. The menu in each version has a link to the other. The 2D original must always remain available. On an upright phone the choice is shown at once: 2D is laid out sideways, 3D has its own upright layout. The 3D page lives in `3d/`, see CONTEXT.md.
-
-The touch version (`touch/`) is made for a shared screen of about 32 inches, lying or upright. Everything works with one tap: all papers on the desk are readable at once, names are typed on keys on the screen, and a tap anywhere shows the whole line. After 120 seconds without a tap it asks if the player is still there, and 30 seconds later it clears the name, the week and the achievements for the next visitor. It keeps its own save, and its highscores show initials only.
-
-The game opens to a desktop-style start screen with the title **"PRESS OR PERISH"** in large typewritten text. The title is initially non-interactive — clicking it triggers the title music and reveals the menu below.
+The front page is the same in every version: the newsroom at night behind the title **"PRESS OR PERISH"**, rain in the window, and a short menu that is open from the start. The title music starts with the first tap or key press.
 
 **Menu options:**
-- **New Game** — Skips the tutorial, prompts for name, starts at Day 1
-- **Continue** — Resumes a saved game (only visible if a save exists in localStorage)
-- **Tutorial** — Runs the full onboarding sequence + Day Zero
+- **Continue** — Resumes a saved week in the version it was last played in (only visible if there is one)
+- **New Game** — Asks **"How do you want to play?"**: **2D, the original**, or **3D, inside the newsroom**. Then the opening scenes begin (see 2.2–2.4)
 - **Highscores** — Shows the Press Archive (all completed runs sorted by points)
+
+Both versions run the same game, texts, rules, music, achievements and endings, and share one save file. The 2D original must always remain available. On an upright phone the menu stands, 2D is laid out sideways and 3D has its own upright layout. The 3D page lives in `3d/`, see CONTEXT.md.
+
+**Touch screens:** both versions feel it when the player uses a finger. On a large screen the name is typed on keys on the screen (a real keyboard works too). In 3D, every screen larger than a phone shows all papers on the desk at once, readable and large enough for a finger.
+
+**Kiosk mode** (`?kiosk`) is for a screen in a public place. It has its own save, its highscores show initials only, and after 120 seconds without a tap it asks if the player is still there. 30 seconds later the name, the week and the achievements are cleared for the next visitor. Outside kiosk mode nothing is ever cleared.
 
 A persistent **mute button** (♪ on/off) appears in the top-right corner of the game wrapper, controlling both soundtrack and SFX.
 
-### 2.2 Tutorial Path: Onboarding Sequence
-If the player selects Tutorial, they experience a 13-step narrative sequence:
+### 2.2 Opening Scenes
+The first time, New Game opens with a 13-step narrative sequence. **Skip intro scenes** on every scene goes straight to Monday, and the first one has a way back to the menu:
 
 | Step | Type | Content |
 |------|------|---------|
@@ -107,14 +108,14 @@ After onboarding, a **tutorial day** runs with training wheels:
 - Results show the blowout with a message: "This is what we're up against."
 - Day Zero does NOT affect the real deficit → starts fresh at Day 1
 
-### 2.4 New Game Path
-If New Game is selected, the player gets a **name prompt modal** (pre-filled with last used name), then jumps straight to Day 1 with all mechanics unlocked.
+### 2.4 Returning Players
+Someone who has started a week before meets the editor for one line about how it went last time (won, lost or neither), then it is Monday: no letters and no trial day. **Watch the whole intro** is always there. If the name is not known, a **name prompt** asks for it. It can be closed, and a saved week is not cleared until the new Monday begins.
 
 ### 2.5 The Daily Loop (Days 1-5)
 Each day follows this exact sequence:
 
 ```
-Day Transition Screen (3 seconds, auto-advance)
+Day Transition Screen (what the competitor will score today, and what that takes)
     ↓
 Morning Desk (8 leads, pick 1)
     ↓
@@ -285,12 +286,17 @@ Each interview resolves to a tier (0-3) based on the Q1→Q2 combination chosen:
 
 | Tier | Bonus | Example (base 6) | Meaning |
 |---|---|---|---|
-| 0 | +0 | 6 pts | Base facts only |
-| 1 | +2 | 8 pts | Basic additional info |
-| 2 | +4 | 10 pts | Strong story with details |
-| 3 | +6 | 12 pts | Full investigation uncovered |
+| 0 | +0 | 3 pts | Base facts only |
+| 1 | +2 | 5 pts | Basic additional info |
+| 2 | +4 | 7 pts | Strong story with details |
+| 3 | +6 | 9 pts | Full investigation uncovered |
 
-**Total score range per day:** 2 (base-2, tier 0) to 14 (base-8, tier 3).
+**Points for a day** = half the news value, rounded up (1–4) + 3 if the opening question suits the person + the tier bonus. **1 to 13.**
+Every person has one opening that gets them talking and one that shuts them up (`data/approaches.json`). The wrong one gives nothing and takes away the best follow-up question. The person's description is the clue.
+
+### 4.3b Difficulty
+A roguelike week should usually be lost at first and won by reading people. Slay the Spire 2 reports 25 % won runs overall and 16 % on its first level (Mega Crit, May 2026), and studies of suspense find that games are most enjoyable while the outcome is open. Measured with the game's own code (`node tools/bugtest/balans.mjs`), all three towns in a row: right six times out of ten 7 %, seven times out of ten 34 %, nine times out of ten 90 %. Good tips and random answers survive the first week in 9 % of the cases.
+The competitor scores Småstad 7–10, 8–11, 10–13, 11–15, 12–15; Industristad 8–11, 10–13, 10–14, 12–15, 12–16; Kuststad 7–10, 9–12, 11–14, 11–15, 13–16. The range is always shown in the morning, so a lost week is lost on the choices. From the day when 4 points or more are needed, the bar on top says how many and how many the interview has given so far. Seven or more behind, the light closes in and the editor's danger notes begin.
 
 ### 4.4 Deficit System
 - Starts at 0
@@ -454,8 +460,8 @@ A sticky note pinned on the desk, refreshed daily. Drawn from per-town pools to 
 |---|---|
 | Day 1 | "Welcome, {name}. Prove I didn't make a mistake." |
 | Day 2-5 | 3 quotes per day pool |
-| Deficit ≤ -5 (warning) | 3 warning quotes |
-| Deficit ≤ -10 (danger) | 3 danger quotes (overrides day pool) |
+| Deficit ≤ -4 (warning) | 3 warning quotes |
+| Deficit ≤ -7 (danger) | 3 danger quotes (overrides day pool) |
 | Default fallback | "Deliver." / "Get to work." / "Stories don't write themselves, {name}." |
 
 ### 7.2 Result Quotes (End of Day)
@@ -463,10 +469,10 @@ Boss reaction on the results screen, shown as a yellow sticky note that flies in
 
 | Deficit Range | Pool |
 |---|---|
-| ≤ -12 | critical (4 quotes) |
-| -8 to -12 | bad (4 quotes) |
-| -3 to -8 | warning (4 quotes) |
-| -3 to +2 | neutral (4 quotes) |
+| ≤ -7 | critical (4 quotes) |
+| -5 to -6 | bad (4 quotes) |
+| -2 to -4 | warning (4 quotes) |
+| -1 to +1 | neutral (4 quotes) |
 | ≥ +2 | good (4 quotes) |
 | (also: great pool) | 4 quotes for strong leads |
 
@@ -530,9 +536,9 @@ Visible on desk, interview, publish, and results screens. Sits above the 640×36
 4. **Town Name** — Current town displayed in the HUD (e.g., "Småstad", "Industristad", "Kuststad")
 
 ### 8.2 Screen: Start
-- Brown desk background
-- Large title "PRESS OR PERISH" — clickable to start music
-- After click: title settles, menu slides in with New Game, Continue (if save exists), Tutorial, Highscores buttons
+- The newsroom behind the menu (`#poster`, rain and dust drawn by `js/ui/poster.js`; the live room in 3D)
+- Large title "PRESS OR PERISH"
+- Menu: Continue (if save exists), New Game, Highscores
 - Best score display if exists
 - Byline: "Created by Peter Hang."
 
@@ -1008,6 +1014,7 @@ Achievements are stored in localStorage as `pop_achievements` (JSON array of unl
 | Key | Type | Description |
 |---|---|---|
 | `pop_muted` | "true"/"false" | Audio mute preference |
+| `pop_version` | "2d"/"3d" | Where Continue opens the week |
 | `pop_player_name` | string | Last entered player name |
 | `pop_run_count` | number | Total runs started |
 | `pop_best_score` | number | Highest total score across all runs |
@@ -1057,7 +1064,7 @@ The save is a full snapshot of the game state object (§12.4), written to localS
 ### 13.1 Stack
 - **Language:** Vanilla JavaScript (ES6 modules, `import`/`export`)
 - **Markup:** Single `index.html` with empty screen containers
-- **Styling:** 10 CSS files, CSS custom properties, no preprocessor
+- **Styling:** 11 CSS files, CSS custom properties, no preprocessor
 - **Build:** Zero build tools, zero frameworks, zero dependencies
 - **Data:** JSON files fetched at runtime (stories, NPCs, boss dialogue, towns)
 - **Audio:** 3 MP3 soundtrack files + Web Audio API synthesized SFX
@@ -1074,7 +1081,7 @@ js/main.js          ← Entry point, game loop, screen wiring, boot()
 js/engine/*         ← Pure game logic (zero DOM access, portable to Godot)
 js/ui/*             ← DOM rendering, event handling, animations
 data/*              ← JSON content files (stories, NPCs, boss dialogue, towns)
-css/*               ← 10 modular CSS files
+css/*               ← 11 modular CSS files
 audio/*             ← 3 MP3 soundtrack files
 ```
 
@@ -1122,9 +1129,9 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 |---|---|---|---|
 | `game-state.js` | ~208 | `createState()`, `resetDay()`, `recordDay()`, `isPerished()`, `hasSurvived()`, `advanceToNextTown()`, `saveToLocalStorage()`, `loadFromLocalStorage()`, `clearSave()`, `hasSave()`, `restoreFromSave()` | Central state object with town progression (currentTown, townIndex, townHistory). Save/restore system with v1→v2 migration. Perish threshold = -10. |
 | `day-generator.js` | ~105 | `generateDayZeroLeads()`, `generateDayLeads()` | Day Zero: 3 easy leads (1 per source type). Days 1-5: 8 leads from difficulty pools (see §11.4). Fisher-Yates shuffle. Avoids used story IDs. Town-scoped story filtering. |
-| `interview-engine.js` | ~88 | `getQ1Options()`, `getQ2Options()`, `resolveInterview()`, `getHeadlines()` | Lookup table reader. resolveInterview returns { tier, points, response, expression, feedback, note, perish }. Points = base_value + (tier×2). |
-| `scoring-engine.js` | ~72 | `calculatePoints()`, `calculateDeficitDelta()`, `applyDeficit()`, `getDeficitSeverity()`, `getDeficitFillPercent()`, `getPerishDistance()` | All math functions. Deficit threshold = -10. Severity: safe (>-3), warning (-3 to -7), danger (<-7). |
-| `balance.js` | ~125 | `rules`, `use()`, `followUps()`, `clue()` | The numbers behind an interview: base value, points per tier, approach bonus, order of follow-ups, competitor adjustment. The game runs on `standard`. `?balans=a` and `?balans=b` start two trial rule sets with their own save. B reads `data/approaches.json`. |
+| `interview-engine.js` | ~88 | `getQ1Options()`, `getQ2Options()`, `resolveInterview()`, `getHeadlines()` | Lookup table reader. resolveInterview returns { tier, points, response, expression, feedback, note, perish }. Points: see §4.3. |
+| `scoring-engine.js` | ~72 | `calculateDeficitDelta()`, `applyDeficit()`, `getDeficitSeverity()`, `getDeficitFillPercent()`, `getPerishDistance()`, `getStake()` | All math functions. Deficit threshold = -10. Severity: safe (>-3), warning (-3 to -7), danger (<-7). |
+| `balance.js` | ~55 | `rules`, `setApproaches()`, `approach()`, `clue()`, `followUps()` | The numbers behind an interview: news value, points per tier, the right and wrong approach, order of follow-ups. |
 | `competitor-ai.js` | ~92 | `generateCompetitorScore()`, `getCompetitorHeadline()`, `getCompetitorName()` | Per-town competitor with town-specific score ranges and headline pools. Uses townConfig for all values. |
 | `data-loader.js` | ~99 | `loadAllData()`, `loadStories()`, `loadNPCs()`, `loadBossDialogue()`, `loadTowns()`, `getStory()`, `getNPC()`, `getTownConfig()`, `getNextTown()`, `getStoriesByTown()` | Fetches and caches all JSON data. Parallel Promise.all loading. Town-aware filtering and lookup. |
 | `audio-manager.js` | ~190 | `play()`, `stop()`, `retryPlay()`, `toggleMute()`, `isMuted()`, `getActiveTrack()` | Multi-track audio with 3-second crossfade. Perish track custom loops at 18s via timeupdate event. Mute persisted to localStorage. |
@@ -1142,6 +1149,9 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 | `publish-screen.js` | ~218 | `render()`, `showSleep()` | Headline selection (currently bypassed by main.js — auto-picks first headline). Sleep phase: deficit change display, mood text, continue button. Per-town date display. |
 | `results-screen.js` | ~358 | `render()` | Two-phase reveal. Phase 1: scoring breakdown with dot meters. Phase 2: side-by-side newspaper comparison (per-town mastheads), deficit update, boss sticky note fly-in. Staggered animations. |
 | `transition-screen.js` | ~148 | `show()` | Day header with day number, name, date, deficit color, mood text. 3-second auto-advance. Town-aware date display. Focusable: Enter continues. |
+| `touch.js` | ~125 | `finger()` | Keys on the screen, one tap for everything, no browser gestures, and the reset in kiosk mode. |
+| `version-chooser.js` | ~80 | `choose()`, `open()`, `last()`, `current` | "How do you want to play?" at New Game: 2D or 3D. |
+| `poster.js` | ~75 | `start()` | Rain, dust and lamp light on the picture behind the menu. |
 | `a11y.js` | ~17 | `keyClickable()` | Makes a clickable non-button element keyboard-usable (tabindex, role=button, Enter/Space). Used for the title, lead cards and day transitions. |
 | `gameover-screen.js` | ~227 | `showPerished()`, `showSurvived()` | Both endings. Stats grid. Cold epilogue text. Perished: varies by days survived. Survived: varies by deficit severity. Town-advance callback for non-final towns. |
 | `components.js` | ~133 | `buildWeekStrip()`, `updateWeekStrip()`, `updateDeficitMeter()`, `updateClock()`, `updateWindowSky()`, `getDeficitColor()` | Persistent HUD updates. Deficit color interpolation (lerpColor between RGB values). Week strip day coloring. Clock phase mapping. |
@@ -1152,7 +1162,7 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 
 | File | Lines | Description |
 |---|---|---|
-| `main.js` | ~1148 | Entry point. `boot()` initializes everything: scales canvas, loads data, wires start screen buttons (New Game, Continue, Tutorial), builds HUD. Game flow functions: `startNewRun()`, `startTutorial()`, `resumeSavedGame()`, `startDayZero()`, `startDay()`, `showDesk()`, `startInterview()`, `showPublish()`, `showResults()`, `showGameOver()`, `showEnding()`, `showSurvivedThenAdvance()`, `showTownAdvance()`. Town-aware functions: `getTownConfig()`, `getBossDialogue()`, `getTownStories()`. Boss quote logic: `getBossNote()`, `getBossQuote()`, `getStoryBossQuote()`. Utility: name prompt modal, highscore board, mute button, `pickUnused()` for avoiding repeat quotes, `injectName()` for {name} replacement. |
+| `main.js` | ~1148 | Entry point. `boot()` initializes everything: scales canvas, loads data, wires start screen buttons (Continue, New Game, Highscores), builds HUD. Game flow functions: `startNewRun()`, `startTutorial()`, `resumeSavedGame()`, `startDayZero()`, `startDay()`, `showDesk()`, `startInterview()`, `showPublish()`, `showResults()`, `showGameOver()`, `showEnding()`, `showSurvivedThenAdvance()`, `showTownAdvance()`. Town-aware functions: `getTownConfig()`, `getBossDialogue()`, `getTownStories()`. Boss quote logic: `getBossNote()`, `getBossQuote()`, `getStoryBossQuote()`. Utility: name prompt modal, highscore board, mute button, `pickUnused()` for avoiding repeat quotes, `injectName()` for {name} replacement. |
 
 ### 14.5 CSS Files
 
@@ -1168,6 +1178,7 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 | `transition.css` | Day transition layout, text sizes, deficit display, mood text |
 | `sprites.css` (~190 lines) | Base pixel block, sprite container, sprite-body idle sway, eye blink, skin/hair/eye/clothes/accessory color classes, expression body animations (nervous/hostile/open), fallback placeholder |
 | `achievements.css` | Achievement modal grid, trophy button, unlock toast notification, locked/unlocked states |
+| `touch.css` | ~35 | Keys on the screen, finger mode, kiosk reset |
 
 ### 14.6 Data Files
 

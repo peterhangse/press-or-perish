@@ -5,20 +5,19 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 5 dagar × 3 städer utan att bli sparkad. Ren vanilla JS/HTML/CSS, **ingen build,**
 **ingen backend** — dombaserad rendering, inte `<canvas>`.
 
-## Tre versioner, ett spel (dec 2026)
+## Två versioner, ett spel (dec 2026)
 
-Spelaren väljer 2D, 3D eller Touch på startsidan. **2D är originalet och ska alltid finnas kvar.**
+Spelaren väljer 2D eller 3D när hen trycker New Game (`js/ui/version-chooser.js`). **2D är originalet och ska alltid finnas kvar.**
 Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 
 - `index.html` = 2D. `3d/index.html` = samma spel med 3D-rum bakom.
-  `touch/index.html` = 3D-versionen för en stor pekskärm (runt 32 tum), se nedan.
 - Alla kör samma `js/`, `css/`, `data/` och `audio/`. En ändring i en text eller en regel syns i alla.
 - `js/rum.js` är krokarna: tomma funktioner som spelet anropar när ett rum kan reagera.
   `3d/index.html` byter via sin import map ut `js/rum.js` mot `3d/js/rummet.js` och
   `js/engine/audio-manager.js` mot `3d/js/audio-manager.js`. En ny krok måste finnas i båda filerna.
 - Ska något bara gälla 3D: `if (Rum.aktiv)`. Utseendet för 3D ligger i `3d/3d.css`, som laddas sist.
 - `3d/index.html` är en kopia av `index.html` med `<base href="../">`. Ändras HTML-strukturen
-  i den ena ska den andra ändras också, och `touch/index.html` med dem.
+  i den ena ska den andra ändras också.
 - 2D och 3D delar sparfil, topplista och prestationer (samma localStorage), så en vecka går att fortsätta i den andra.
 - Saknas WebGL eller fallerar en fil visar 3D-sidan 2D-utseendet i stället.
 - three.js laddas från jsDelivr. Rösterna är AI-gjorda (Kokoro-82M, Apache 2.0) och märkta så på startsidan.
@@ -34,12 +33,18 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - **Text i 3D:** texten skrivs i samma takt som i 2D och rösten går bredvid. Källans hela svar ska synas ovanför frågorna.
   Ryms det inte visas "Read it all" (`matta()` i `rummet.js`). Ändras textstorlekar i `3d/3d.css` ska alla storyer kontrolleras,
   de längsta är `skeppsmekanikerns_ritningar`, `lindstroms_ode` och `apotekets_recept`.
-- **Touch (`touch/`):** 3D-sidan med klassen `pek` på `<html>`, plus `touch.css`, `touch.js` och `lagring.js`.
-  Fungerar liggande och stående. Allt går med ett tryck, inga svep. Tangentbord för namnet finns på skärmen.
-  `pekbord()` i `rummet.js` lägger ut alla papper samtidigt och krymper texten på ett papper som annars inte ryms.
-  Efter 120 sekunder utan tryck kommer en varning, och 30 sekunder senare raderas besökarens namn, vecka och prestationer.
-  `?vila=20` ändrar tiden vid test. Egen lagring med prefixet `pek_`, topplistan sparar bara initialer.
-  Tryckytorna är mätta till minst 18 mm på 32 tum. Visas skärmen på en mindre panel blir de mindre i samma mån.
+- **Startsidan** är samma i båda: `#poster` är en bild av redaktionen (`img/start_liggande.jpg`, `img/start_staende.jpg`) med regn från
+  `js/ui/poster.js`. I 3D tar det riktiga rummet över när det är klart. Ändras rummet eller kameran ska bilderna tas om.
+  Sidorna skickar spelaren vidare med `#new` och `#continue` i adressen, som `boot()` läser.
+- **Intro:** New Game visar alltid öppningsscenerna med knappen "Skip intro scenes". Den som har spelat förut (`pop_run_count`) får
+  en rad av Gunnar i stället (`AGAIN` i `onboarding.js`, röst i `rost_gunnar_igen.mp3`) och går direkt till måndag.
+- **Pekskärm:** `js/ui/touch.js` och `css/touch.css` gäller 2D och 3D. Klassen `finger` sätts när spelaren använder ett finger.
+  Då finns tangenter på skärmen för namnet om skärmen är större än en telefon. Allt går med ett tryck, inga svep.
+  I 3D får alla skärmar som är minst 560 px på kortsidan klassen `pek` och utseendet i `3d/large.css`: alla papper läsbara samtidigt
+  (`pekbord()` i `rummet.js`). Telefoner har kvar papperen på bordet som man lyfter ett i taget.
+- **Kioskläge:** `?kiosk` (eller `?kiosk=300` för 300 sekunder, `?kiosk=0` stänger av). Ligger i `js/kiosk.js`, gäller fliken och följer med
+  mellan 2D och 3D. Egen lagring med prefixet `pek_`, topplistan sparar bara initialer, och besökarens spår raderas efter 120 sekunder
+  utan tryck. Utan kioskläge raderas aldrig något. Den gamla adressen `/touch/` leder dit.
 
 ## Teknik (verifierat)
 
@@ -63,7 +68,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 | `js/rum.js` | Krokar för 3D, gör ingenting i 2D |
 | `3d/` | 3D-versionen: rum, figurer, röster, texturer och eget utseende |
 | `tools/` | Python-auditverktyg (stdlib) — `validate.py`, `audit_prd.py` m.fl. |
-| `touch/` | Versionen för stor pekskärm: layout, tangentbord på skärmen, nollställning |
+| `touch/` | Bara en vidarebefordran till kioskläget |
 | `tools/3d/` | Skripten som bygger 3D-platserna, se `LÄSMIG.md` där |
 | `PRD.md` | 17 sektioners kravdokument v2.0 (maskinläsbar versionsrad + räknare) |
 
@@ -85,8 +90,10 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Intervjun visar NPC:ns namn och titel från storyn (`npc_name`/`npc_title`),
   samma text som lead-kortet. `npcs.json` ger sprite, demeanor och reservroll. Har personen en annan roll i storyn
   skrivs beskrivningen i storyns eget fält `demeanor`, annars luktar apotekaren fisk.
-- **Poängregler:** allt ligger i `js/engine/balance.js`. Spelet kör `standard`. `?balans=a` och `?balans=b` är två provlägen
-  med egen sparfil och egen topplista, `?balans=0` går tillbaka. Vilket öppningssätt som passar vem i B står i `data/approaches.json`.
+- **Poängregler:** allt ligger i `js/engine/balance.js`, konkurrentens poäng i `data/towns.json` och vilket öppningssätt som passar vem
+  i `data/approaches.json`. Mät med `node tools/bugtest/balans.mjs` innan något ändras. Målet är att den som läser personerna rätt
+  sju gånger av tio klarar alla tre städerna i ungefär vart tredje försök.
+- **Press:** `todaysStake()` i `main.js` räknar ut vad dagen kräver. Morgonkortet och raden högst upp visar det. Från -7 får `#game-wrapper` klassen `fara`.
   Samma NPC kan ha olika roller i olika stories (t.ex. Gunnar Ek som bonde).
 - Dev-knappen "⚙ Skip to town" visas bara i dev-läge: localhost/127.0.0.1
   eller `?dev` i URL:en (`isDevMode()` i main.js).
@@ -114,7 +121,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i `index.html`, `3d/index.html` och `touch/index.html` (nu `v=22`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i `index.html` och `3d/index.html` (nu `v=23`).
 - **Bugtest:** `tools/bugtest/` innehåller en testrobot som spelar slumpmässigt och kontrollerar regler efter varje steg.
   `apa.py` spelar (Chrome, `--motor webkit` för Safari, `--motor firefox`), `regler.js` är reglerna, `regler.mjs` prövar
   alla utfall och all text, `ovrigt.py` tar tangentbord, minne och trasigt nät, `kontrast.py` mäter läsbarhet.
@@ -124,13 +131,10 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
 
-- Tangentbord: `js/ui/a11y.js` (`keyClickable`) gör titeln, leadkorten och
+- Tangentbord: `js/ui/a11y.js` (`keyClickable`) gör leadkorten och
   dagsövergångarna fokuserbara (Tab) och klickbara med Enter/mellanslag. Enter eller
   mellanslag på startskärmen startar. Fokusring via `:focus-visible`.
-- Titeln pulserar bara i ljusstyrka (ingen skalning) och har en hjälprad under sig.
-- Stående mobil: valet mellan 2D och 3D visas direkt (`#rotate-hint`). 2D-kortet vrider
-  spelet 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd/höjd) och det rättar in sig
-  när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
-  3D har ett eget läge för stående mobil.
+- Stående mobil: menyn står upp (`html.meny-upp`). 2D-spelet vrids 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd och höjd)
+  och rättar in sig när telefonen vänds. 3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=22`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=23`.

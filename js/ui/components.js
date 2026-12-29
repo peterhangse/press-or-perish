@@ -107,6 +107,23 @@ export function updateDeficitMeter(deficit) {
   fill.style.background = color;
 
   warning.textContent = perishMsg;
+  warning.classList.remove('stake', 'met');
+  // Close to the edge: the whole game shows it, see .fara in components.css
+  document.getElementById('game-wrapper').classList.toggle('fara', severity === 'danger' && deficit > -10);
+}
+
+/**
+ * During the day the bar says how many points it takes to be sure of the job, and how many the interview has given.
+ * Says nothing new on days when almost anything will do.
+ * @param {Object} stake - from todaysStake() in main.js
+ * @param {number} [have] - points so far today
+ */
+export function updateStake(stake, have) {
+  if (stake.safe < 4) return;
+  const warning = document.getElementById('deficit-warning'), need = Math.min(stake.safe, stake.max);
+  warning.classList.add('stake');
+  warning.classList.toggle('met', have >= stake.safe);
+  warning.textContent = have === undefined ? `Need ${need} points` : `Need ${need} · have ${have}`;
 }
 
 /**

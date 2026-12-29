@@ -16,7 +16,6 @@ import * as Rum from '../rum.js';
  * @param {number} opts.deficitBefore - Deficit before today
  * @param {number} opts.deficitAfter - Deficit after today
  * @param {number} opts.baseValue - Story base value
- * @param {number} opts.tierBonus - Tier bonus (tier*2)
  * @param {number} opts.day - Current day
  * @param {string} opts.bossQuote - Boss reaction quote
  * @param {Function} opts.onContinue - Callback when player continues
@@ -108,7 +107,7 @@ function showPhase2(wrapper, opts) {
   );
   theirs.classList.add('results-slide-in-right');
   comparison.appendChild(theirs);
-  setTimeout(() => SFX.play('reveal'), 600);
+  const settled = rollScore(theirs.querySelector('.results-paper-score'), opts.competitorScore);
 
   // Insert comparison after the breakdown
   const breakdownEl = wrapper.querySelector('.results-breakdown');
@@ -126,7 +125,8 @@ function showPhase2(wrapper, opts) {
   const delta = opts.playerScore - opts.competitorScore;
   addBreakdownRow(compBreakdown, 'Today\'s change', `${delta > 0 ? '+' : ''}${delta}`, delta > 0 ? 'positive' : delta < 0 ? 'negative' : '', true);
   phase2Bottom.appendChild(compBreakdown);
-  setTimeout(() => SFX.play(delta >= 0 ? 'relief' : 'tension'), 1200);
+  const lost = !opts.isDayZero && opts.deficitAfter <= -10;
+  setTimeout(() => SFX.play(lost ? 'slam' : delta >= 0 ? 'relief' : 'tension'), settled + 300);
 
   // Deficit update
   const deficitRow = document.createElement('div');
@@ -178,7 +178,7 @@ function showPhase2(wrapper, opts) {
       sticky.classList.add('visible');
       SFX.play('note');
       Rum.chef(opts.bossQuote);
-    }, 1200 + 600);
+    }, settled + 900);
   }
 
   // Competitor shock message (Day Zero only)
@@ -195,7 +195,7 @@ function showPhase2(wrapper, opts) {
   if (opts.isDayZero) {
     btn.textContent = 'Begin for real →';
   } else {
-    btn.textContent = opts.day < 5 ? 'Next day →' : 'Final results';
+    btn.textContent = lost ? `${opts.bossName || 'Gunnar'} wants a word →` : opts.day < 5 ? 'Next day →' : 'Final results';
   }
   btn.addEventListener('click', () => {
     SFX.play('click');
@@ -209,13 +209,29 @@ function showPhase2(wrapper, opts) {
   const container = document.getElementById('screen-results');
   container.scrollTop = 0;
 
-  // Staggered reveal: comparison (0ms) → bottom section (1200ms)
+  // Staggered reveal: your paper → the competitor's points roll up → what it means
   setTimeout(() => {
     phase2Bottom.style.transition = 'opacity 0.5s ease';
     phase2Bottom.style.opacity = '1';
     // Update HUD deficit meter now that results are visible
     if (opts.onPhase2) opts.onPhase2();
-  }, 1200);
+  }, settled + 300);
+}
+
+/** The competitor's points roll up one by one. Returns after how many ms they stand still. */
+function rollScore(el, score) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 600;
+  const start = 700, step = 110;
+  el.classList.add('rullar');
+  el.textContent = '0';
+  for (let i = 1; i <= score; i++) {
+    setTimeout(() => {
+      el.textContent = i;
+      SFX.play(i === score ? 'reveal' : 'tick');
+      if (i === score) el.classList.remove('rullar');
+    }, start + i * step);
+  }
+  return start + score * step;
 }
 
 /**
@@ -273,13 +289,10 @@ function addBreakdownRow(container, label, value, colorClass, isTotal = false) {
 }
 
 /**
- * Add the news value row with dots — 4 slots (each dot = 2 points)
- * Supports half-fill for odd base values
+ * Add the news value row with dots — 4 slots, one point each
  */
 function addNewsValueDotRow(container, baseValue) {
-  const MAX_DOTS = 4;           // 4 dots × 2 pts = 8 max
-  const fullDots = Math.floor(baseValue / 2);
-  const hasHalf = baseValue % 2 === 1;
+  const MAX_DOTS = 4;
 
   const row = document.createElement('div');
   row.className = 'breakdown-row';
@@ -295,11 +308,7 @@ function addNewsValueDotRow(container, baseValue) {
   for (let i = 0; i < MAX_DOTS; i++) {
     const dot = document.createElement('span');
     dot.className = 'dot-meter-dot';
-    if (i < fullDots) {
-      dot.classList.add('filled');
-    } else if (i === fullDots && hasHalf) {
-      dot.classList.add('half');
-    }
+    if (i < baseValue) dot.classList.add('filled');
     dots.appendChild(dot);
   }
 

@@ -232,6 +232,19 @@
   line-height: 1;
 }
 
+.mute-btn.muted .mute-note { position: relative; display: inline-block; }
+.mute-btn.muted .mute-note::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.2px;
+  background: currentColor;
+  box-shadow: 0 0 0 0.8px #17110a; /* keeps the note readable under the line */
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
 .mute-btn:hover {
   opacity: 0.9;
   background: rgba(0, 0, 0, 0.5);
@@ -265,3 +278,26 @@
   opacity: 1;
   background: rgba(120, 40, 40, 0.6);
 }
+
+/* — CLOSE TO THE EDGE — seven or more behind: the light closes in and the bar beats */
+.deficit-warning.stake { font-weight: bold; }
+#game-wrapper .deficit-warning.stake { color: #ffd9a0 !important; }
+#game-wrapper .deficit-warning.stake.met { color: #9fd48f !important; }
+#game-wrapper.fara .deficit-warning { color: #ff9a82 !important; animation: pulse-danger 1.1s infinite; }
+#game-wrapper.fara .deficit-warning.met { color: #9fd48f !important; animation: none; }
+#game-wrapper.fara::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px 4px rgba(150, 24, 10, 0.42);
+  animation: fara 2.4s ease-in-out infinite;
+}
+#game-wrapper.fara:has(#screen-start.active)::after,
+#game-wrapper.fara:has(#screen-gameover.active)::after { display: none; }
+@keyframes fara { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.results-paper-score.rullar { color: var(--deficit-red); }
+.results-deficit-value { color: #cfc4a8; }
+.results-breakdown, .results-deficit { --deficit-red: #ff7a66; --deficit-safe: #8fce7c; }
+.results-breakdown .breakdown-value.negative { color: #ff7a66; }

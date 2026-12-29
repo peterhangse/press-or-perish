@@ -124,13 +124,28 @@ export function getPlayerName() {
 /**
  * Start the initial onboarding sequence (Småstad)
  */
-export function start() {
+/** One line for someone who has played before, by how last time ended */
+const AGAIN = {
+  lost: ['You again. The temp agency had nobody better. Five days.', 'The board gave you one more week. Not my idea. Sit down.', 'Back for more? Your chair is still warm. Same rules: ten behind and you are out.'],
+  won: ['Last week was good. Nobody remembers last week. Five days.', 'The board liked your numbers. They will have forgotten by Friday.'],
+  met: ['There you are. Same rules: ten behind and you are out.'],
+};
+
+/**
+ * @param {string} [name] - the player's name, if we know it
+ * @param {string|null} [again] - 'won', 'lost' or 'met' for someone who has played before
+ */
+export function start(name = '', again = null) {
+  enteredName = name;
   currentStep = 0;
   advanceCallback = null;
   const container = document.getElementById('screen-onboarding');
   container.innerHTML = '';
   ScreenManager.switchTo('onboarding');
-  showStep(container, SEQUENCE);
+  if (!again) { showStep(container, SEQUENCE); return; }
+  const lines = AGAIN[again], i = Math.floor(Math.random() * lines.length); // read aloud in 3D, see rost_gunnar_igen
+  const boss = SEQUENCE.find((s) => s.type === 'boss');
+  showStep(container, [{ ...boss, speech: lines[i], mood: again === 'won' ? 'warm' : 'serious', again: `${again}_${i}` }]);
 }
 
 /**
@@ -273,11 +288,46 @@ function getArrivalText(tc) {
   return `You arrive at ${name}. A bigger town, a tougher job, and a boss who has no patience for second chances.`;
 }
 
+/** Every running scene has a number, so that a skipped one cannot move on by itself */
+let scene = 0;
+
+/** "Skip intro scenes" on every scene, and a way back to the menu from the first one */
+function addWayOut(container, sequence) {
+  container.querySelectorAll('.intro-ut').forEach((e) => e.remove());
+  const button = (cls, text, action) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `intro-ut ${cls}`;
+    b.textContent = text;
+    b.addEventListener('click', () => {
+      SFX.play('click');
+      scene++;
+      enteredName = container.querySelector('#diploma-name')?.value.trim() || enteredName;
+      container.innerHTML = '';
+      action();
+    }, { once: true });
+    container.appendChild(b);
+  };
+  if (sequence[0].again) {
+    button('intro-hoppa', 'Watch the whole intro', () => { currentStep = 0; showStep(container, SEQUENCE); });
+    button('intro-tillbaka', '← Menu', () => container.dispatchEvent(new CustomEvent('onboarding-back', { bubbles: true })));
+    return;
+  }
+  button('intro-hoppa', 'Skip intro scenes →', () => {
+    if (advanceCallback) { currentStep = sequence.length; showStep(container, sequence); return; }
+    container.dispatchEvent(new CustomEvent('onboarding-complete', { bubbles: true, detail: { playerName: enteredName, skipped: true } }));
+  });
+  if (!advanceCallback && currentStep === 0) {
+    button('intro-tillbaka', '← Menu', () => container.dispatchEvent(new CustomEvent('onboarding-back', { bubbles: true })));
+  }
+}
+
 /**
  * Render the current step
  */
 function showStep(container, sequence) {
   sequence = sequence || SEQUENCE;
+  const mine = ++scene;
 
   if (currentStep >= sequence.length) {
     if (advanceCallback) {
@@ -457,6 +507,7 @@ function showStep(container, sequence) {
     nameInput.placeholder = 'Your name';
     nameInput.maxLength = 24;
     nameInput.id = 'diploma-name';
+    nameInput.value = enteredName;
     nameRow.appendChild(nameInput);
     
     const detail = document.createElement('div');
@@ -644,6 +695,7 @@ function showStep(container, sequence) {
     const wordEls = wrapper.querySelectorAll('.title-word');
     wordEls.forEach((el, i) => {
       setTimeout(() => {
+        if (mine !== scene) return;
         el.classList.add('visible');
         SFX.play('slam');
       }, 400 + i * 600);
@@ -655,6 +707,7 @@ function showStep(container, sequence) {
       const titleEl = wrapper.querySelector('.title-card');
       if (titleEl) titleEl.classList.add('fade-out');
       setTimeout(() => {
+        if (mine !== scene) return;
         currentStep++;
         showStep(container, sequence);
       }, 2000);
@@ -665,9 +718,9 @@ function showStep(container, sequence) {
 
     if (step.type === 'diploma') {
       btn.textContent = 'Time to find a job →';
-      btn.disabled = true;
-      btn.style.opacity = '0.35';
-      btn.style.pointerEvents = 'none';
+      btn.disabled = !enteredName;
+      btn.style.opacity = enteredName ? '' : '0.35';
+      btn.style.pointerEvents = enteredName ? '' : 'none';
       // Enable only when name is entered
       const nameInput = wrapper.querySelector('#diploma-name');
       nameInput.addEventListener('input', () => {
@@ -691,6 +744,8 @@ function showStep(container, sequence) {
       btn.textContent = 'Pack your bags →';
     } else if (step.type === 'acceptance') {
       btn.textContent = advanceCallback ? 'Take a seat →' : 'Report for duty →';
+    } else if (step.again) {
+      btn.textContent = 'Get to work →';
     } else if (step.type === 'boss' && step.mood === 'intense') {
       btn.textContent = 'I understand.';
     } else if (step.type === 'boss') {
@@ -716,4 +771,5 @@ function showStep(container, sequence) {
   if (!wrapper.parentNode) {
     container.appendChild(wrapper);
   }
+  addWayOut(container, sequence);
 }

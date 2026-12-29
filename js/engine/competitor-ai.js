@@ -2,25 +2,23 @@
  * COMPETITOR AI — Generates daily competitor scores
  * Pure functions. No DOM. Portable to Godot.
  *
- * The competitor averages 8-10 points/day.
- * Slight variance creates tension. They can have good & bad days.
+ * The ranges are set per town in data/towns.json and rise through the week, so that
+ * the lead you build early is what carries you through Friday.
  *
  * Day 1-2: competitor is slightly weaker (warming up)
  * Day 3:   average performance
  * Day 4-5: competitor gets stronger
  */
 
-import { rules } from './balance.js';
-
 /**
  * Default ranges (Småstad) — used as fallback
  */
 const DEFAULT_RANGES = {
-  1: { min: 6, max: 9 },
-  2: { min: 7, max: 10 },
-  3: { min: 8, max: 11 },
-  4: { min: 8, max: 12 },
-  5: { min: 9, max: 12 },
+  1: { min: 7, max: 10 },
+  2: { min: 8, max: 11 },
+  3: { min: 10, max: 13 },
+  4: { min: 11, max: 15 },
+  5: { min: 12, max: 15 },
 };
 
 /**
@@ -30,9 +28,14 @@ const DEFAULT_RANGES = {
  * @returns {number} Competitor's points for today
  */
 export function generateCompetitorScore(day, townConfig) {
+  const range = getCompetitorRange(day, townConfig);
+  return randomInt(range.min, range.max);
+}
+
+/** Today's lowest and highest possible score for the competitor, so the morning can say what is at stake */
+export function getCompetitorRange(day, townConfig) {
   const ranges = townConfig?.competitorScoreRanges || DEFAULT_RANGES;
-  const range = ranges[day] || ranges[3] || DEFAULT_RANGES[3];
-  return randomInt(range.min, range.max) + rules.rival(townConfig?.id, day);
+  return ranges[day] || ranges[3] || DEFAULT_RANGES[3];
 }
 
 /**
@@ -46,8 +49,8 @@ export function getCompetitorHeadline(score, townConfig) {
   const strong = headlines?.strong || STRONG_HEADLINES;
   const average = headlines?.average || AVERAGE_HEADLINES;
   const weak = headlines?.weak || WEAK_HEADLINES;
-  if (score >= 11) return pickRandom(strong);
-  if (score >= 8)  return pickRandom(average);
+  if (score >= 13) return pickRandom(strong);
+  if (score >= 10)  return pickRandom(average);
   return pickRandom(weak);
 }
 

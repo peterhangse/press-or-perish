@@ -29,7 +29,7 @@ export function isMuted() { return muted; }
 export function getActiveTrack() { return activeTrack; }
 
 /** Room sound: rain, sawmill hum, newsroom */
-export function rumsljud(n) { onskat = n; if (rum?.n === n || !A) return; if (rum) sluta(rum.p, 1); rum = { n, p: starta(`3d/ljud/rum_${n}.mp3`, n === 'sagverk' ? .28 : .2, huvud, 1) }; }
+export function rumsljud(n) { onskat = n; if (rum?.n === n || !A) return; if (rum) sluta(rum.p, 1); rum = { n, p: starta(`3d/ljud/rum_${{ redaktion: 'redaktion2', tyst: 'tyst2' }[n] || n}.mp3`, n === 'sagverk' ? .28 : .2, huvud, 1) }; }
 
 /** Voices. The roster holds [start, length, mouth movement] for every line. */
 export function satRoster(r) { ROSTER = r; }

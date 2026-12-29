@@ -5,10 +5,10 @@
  * Every Q1→Q2 combination maps to a hardcoded result:
  *   { tier, response, expression }
  *
- * Total points = base_value + (tier * 2)
+ * Total points = half the news value + 3 for the right approach + 2 per tier of the follow-up (see balance.js)
  */
 
-import { rules, followUps } from './balance.js';
+import { rules, approach, followUps } from './balance.js';
 
 /**
  * Get Q1 options for a story
@@ -30,21 +30,17 @@ export function getQ2Options(story, q1Archetype) {
 }
 
 /**
- * Compute Q1 bonus based on branch quality.
- * If the chosen archetype's branch has ANY outcome with tier >= 2,
- * the approach was good and earns +2. Otherwise 0.
+ * Points for the opening question: only the approach that suits the person gives any.
  */
 export function computeQ1Bonus(story, q1Archetype) {
-  const branch = story.interview.branches[q1Archetype];
-  if (!branch || !branch.outcomes) return 0;
-  return rules.approachBonus(rules.step, rules.approach(branch, story, q1Archetype));
+  return approach(story, q1Archetype) === 'right' ? rules.rightApproach : 0;
 }
 
 /**
  * How well the opening question suited the person: 'right' | 'neutral' | 'wrong'
  */
 export function getApproach(story, q1Archetype) {
-  return rules.approach(story.interview.branches[q1Archetype], story, q1Archetype);
+  return approach(story, q1Archetype);
 }
 
 /**
@@ -60,7 +56,7 @@ export function resolveInterview(story, q1Archetype, q2Index) {
 
   const tier = outcome.tier;
   const q1Bonus = computeQ1Bonus(story, q1Archetype);
-  const q2Bonus = rules.approachOnTop ? tier * rules.step : Math.max(0, (tier * rules.step) - q1Bonus);
+  const q2Bonus = tier * rules.step;
   const baseValue = rules.base(story);
   const points = baseValue + q1Bonus + q2Bonus;
 

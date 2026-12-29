@@ -57,7 +57,7 @@ const ACHIEVEMENTS = [
   {
     id: 'press_master',
     name: 'Press Master',
-    description: 'Max news value + interview (14 pts)',
+    description: 'Top news value and a perfect interview',
     category: 'milestones',
     trigger: 'day_end',
     check: (ctx) => ctx.baseValue === 8 && ctx.tier === 3,
@@ -82,10 +82,10 @@ const ACHIEVEMENTS = [
   {
     id: 'front_page_material',
     name: 'Front Page Material',
-    description: 'Score 14 on a single day',
+    description: 'Score 13 on a single day',
     category: 'milestones',
     trigger: 'day_end',
-    check: (ctx) => ctx.points >= 14,
+    check: (ctx) => ctx.points >= 13,
   },
 
   // ═══════════════════════════════════

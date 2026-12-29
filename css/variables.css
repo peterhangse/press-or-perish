@@ -323,65 +323,6 @@ button {
 /* Viewport extension no longer needed — game fills viewport dynamically */
 
 /* ============================================
-   VERSION CHOICE — Portrait mobile overlay
-   ============================================ */
-#rotate-hint {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #2a1f12;
-  color: #e8dfc8;
-  font-family: 'Special Elite', 'Courier Prime', monospace;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  font-size: 1.1rem;
-  text-align: center;
-  padding: 24px;
-}
-.rotate-title {
-  font-size: 1.9rem;
-  letter-spacing: 3px;
-  line-height: 1.1;
-}
-
-#rotate-hint .start-versions {
-  width: 100%;
-  max-width: 400px;
-}
-
-#rotate-hint .start-version {
-  flex: 1;
-  width: auto;
-  min-width: 0;
-  padding: 7px 7px 11px;
-}
-
-#rotate-hint .start-version-name { font-size: 1.7rem; }
-#rotate-hint .start-version-text { font-size: 0.85rem; line-height: 1.3; }
-
-.rotate-note {
-  font-family: 'Courier Prime', monospace;
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-
-/* Show rotate hint only on small portrait screens */
-@media (max-width: 640px) and (orientation: portrait) {
-  #rotate-hint {
-    display: flex;
-  }
-  #game-wrapper {
-    display: none;
-  }
-  /* 2D chosen: the game is turned 90° in CSS (see scaleCanvas) */
-  html.sideways #rotate-hint { display: none; }
-  html.sideways #game-wrapper { display: block; }
-}
-
-/* ============================================
    REDUCED MOTION
    Respects the OS/browser setting "reduce motion": no flashes, no slams,
    no looping ambient motion. Animations jump to their end state, so every

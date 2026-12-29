@@ -9,34 +9,24 @@
   <!-- Critical: paint correct background BEFORE any CSS/JS loads -->
   <style>html,body{background:#2a1f12;margin:0;padding:0;overflow:hidden;width:100%;height:100%}</style>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Playfair+Display:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/variables.css?v=22">
-  <link rel="stylesheet" href="css/components.css?v=22">
-  <link rel="stylesheet" href="css/onboarding.css?v=22">
-  <link rel="stylesheet" href="css/desk.css?v=22">
-  <link rel="stylesheet" href="css/interview.css?v=22">
-  <link rel="stylesheet" href="css/publish.css?v=22">
-  <link rel="stylesheet" href="css/results.css?v=22">
-  <link rel="stylesheet" href="css/transition.css?v=22">
-  <link rel="stylesheet" href="css/sprites.css?v=22">
-  <link rel="stylesheet" href="css/achievements.css?v=22">
+  <link rel="stylesheet" href="css/variables.css?v=23">
+  <link rel="stylesheet" href="css/components.css?v=23">
+  <link rel="stylesheet" href="css/onboarding.css?v=23">
+  <link rel="stylesheet" href="css/desk.css?v=23">
+  <link rel="stylesheet" href="css/interview.css?v=23">
+  <link rel="stylesheet" href="css/publish.css?v=23">
+  <link rel="stylesheet" href="css/results.css?v=23">
+  <link rel="stylesheet" href="css/transition.css?v=23">
+  <link rel="stylesheet" href="css/sprites.css?v=23">
+  <link rel="stylesheet" href="css/achievements.css?v=23">
+  <link rel="stylesheet" href="css/touch.css?v=23">
+  <script src="js/kiosk.js?v=23"></script>
 </head>
 <body bgcolor="#2a1f12">
-  <!-- Upright phones: choose version here. 2D is laid out for a phone held sideways, 3D works upright. -->
-  <div id="rotate-hint">
-    <div class="rotate-title">PRESS OR PERISH</div>
-    <div class="start-versions">
-      <button type="button" class="start-version" id="rotate-anyway">
-        <img src="img/2d.jpg" alt="" width="320" height="180">
-        <span class="start-version-name">2D</span>
-        <span class="start-version-text">The original. Turn your phone sideways.</span>
-      </button>
-      <a class="start-version" href="3d/">
-        <img src="img/3d.jpg" alt="" width="320" height="180">
-        <span class="start-version-name">3D</span>
-        <span class="start-version-text">Inside the newsroom. Works upright.</span>
-      </a>
-    </div>
-    <div class="rotate-note">Same game, two looks. Your week carries over.</div>
+  <!-- The newsroom behind the start menu. The rain is drawn by js/ui/poster.js. -->
+  <div id="poster" aria-hidden="true">
+    <picture><source media="(orientation: portrait)" srcset="img/start_staende.jpg"><img src="img/start_liggande.jpg" alt=""></picture>
+    <canvas></canvas>
   </div>
 
   <!-- Game wrapper — scales HUD + canvas together -->
@@ -66,34 +56,14 @@
       <div id="screen-container">
       <!-- START SCREEN -->
       <div class="screen" id="screen-start">
-        <div class="start-title" id="start-title">PRESS OR PERISH</div>
-        <div class="start-versions" id="start-versions">
-          <button type="button" class="start-version" id="btn-2d">
-            <img src="img/2d.jpg" alt="" width="320" height="180">
-            <span class="start-version-name">2D</span>
-            <span class="start-version-text">The original</span>
-          </button>
-          <a class="start-version" id="btn-3d" href="3d/">
-            <img src="img/3d.jpg" alt="" width="320" height="180">
-            <span class="start-version-name">3D</span>
-            <span class="start-version-text">Inside the newsroom</span>
-          </a>
-          <a class="start-version" id="btn-touch" href="touch/">
-            <img src="img/touch.jpg" alt="" width="320" height="180">
-            <span class="start-version-name">Touch</span>
-            <span class="start-version-text">For a big touch screen</span>
-          </a>
-        </div>
-        <div class="start-hint" id="start-hint">Same game, three looks. 2D and 3D share your week.</div>
+        <div class="start-title settled" id="start-title">PRESS OR PERISH</div>
         <div class="start-reveal" id="start-reveal">
           <button class="start-btn" id="btn-continue" style="display:none">Continue</button>
           <div class="start-save-info" id="start-save-info" style="display:none"></div>
           <button class="start-btn" id="btn-new-run">New Game</button>
-          <button class="start-btn start-btn-secondary" id="btn-tutorial">Tutorial</button>
           <button class="start-btn start-btn-secondary" id="btn-highscores">Highscores</button>
-          <a class="start-switch" id="start-switch" href="3d/">Play in 3D instead</a>
           <div class="start-bestscore" id="start-bestscore"></div>
-          <div class="start-byline">Created by Peter Hang.</div>
+          <div class="start-byline">Created by Peter Hang. Voices in 3D are AI-generated.</div>
         </div>
       </div>
 
@@ -124,6 +94,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=22"></script>
+  <script type="module" src="js/main.js?v=23"></script>
 </body>
 </html>

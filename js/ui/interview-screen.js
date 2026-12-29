@@ -7,10 +7,11 @@ import * as ScreenManager from './screen-manager.js';
 import { renderSprite } from './npc-sprites.js';
 import * as SFX from '../engine/sfx-engine.js';
 import * as Rum from '../rum.js';
-import { clue } from '../engine/balance.js';
+import { clue, rules } from '../engine/balance.js';
 
 let currentStory = null;
 let currentNPC = null;
+let onPoints = () => {};
 let onComplete = null;
 let disabledQ1 = [];  // archetypes to gray out (Day Zero tutorial)
 
@@ -36,6 +37,8 @@ export function start(story, baseNpc, callback, options = {}) {
   currentStory = story;
   currentNPC = npc;
   onComplete = callback;
+  onPoints = options.onPoints || (() => {});
+  onPoints(rules.base(story));
   Rum.intervju(story, npc);
   disabledQ1 = options.disabledArchetypes || [];
 
@@ -254,6 +257,8 @@ function handleQ1(archetype, questionText) {
       const hint = document.getElementById('npc-expression-hint');
       hint.textContent = branch.expression_hint || '';
 
+      onPoints(rules.base(currentStory) + q1Bonus);
+
       // Show Q2 options
       showQ2Options(archetype);
     });
@@ -343,6 +348,8 @@ function handleQ2(q1Archetype, q2Index, questionText) {
 
       // Add note from Q2 answer (with tier and bonus)
       addNote(result.note || summarizeResponse(result.response), result.tier, result.q2Bonus);
+
+      onPoints(result.points);
 
       // Update expression
       const hint = document.getElementById('npc-expression-hint');

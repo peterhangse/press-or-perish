@@ -11,14 +11,12 @@ def sida(b,v,w=1280,h=720,block=(),fort=True,stad='smastad',dag=1):
     if fort: g.add_init_script(FORT)
     g.goto(U+('3d/' if v=='3d' else '')); g.evaluate("s=>localStorage.setItem('pop_save',JSON.stringify(s))",spar(stad,dag)); g.reload(); return g
 def start(g,v):
-    if v=='2d': g.click('#btn-2d')
-    else: g.wait_for_selector('#start-title[role=button]',timeout=90000); g.click('#start-title')
-    g.wait_for_selector('#start-reveal.visible'); g.click('#btn-continue')
+    g.wait_for_selector('#start-reveal.visible',timeout=90000); g.click('#btn-continue')
 def dag(g,v,i=0):
     g.wait_for_selector('#screen-desk.active .lead-card',state='attached'); g.wait_for_timeout(400)
     if g.locator('.flyin-backdrop').count(): g.locator('.flyin-backdrop').click(force=True)
     if v=='3d' and g.evaluate("document.documentElement.classList.contains('i3d')"):
-        g.wait_for_timeout(300); g.evaluate("document.querySelector('#screen-desk').click()"); g.wait_for_function('__rum.vidBordet'); g.wait_for_timeout(900); q=g.evaluate(f"(()=>{{const v=__rum.blad()[{i}].position.clone().project(__rum.kam());return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}})()"); g.mouse.click(*q); g.wait_for_selector('.laser')
+        g.wait_for_timeout(300); g.evaluate("document.querySelector('#screen-desk').click()"); g.wait_for_function('__rum.vidBordet'); g.wait_for_timeout(900); q=g.evaluate(f"(()=>{{const v=__rum.blad()[{i}].position.clone().project(__rum.kam());return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}})()"); (g.locator('.lead-card').nth(i).click() if g.evaluate("document.documentElement.classList.contains('pek')") else (g.mouse.click(*q), g.wait_for_selector('.laser')))
     else: g.locator('.lead-card').nth(i).click()
     g.wait_for_timeout(200); g.click('.desk-investigate-btn'); g.wait_for_selector('#screen-interview.active'); t=time.time()
     for _ in range(600):
@@ -42,7 +40,7 @@ with sync_playwright() as p:
                 if s=='screen-results' and g.locator('.results-continue').count() and logg and 'KLAR' not in logg: logg.append('KLAR')
                 if 'KLAR' in logg and s in('screen-desk',): break
                 if f and not f[2]: utan[f[0]]+=1
-                mal={'screen-start':('start-title','btn-2d','btn-continue'),'screen-desk':('lead-card','desk-investigate-btn','screen-desk'),'screen-interview':('btn-paper','question-btn'),'screen-results':('btn-paper',),'screen-transition':('screen-transition',),'screen-onboarding':('btn-paper',),'screen-gameover':('btn-paper',)}.get(s,())
+                mal={'screen-start':('btn-continue',),'screen-desk':('lead-card','desk-investigate-btn','screen-desk'),'screen-interview':('btn-paper','question-btn'),'screen-results':('btn-paper',),'screen-transition':('screen-transition',),'screen-onboarding':('btn-paper',),'screen-gameover':('btn-paper',)}.get(s,())
                 vald=g.evaluate("!!document.querySelector('.lead-card.selected')")
                 if f and any(m in f[0] for m in mal) and not (s=='screen-desk' and vald and 'lead-card' in f[0] and n%3): g.keyboard.press('Enter'); logg.append(f'{s[7:]}:{f[1][:14] or f[0]}')
                 else: g.keyboard.press('Tab')
@@ -61,7 +59,7 @@ with sync_playwright() as p:
         for namn,bl in {'rösterna saknas':['**/rost_*.mp3'],'rummen saknas':['**/platser/*.glb'],'all musik och allt ljud saknas':['**/*.mp3','**/*.ogg','**/*.wav'],'texturer saknas':['**/texturer/*'],'three.js saknas':['https://cdn.jsdelivr.net/**'],'modellerna saknas':['**/allt2.glb'],'platsfilen saknas':['**/platser.json']}.items():
             g=sida(b,'3d',960,540,bl); t=time.time()
             if namn.startswith('three'):
-                g.wait_for_timeout(2500); print(namn,': utväg visas',g.locator('#nodutgang').inner_text().replace('\n',' '),end=' '); g.click('#nodutgang a >> nth=0'); g.wait_for_selector('#btn-2d'); print('→',g.url); g.close(); continue
+                g.wait_for_timeout(2500); print(namn,': utväg visas',g.locator('#nodutgang').inner_text().replace('\n',' '),end=' '); g.click('#nodutgang a >> nth=0'); g.wait_for_selector('#btn-new-run'); print('→',g.url); g.close(); continue
             try: start(g,'3d'); dag(g,'3d',2); g.wait_for_function("document.querySelector('.screen.active').id!=='screen-results'"); print(namn,': dagen gick att spela klart,',g.evaluate("document.documentElement.classList.contains('i3d')?'i 3D':'med 2D-utseende'"),f'{time.time()-t:.0f} s','fel',g.fel or 'inga',flush=True)
             except Exception as e: print(namn,': STOPP',str(e).split('\n')[0][:140],g.fel[:3],g.evaluate("document.querySelector('.screen.active')?.id"),flush=True)
             g.close()

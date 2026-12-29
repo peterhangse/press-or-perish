@@ -2,6 +2,7 @@
  * DESK SCREEN — Morning lead selection (8 leads, pick 1)
  */
 
+import { finger } from './touch.js';
 import * as ScreenManager from './screen-manager.js';
 import * as SFX from '../engine/sfx-engine.js';
 import { keyClickable } from './a11y.js';
@@ -244,7 +245,7 @@ function showFlyInNote(container, bossNote, pinnedNote) {
 
   const hint = document.createElement('div');
   hint.style.cssText = 'font-family: var(--font-body); font-size: 8px; color: var(--ink-faded); margin-top: 8px; text-align: center;';
-  hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap to continue' : 'Click to continue';
+  hint.textContent = finger() ? 'Tap to continue' : 'Click to continue';
 
   modal.appendChild(name);
   modal.appendChild(text);

@@ -50,69 +50,8 @@
   text-align: center;
 }
 
-/* — Choice between the original and the 3D version — */
-.start-versions {
-  display: flex;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.start-version {
-  width: 150px;
-  padding: 5px 5px 7px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 0;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #1a1208, 0 8px 14px rgba(0, 0, 0, 0.45);
-  transform: rotate(-1deg);
-  transition: transform 0.12s ease;
-}
-
-.start-version:nth-child(2) {
-  transform: rotate(1deg);
-}
-
-.start-version:hover,
-.start-version:focus-visible {
-  transform: translateY(-3px);
-}
-
-.start-version img {
-  display: block;
-  width: 100%;
-  height: auto;
-  image-rendering: auto;
-}
-
-.start-version-name {
-  display: block;
-  margin-top: 5px;
-  font-family: var(--font-headline);
-  font-size: 18px;
-  line-height: 1;
-}
-
-.start-version-text {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--font-body);
-  font-size: 9px;
-}
-
-.start-switch {
-  font-family: var(--font-body);
-  font-size: 10px;
-  color: var(--paper-aged);
-  text-underline-offset: 3px;
-}
-
 [role="button"]:focus-visible,
 button:focus-visible,
-.start-version:focus-visible,
-.start-switch:focus-visible,
 .start-title:focus-visible {
   outline: 2px solid #f0c040;
   outline-offset: 3px;
@@ -337,7 +276,7 @@ button:focus-visible,
 
 /* — NAME PROMPT (New Game shortcut) — */
 .name-prompt-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(20, 16, 10, 0.75);
   display: flex;
@@ -349,6 +288,7 @@ button:focus-visible,
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 .name-prompt-card {
+  position: relative;
   background: var(--paper);
   border: 2px solid var(--ink);
   padding: var(--sp-4) var(--sp-6);
@@ -357,6 +297,19 @@ button:focus-visible,
   max-width: 280px;
   width: 100%;
   animation: paper-drop 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.name-prompt-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .name-prompt-label {
@@ -1437,5 +1390,82 @@ button:focus-visible,
 }
 
 /* Balance trial, see js/engine/balance.js */
-.trial-label { position: absolute; bottom: 6px; right: 10px; font-family: var(--font-body); font-size: 9px; color: var(--paper-aged); z-index: 20; }
-.trial-label a { color: var(--lamp, #e8b84a); }
+
+/* — FRONT PAGE — the newsroom behind the menu, the same in all three versions */
+#poster { position: fixed; inset: 0; overflow: hidden; background: #0c0a08; }
+#poster img, #poster canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#poster::after { content: ''; position: absolute; inset: 0; background: radial-gradient(#0a080690, #0a080638 75%); }
+html:not(.i3d):not(:has(#screen-start.active)) #poster { display: none; }
+.i3d #poster { opacity: 0; visibility: hidden; transition: opacity 0.9s, visibility 0.9s; }
+html:not(.i3d):has(#screen-start.active) :is(#game-wrapper, #game-canvas, #screen-container, #screen-start) { background: none !important; }
+html:not(.i3d):has(#screen-start.active) #game-canvas::after { display: none; }
+html:not(.i3d) .start-title { text-shadow: 0 3px 18px #000, 0 0 60px #000; }
+html:not(.i3d) #screen-start .start-btn-secondary { background: #1a1208b8; color: var(--paper); border-color: #a39470; }
+html:not(.i3d) #screen-start :is(.start-byline, .start-save-info, .start-bestscore) { color: #cfc4a8; }
+.meny-upp #game-canvas { height: var(--canvas-h); }
+.meny-upp .start-title { font-size: 27px; line-height: 1.1; }
+
+/* — HOW DO YOU WANT TO PLAY? — */
+.version-overlay {
+  position: fixed; /* inside the scaled wrapper, so that the top bar is covered too */
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px;
+  background: rgba(12, 9, 5, 0.86);
+  animation: fadeIn 0.25s ease;
+}
+.version-title { font-family: var(--font-headline); font-size: 17px; letter-spacing: 2px; color: var(--paper); text-align: center; }
+.version-row { display: flex; justify-content: center; gap: 14px; width: 100%; }
+.version-card {
+  flex: 0 1 200px;
+  min-width: 0;
+  padding: 6px 6px 9px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1a1208, 0 10px 22px rgba(0, 0, 0, 0.6);
+  transition: transform 0.12s ease;
+  rotate: -1deg;
+}
+.version-card:nth-child(2) { rotate: 0.8deg; }
+.version-card:hover, .version-card:focus-visible { transform: translateY(-4px); }
+.version-card:focus-visible { outline: 3px solid #f0c040; outline-offset: 3px; }
+.version-card img { display: block; width: 100%; height: auto; }
+.version-name { display: block; margin-top: 7px; font-family: var(--font-headline); font-size: 20px; line-height: 1; }
+.version-text { display: block; margin-top: 4px; font-family: var(--font-body); font-size: 10px; line-height: 1.25; }
+.version-back { min-height: 30px; padding: 0 16px; border: 0; background: none; color: var(--paper); font-family: var(--font-body); font-size: 12px; cursor: pointer; }
+
+/* — Ways out of the opening scenes — */
+.intro-ut {
+  position: absolute;
+  bottom: 8px;
+  z-index: 30;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid #a3947088;
+  border-radius: 3px;
+  background: #1a1208cc;
+  color: #e0d5b8;
+  font-family: var(--font-body);
+  font-size: 11px;
+  cursor: pointer;
+}
+.intro-ut:hover { background: #2a1f12; color: #fff; }
+.intro-hoppa { right: 10px; }
+.intro-tillbaka { left: 10px; }
+html:not(.i3d) .intro-tillbaka { left: 58px; }
+
+/* The menu, the same in all versions: title over the window, buttons beside the editor */
+#screen-start { justify-content: flex-start; padding-top: 44px; gap: 26px; }
+#screen-start .start-reveal { gap: 9px; }
+#screen-start .start-btn { min-width: 196px; min-height: 34px; font-size: 16px; }
+#screen-start .start-btn-secondary { min-height: 30px; font-size: 14px; }
+#screen-start .start-byline { margin-top: 12px; padding: 0 10px; text-align: center; font-size: 8.5px; opacity: 0.9; text-shadow: 0 1px 4px #000; }
+:is(.meny-upp, .staende) #screen-start { padding-top: 11%; padding-bottom: 13%; justify-content: space-between; }

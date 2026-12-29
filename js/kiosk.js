@@ -1,6 +1,16 @@
-/* The touch screen stands in a public place, so it has its own week, name and highscores,
-   and the highscore list only ever stores initials. Loaded before the game. */
+/* Kiosk mode, for a screen in a public place: open the game once with ?kiosk (or ?kiosk=300 for a reset after 300 seconds).
+   It stays on in that tab, in 2D and 3D. ?kiosk=0 turns it off.
+   Kiosk mode has its own week, name and highscores, the highscore list stores initials only,
+   and js/ui/touch.js clears the visitor's traces when nobody has touched the screen for a while. Loaded before the game. */
 (() => {
+  try {
+    const asked = new URLSearchParams(location.search).get('kiosk');
+    if (asked === '0') sessionStorage.removeItem('kiosk');
+    else if (asked !== null) sessionStorage.setItem('kiosk', Math.max(5, parseInt(asked) || 120));
+    window.kioskRest = +sessionStorage.getItem('kiosk') || 0;
+  } catch (e) { window.kioskRest = 0; }
+  if (!window.kioskRest) return;
+  document.documentElement.classList.add('kiosk');
   const key = (k) => (/^pop_(?!muted)/.test(k) ? 'pek_' + k : k);
   for (const f of ['getItem', 'setItem', 'removeItem']) {
     const original = Storage.prototype[f];

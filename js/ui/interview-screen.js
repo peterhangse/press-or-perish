@@ -7,6 +7,7 @@ import * as ScreenManager from './screen-manager.js';
 import { renderSprite } from './npc-sprites.js';
 import * as SFX from '../engine/sfx-engine.js';
 import * as Rum from '../rum.js';
+import { clue } from '../engine/balance.js';
 
 let currentStory = null;
 let currentNPC = null;
@@ -30,6 +31,7 @@ export function start(story, baseNpc, callback, options = {}) {
     ...baseNpc,
     name: story.npc_name || baseNpc.name,
     title: story.npc_title || baseNpc.title || baseNpc.role || '',
+    initial_demeanor: clue(story) || story.demeanor || baseNpc.initial_demeanor,
   };
   currentStory = story;
   currentNPC = npc;
@@ -225,37 +227,28 @@ function handleQ1(archetype, questionText) {
       // ── Q1 bonus badge on NPC response ──
       const npcLines = dialogue.querySelectorAll('.dialogue-line.npc');
       const lastNPC = npcLines[npcLines.length - 1];
+      const approach = InterviewEngine.getApproach(currentStory, archetype);
+      const verdict = { right: 'tier-2', neutral: 'tier-1', wrong: 'tier-0' }[approach];
       if (lastNPC) {
-        if (q1Bonus > 0) {
-          lastNPC.classList.add('tier-2');
+        lastNPC.classList.add(verdict);
+        if (approach !== 'neutral') {
           const badge = document.createElement('span');
-          badge.className = 'points-badge positive';
-          badge.textContent = `+${q1Bonus}`;
-          lastNPC.appendChild(badge);
-        } else {
-          lastNPC.classList.add('tier-0');
-          const badge = document.createElement('span');
-          badge.className = 'points-badge fail';
-          badge.textContent = '\u2717';
+          badge.className = `points-badge ${q1Bonus > 0 ? 'positive' : 'fail'}`;
+          badge.textContent = q1Bonus > 0 ? `+${q1Bonus}` : '\u2717';
           lastNPC.appendChild(badge);
         }
       }
 
       // ── Feedback: Q1 approach verdict line ──
-      if (q1Bonus > 0) {
-        const fbLine = document.createElement('div');
-        fbLine.className = 'feedback-line tier-2';
-        fbLine.textContent = getQ1Feedback(archetype, true);
-        dialogue.appendChild(fbLine);
-      } else {
-        const fbLine = document.createElement('div');
-        fbLine.className = 'feedback-line tier-0';
-        fbLine.textContent = getQ1Feedback(archetype, false);
-        dialogue.appendChild(fbLine);
-      }
+      const fbLine = document.createElement('div');
+      fbLine.className = `feedback-line ${verdict}`;
+      fbLine.textContent = approach === 'neutral'
+        ? 'They answer, but keep something back.'
+        : getQ1Feedback(archetype, approach === 'right');
+      dialogue.appendChild(fbLine);
 
       // Add note from Q1 answer (with bonus)
-      addNote(branch.q1_note || summarizeResponse(branch.q1_response), undefined, q1Bonus);
+      addNote(branch.q1_note || summarizeResponse(branch.q1_response), undefined, approach === 'neutral' ? undefined : q1Bonus);
 
       // Update expression hint
       const hint = document.getElementById('npc-expression-hint');
@@ -298,7 +291,7 @@ function showQ2Options(q1Archetype) {
     btn.appendChild(dot);
     btn.appendChild(textWrap);
 
-    btn.addEventListener('click', () => handleQ2(q1Archetype, index, option.text));
+    btn.addEventListener('click', () => handleQ2(q1Archetype, option.index ?? index, option.text));
     questions.appendChild(btn);
   });
 }
@@ -391,6 +384,8 @@ function handleQ2(q1Archetype, q2Index, questionText) {
               onComplete({
                 tier: result.tier,
                 points: result.points,
+                baseValue: result.baseValue,
+                approach: InterviewEngine.getApproach(currentStory, q1Archetype),
                 q1Bonus: result.q1Bonus,
                 q2Bonus: result.q2Bonus,
                 perish: true,
@@ -419,6 +414,8 @@ function handleQ2(q1Archetype, q2Index, questionText) {
               onComplete({
                 tier: result.tier,
                 points: result.points,
+                baseValue: result.baseValue,
+                approach: InterviewEngine.getApproach(currentStory, q1Archetype),
                 q1Bonus: result.q1Bonus,
                 q2Bonus: result.q2Bonus,
                 perish: result.perish,

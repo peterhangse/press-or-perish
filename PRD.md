@@ -555,7 +555,7 @@ Visible on desk, interview, publish, and results screens. Sits above the 640×36
 ### 8.6 Screen: Interview
 - Two-panel layout (see §3.3 and §5)
 - Left: portrait, info, notesheet
-- NPC name and title come from the story (`npc_name`, `npc_title`), the same text as the desk lead card; `npcs.json` supplies the sprite, demeanor and fallback role. One NPC can have different roles in different stories.
+- NPC name and title come from the story (`npc_name`, `npc_title`), the same text as the desk lead card; `npcs.json` supplies the sprite, demeanor and fallback role. A story can replace the demeanor with its own `demeanor` when the person has another role there. One NPC can have different roles in different stories.
 - Right: story header, dialogue log, question buttons
 
 ### 8.7 Screen: Publish/Sleep
@@ -796,7 +796,7 @@ Each town overrides: desk surface color, wall color, window frame, sky gradients
 - **Town assignment** (smastad / industristad / kuststad)
 - Source type (letter / document / street)
 - Difficulty (easy / medium / hard), base value (2-8), category
-- NPC reference (npc_id, npc_name, npc_title)
+- NPC reference (npc_id, npc_name, npc_title) and, when it differs from the NPC's own, `demeanor`
 - Interview: opening line + 4 Q1 options + 4 branches (each with Q1 response, expression hint, Q1 note, 3 Q2 options, 3 outcomes)
 - Headlines: 4 tiers × 3 options each (text + tone)
 - Optional: `boss_result_quotes` with positive/negative arrays
@@ -1122,6 +1122,7 @@ Python 3 scripts in `tools/` for automated quality checks (stdlib only, no depen
 | `day-generator.js` | ~105 | `generateDayZeroLeads()`, `generateDayLeads()` | Day Zero: 3 easy leads (1 per source type). Days 1-5: 8 leads from difficulty pools (see §11.4). Fisher-Yates shuffle. Avoids used story IDs. Town-scoped story filtering. |
 | `interview-engine.js` | ~88 | `getQ1Options()`, `getQ2Options()`, `resolveInterview()`, `getHeadlines()` | Lookup table reader. resolveInterview returns { tier, points, response, expression, feedback, note, perish }. Points = base_value + (tier×2). |
 | `scoring-engine.js` | ~72 | `calculatePoints()`, `calculateDeficitDelta()`, `applyDeficit()`, `getDeficitSeverity()`, `getDeficitFillPercent()`, `getPerishDistance()` | All math functions. Deficit threshold = -10. Severity: safe (>-3), warning (-3 to -7), danger (<-7). |
+| `balance.js` | ~125 | `rules`, `use()`, `followUps()`, `clue()` | The numbers behind an interview: base value, points per tier, approach bonus, order of follow-ups, competitor adjustment. The game runs on `standard`. `?balans=a` and `?balans=b` start two trial rule sets with their own save. B reads `data/approaches.json`. |
 | `competitor-ai.js` | ~92 | `generateCompetitorScore()`, `getCompetitorHeadline()`, `getCompetitorName()` | Per-town competitor with town-specific score ranges and headline pools. Uses townConfig for all values. |
 | `data-loader.js` | ~99 | `loadAllData()`, `loadStories()`, `loadNPCs()`, `loadBossDialogue()`, `loadTowns()`, `getStory()`, `getNPC()`, `getTownConfig()`, `getNextTown()`, `getStoriesByTown()` | Fetches and caches all JSON data. Parallel Promise.all loading. Town-aware filtering and lookup. |
 | `audio-manager.js` | ~190 | `play()`, `stop()`, `retryPlay()`, `toggleMute()`, `isMuted()`, `getActiveTrack()` | Multi-track audio with 3-second crossfade. Perish track custom loops at 18s via timeupdate event. Mute persisted to localStorage. |

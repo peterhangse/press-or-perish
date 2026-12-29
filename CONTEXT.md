@@ -75,7 +75,10 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   main.js auto-pickar rubrik 0 och hoppar direkt till resultat. Död kod idag.
 - Dag 0/tutorial (onboarding 13 steg), räknas inte på deficit.
 - Intervjun visar NPC:ns namn och titel från storyn (`npc_name`/`npc_title`),
-  samma text som lead-kortet. `npcs.json` ger sprite, demeanor och reservroll.
+  samma text som lead-kortet. `npcs.json` ger sprite, demeanor och reservroll. Har personen en annan roll i storyn
+  skrivs beskrivningen i storyns eget fält `demeanor`, annars luktar apotekaren fisk.
+- **Poängregler:** allt ligger i `js/engine/balance.js`. Spelet kör `standard`. `?balans=a` och `?balans=b` är två provlägen
+  med egen sparfil och egen topplista, `?balans=0` går tillbaka. Vilket öppningssätt som passar vem i B står i `data/approaches.json`.
   Samma NPC kan ha olika roller i olika stories (t.ex. Gunnar Ek som bonde).
 - Dev-knappen "⚙ Skip to town" visas bara i dev-läge: localhost/127.0.0.1
   eller `?dev` i URL:en (`isDevMode()` i main.js).
@@ -103,7 +106,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=18`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=19`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -117,4 +120,4 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
   3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=18`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=19`.

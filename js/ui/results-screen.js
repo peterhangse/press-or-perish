@@ -42,9 +42,9 @@ export function render(opts) {
   const breakdown = document.createElement('div');
   breakdown.className = 'results-breakdown';
   addNewsValueDotRow(breakdown, opts.baseValue);
-  addBonusDotRow(breakdown, 'Approach', opts.q1Bonus || 0, 1);
+  addBonusDotRow(breakdown, 'Approach', opts.q1Bonus || 0, 1, opts.approach === 'neutral');
   addBonusDotRow(breakdown, 'Follow-up', opts.q2Bonus || 0, 2);
-  if (opts.playerScore >= 14) {
+  if (opts.playerScore >= (opts.maxScore || 14)) {
     addBreakdownRow(breakdown, 'Your total', '★ STORY MAXED', 'story-maxed', true);
   } else {
     addBreakdownRow(breakdown, 'Your total', `${opts.playerScore}`, 'positive', true);
@@ -321,7 +321,7 @@ function addNewsValueDotRow(container, baseValue) {
  * @param {number} bonus - Actual bonus points
  * @param {number} maxDots - Max number of dots (each = 2 pts)
  */
-function addBonusDotRow(container, label, bonus, maxDots) {
+function addBonusDotRow(container, label, bonus, maxDots, neutral = false) {
   const filledDots = Math.floor(bonus / 2);
   const row = document.createElement('div');
   row.className = 'breakdown-row';
@@ -348,8 +348,8 @@ function addBonusDotRow(container, label, bonus, maxDots) {
     valEl.className = 'breakdown-value positive';
     valEl.textContent = `+${bonus}`;
   } else {
-    valEl.className = 'breakdown-value fail';
-    valEl.textContent = '✗';
+    valEl.className = neutral ? 'breakdown-value' : 'breakdown-value fail';
+    valEl.textContent = neutral ? '0' : '✗';
   }
 
   rightSide.appendChild(dots);

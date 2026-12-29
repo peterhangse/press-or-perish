@@ -1435,3 +1435,7 @@ button:focus-visible,
   color: #2a5a5a;
   border-color: #2a5a5a;
 }
+
+/* Balance trial, see js/engine/balance.js */
+.trial-label { position: absolute; bottom: 6px; right: 10px; font-family: var(--font-body); font-size: 9px; color: var(--paper-aged); z-index: 20; }
+.trial-label a { color: var(--lamp, #e8b84a); }

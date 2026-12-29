@@ -768,6 +768,7 @@
     "npc_id": "maj_britt_olsson",
     "npc_name": "Maj-Britt Olsson",
     "npc_title": "Kennel Club Treasurer",
+    "demeanor": "Flushed, out of breath, pointing before she has sat down",
     "interview": {
       "opening_line": "Finally! Someone who'll listen! What happened yesterday was pure FRAUD!",
       "q1_options": [
@@ -3792,6 +3793,7 @@
     "npc_id": "arvid_magnusson",
     "npc_name": "Arvid Magnusson",
     "npc_title": "Retiree",
+    "demeanor": "Beaming, already halfway into his clean shirt",
     "interview": {
       "opening_line": "Welcome, welcome! Are you here to see the pumpkin? Do you have a camera? Wait — let me put on my clean shirt!",
       "q1_options": [
@@ -12997,6 +12999,7 @@
     "npc_id": "astrid_lindkvist",
     "npc_name": "Astrid Lindkvist",
     "npc_title": "Parent, Bruksskolan PTA",
+    "demeanor": "Outside the school gates, holding her daughter's hand, keeping her voice low",
     "town": "industristad",
     "interview": {
       "opening_line": "Look at her hair. See the grey? That's not dirt. That's from the factory. And they play outside every day.",
@@ -13621,6 +13624,7 @@
     "npc_id": "rune_hellstrom",
     "npc_name": "Rune Hellström",
     "npc_title": "Paper Mill Shift Supervisor",
+    "demeanor": "Still in his work clothes, staring at nothing, breathing heavily",
     "town": "industristad",
     "interview": {
       "opening_line": "Last Thursday's fire drill. It was a disaster. But nobody's talking about it because the company 'resolved it internally.'",
@@ -13829,6 +13833,7 @@
     "npc_id": "ulla_bjork",
     "npc_name": "Ulla Björk",
     "npc_title": "Resident, Gruvvägen 14",
+    "demeanor": "Red-rimmed eyes, a notebook full of dates in her hand",
     "town": "industristad",
     "interview": {
       "opening_line": "They think nobody notices because they come at midnight. But I don't sleep well. And I see the trucks.",
@@ -14661,6 +14666,7 @@
     "npc_id": "astrid_lindkvist",
     "npc_name": "Astrid Lindkvist",
     "npc_title": "Fiskarbacken Resident",
+    "demeanor": "Slaps a folded council agenda against her palm",
     "town": "industristad",
     "interview": {
       "opening_line": "They decided on a Monday evening. Half the council was absent. No one told us until the survey team showed up in our garden.",
@@ -15077,6 +15083,7 @@
     "npc_id": "rune_hellstrom",
     "npc_name": "Rune Hellström",
     "npc_title": "Former Shipyard Welder",
+    "demeanor": "Burn scars on his hands, looks past you toward the cranes",
     "town": "industristad",
     "interview": {
       "opening_line": "I worked that yard for eight years. Saw Bo Mattsson fall thirty meters because the scaffold wasn't bolted. They cleaned the blood and had a new man up there the next morning.",
@@ -15909,6 +15916,7 @@
     "npc_id": "astrid_lindkvist",
     "npc_name": "Astrid Lindkvist",
     "npc_title": "Retired Nurse, Fabriksgatan Resident",
+    "demeanor": "Reading glasses on, a lab report squared in front of her",
     "town": "industristad",
     "interview": {
       "opening_line": "I've been a nurse for thirty-two years. I know what chemicals do to a body. And I know what I'm smelling in my water.",
@@ -17573,6 +17581,7 @@
     "npc_id": "anders_strom",
     "npc_name": "Anders Ström",
     "npc_title": "Union Shop Steward",
+    "demeanor": "Slaps a bundle of photocopies on the table before he sits down",
     "town": "industristad",
     "interview": {
       "opening_line": "Folke Dahlberg sold us out. I found the papers in his desk when he was in Stockholm. Secret agreements. The membership voted for a 12% raise. Folke settled for 4% — and a company car for himself.",
@@ -17781,6 +17790,7 @@
     "npc_id": "sven_bergqvist",
     "npc_name": "Sven Bergqvist",
     "npc_title": "Harbor Crane Operator",
+    "demeanor": "Hands still shaking, looks at the crane instead of at you",
     "town": "industristad",
     "interview": {
       "opening_line": "I operate the night crane when they need me. Three times this month — unmarked drums. No shipping documents. The foreman says it's 'surplus materials.' Surplus doesn't burn your eyes when a drum leaks.",
@@ -26885,6 +26895,7 @@
     "npc_id": "dr_sara_lind",
     "npc_name": "Dr. Sara Lind",
     "npc_title": "Town Doctor",
+    "demeanor": "Reads out symptoms like test results, rubs her tired eyes",
     "town": "kuststad",
     "interview": {
       "opening_line": "I've anonymized my patients in what I've sent you. But the pattern is unmistakable. Seven men. All work within 300 meters of pier 7. All presenting with peripheral neuropathy, hepatic inflammation, and a characteristic grey discoloration of the nail beds. This is not coincidence. This is exposure.",
@@ -27137,6 +27148,7 @@
     "npc_id": "joakim_vass",
     "npc_name": "Joakim Vass",
     "npc_title": "Reporter, Sjöfartstidningen",
+    "demeanor": "Out of breath, briefcase held to his chest, checks the street behind him",
     "town": "kuststad",
     "interview": {
       "opening_line": "Listen — I don't have much time. My editor thinks I'm covering the fish market renovation. If he finds out I'm talking to Kuststad Paper, I'm fired. Eleven months of work. Interviews, documents, shipping records. And Svensson killed it. 'Not in the public interest,' he said. A quarter-page NordSjö ad runs every Thursday in our paper. Coincidence? You decide.",
@@ -27389,6 +27401,7 @@
     "npc_id": "gunvor_west",
     "npc_name": "Gunvor West",
     "npc_title": "Boardinghouse Owner",
+    "demeanor": "Pours coffee, squares the edges of her papers",
     "town": "kuststad",
     "interview": {
       "opening_line": "My husband Gösta worked the NordSjö dockyard in Göteborg for twenty years before we moved here. He kept his employee directory — sentimental fool. When I started seeing the same faces every Thursday, I thought: those men look like dock managers, not tourists. So I compared my guest book to Gösta's directory. Seven matches. Seven NordSjö employees staying at my boardinghouse every Thursday night.",
@@ -27641,6 +27654,7 @@
     "npc_id": "katarina_hed",
     "npc_name": "Katarina Hed",
     "npc_title": "Pharmacist",
+    "demeanor": "White coat, sharp eyes, a bundle of prescriptions tied with string",
     "town": "kuststad",
     "interview": {
       "opening_line": "I've been quiet about this for too long. Forty-three prescriptions. All signed by Dr. Gustaf Persson — the County Medical Officer. All for expensive medications: barbiturates, opioid painkillers, industrial-grade nitric acid — which isn't even a medication, it's a chemical! The patient names are fiction. The addresses are fields and parking lots. And somebody is collecting these drugs.",
@@ -27893,6 +27907,7 @@
     "npc_id": "inger_lundberg_k",
     "npc_name": "Inger Lundberg",
     "npc_title": "Union Secretary",
+    "demeanor": "Hands shaking around a box of photographs, eyes steady",
     "town": "kuststad",
     "interview": {
       "opening_line": "I brought a camera. Union regulations allow photographic documentation during safety inspections. Lindqvist didn't know that. He thought I'd walk through, tick some boxes, and leave. Instead I photographed everything. The warehouse itself was clean — too clean for a working dock. But there's a door behind the cargo shelving on the north wall. It leads to a basement that isn't on the harbor authority building plans. And in that basement, I found Erik Lindström's work boots.",
@@ -28145,6 +28160,7 @@
     "npc_id": "leif_karlsson_k",
     "npc_name": "Leif Karlsson",
     "npc_title": "Harbor Police Constable",
+    "demeanor": "Out of uniform, lays an exercise book on the table and lets go of it slowly",
     "town": "kuststad",
     "interview": {
       "opening_line": "Before you judge me: I know what I've done. Three years of payments. 156 Thursday envelopes. 78,000 kronor total. I can tell you the amount to the last öre because I wrote it all down. Every Thursday. Who gave me the envelope. How much. And what I was told to 'not notice' that night. I'm sending this because I'm done. I want it to stop. And because what happened in that basement — I can't carry that anymore.",
@@ -28649,6 +28665,7 @@
     "npc_id": "rolf_danielsson",
     "npc_name": "Rolf Danielsson",
     "npc_title": "Ship Mechanic",
+    "demeanor": "Unrolls his drawings with oil-black hands, in no doubt about what they show",
     "town": "kuststad",
     "interview": {
       "opening_line": "I've serviced NordSjö's ships since 1970. First as a dockyard welder in Göteborg, then freelance out of Kuststad. In four years, I've been asked to perform modifications that no legitimate shipping company would request. Hidden compartments. False bottoms. Hull spaces designed to defeat customs inspection. I built them because I was told to and I was afraid of what would happen if I refused. I'm sending you the blueprints because I'm more afraid of what happens if this continues.",

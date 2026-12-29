@@ -8,6 +8,8 @@
  * Total points = base_value + (tier * 2)
  */
 
+import { rules, followUps } from './balance.js';
+
 /**
  * Get Q1 options for a story
  * @param {Object} story - Story data from stories.json
@@ -24,9 +26,7 @@ export function getQ1Options(story) {
  * @returns {Array} Q2 follow-up choices
  */
 export function getQ2Options(story, q1Archetype) {
-  const branch = story.interview.branches[q1Archetype];
-  if (!branch) return [];
-  return branch.q2_options;
+  return followUps(story, q1Archetype);
 }
 
 /**
@@ -37,8 +37,14 @@ export function getQ2Options(story, q1Archetype) {
 export function computeQ1Bonus(story, q1Archetype) {
   const branch = story.interview.branches[q1Archetype];
   if (!branch || !branch.outcomes) return 0;
-  const maxTier = Math.max(...branch.outcomes.map(o => o.tier));
-  return maxTier >= 2 ? 2 : 0;
+  return rules.approachBonus(rules.step, rules.approach(branch, story, q1Archetype));
+}
+
+/**
+ * How well the opening question suited the person: 'right' | 'neutral' | 'wrong'
+ */
+export function getApproach(story, q1Archetype) {
+  return rules.approach(story.interview.branches[q1Archetype], story, q1Archetype);
 }
 
 /**
@@ -54,12 +60,14 @@ export function resolveInterview(story, q1Archetype, q2Index) {
 
   const tier = outcome.tier;
   const q1Bonus = computeQ1Bonus(story, q1Archetype);
-  const q2Bonus = Math.max(0, (tier * 2) - q1Bonus);
-  const points = story.base_value + q1Bonus + q2Bonus;
+  const q2Bonus = rules.approachOnTop ? tier * rules.step : Math.max(0, (tier * rules.step) - q1Bonus);
+  const baseValue = rules.base(story);
+  const points = baseValue + q1Bonus + q2Bonus;
 
   return {
     tier,
     points,
+    baseValue,
     q1Bonus,
     q2Bonus,
     response: outcome.response,

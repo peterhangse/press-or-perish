@@ -60,7 +60,7 @@ async function bygg() {
   const g = await allt; for (const n of [...new Set(Object.values(L.rum).flatMap(x => (x.delar || []).map(d => d.modell)))]) { const q = modell[n] = new THREE.Group(), o = g.getObjectByName(n); q.add(o); kla(o, !/^(rum_|stad)/.test(n)); }
   vader(); addEventListener('resize', storlek); storlek(); addEventListener('pointermove', e => { mus.x = e.clientX / innerWidth * 2 - 1; mus.y = e.clientY / innerHeight * 2 - 1; });
   await Promise.all(['26px "Special Elite"', '26px "Courier Prime"', '26px "Bebas Neue"', '26px "Reenie Beanie"'].map(f => document.fonts.load(f).catch(() => 0)));
-  gaTill('redaktion'); satt(chefer.smastad); person.uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); requestAnimationFrame(ruta);
+  gaTill('redaktion'); satt(chefer.smastad); person.uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); skift(staende() ? 0 : -.2, 0, true); requestAnimationFrame(ruta);
 }
 function storlek() { const w = innerWidth, h = innerHeight; r.setPixelRatio(Math.min(devicePixelRatio, liten ? 1.6 : 1.5)); r.setSize(w, h, false); komp.setPixelRatio(r.getPixelRatio()); komp.setSize(w, h); kam.aspect = w / h; const b = 46; kam.fov = w >= h ? b : Math.min(84, 2 * Math.atan(Math.tan(b * Math.PI / 360) * Math.max(1, 1.12 / kam.aspect)) * 180 / Math.PI); if (blad.length) { placera(); if (vidBordet) kamera(bordsvy(), 0); } }
 
@@ -196,7 +196,7 @@ const uppvy = () => { const k = L.rum.redaktion.kamera.upp; return staende() ? [
 /** Screen changes that need another room */
 export function skarm(id) {
   document.body.dataset.skarm = id; if (id !== 'desk' && bordsduk) { bordsduk.onclick = bordsduk.onpointermove = bordsduk.onkeydown = null; bordsduk.style.cursor = ''; bordsduk = null; } if (id !== 'desk') vidBordet = false; if (id === 'transition' || id === 'start') Ljud.avbryt(); if (!pa) return;
-  if (id === 'start') { stad('smastad'); gaTill('redaktion'); rensaBord(); satt(chefer.smastad).uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); skift(0, 0, true); dampa(1); }
+  if (id === 'start') { stad('smastad'); gaTill('redaktion'); rensaBord(); satt(chefer.smastad).uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); skift(staende() ? 0 : -.2, 0, true); dampa(1); }
   if (id === 'transition') { rensaBord(); gaTill('redaktion'); satt(null); kamera([[-.5, .4, 1.55], [-1.5, 4.1, 1.7]], 0); kamera([[-.7, 1.1, 1.55], [-1.5, 4.1, 1.7]], 5); skift(0, 0, true); dampa(.5); }
 }
 /** One step of the opening, a farewell or an arrival */

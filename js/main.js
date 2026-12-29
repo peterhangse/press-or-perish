@@ -3,6 +3,7 @@
  * Press or Perish · Roguelike Journalism Game
  */
 
+import { rules as balance } from './engine/balance.js';
 import { keyClickable } from './ui/a11y.js';
 import * as GameState from './engine/game-state.js';
 import * as DayGenerator from './engine/day-generator.js';
@@ -112,6 +113,9 @@ async function boot() {
 
   // Add dev skip buttons
   addDevButtons();
+
+  // A balance trial says so on the start screen, with the way back
+  if (balance.id) addTrialLabel();
 
   // Title logo-button: click to start music + reveal menu
   const titleEl = document.getElementById('start-title');
@@ -383,7 +387,9 @@ function showDayZeroResults(story, interviewResult) {
     competitorHeadline,
     deficitBefore: 0,
     deficitAfter: 0,  // Day Zero doesn't affect real deficit
-    baseValue: story.base_value,
+    baseValue: interviewResult.baseValue ?? story.base_value,
+    maxScore: balance.max,
+    approach: interviewResult.approach,
     tierBonus: (interviewResult.q1Bonus || 0) + (interviewResult.q2Bonus || 0),
     q1Bonus: interviewResult.q1Bonus || 0,
     q2Bonus: interviewResult.q2Bonus || 0,
@@ -540,7 +546,9 @@ function showResults(story, interviewResult, deficitBefore) {
     competitorHeadline,
     deficitBefore,
     deficitAfter: state.deficit,
-    baseValue: story.base_value,
+    baseValue: interviewResult.baseValue ?? story.base_value,
+    maxScore: balance.max,
+    approach: interviewResult.approach,
     tierBonus: (interviewResult.q1Bonus || 0) + (interviewResult.q2Bonus || 0),
     q1Bonus: interviewResult.q1Bonus || 0,
     q2Bonus: interviewResult.q2Bonus || 0,
@@ -1109,6 +1117,20 @@ function isDevMode() {
   const host = location.hostname;
   return host === 'localhost' || host === '127.0.0.1' || host === ''
     || new URLSearchParams(location.search).has('dev');
+}
+
+/**
+ * Balance trial (?balans=a or b): name it on the start screen and link back to the real game
+ */
+function addTrialLabel() {
+  const label = document.createElement('div');
+  label.className = 'trial-label';
+  label.textContent = `Trial ${balance.name} · `;
+  const back = document.createElement('a');
+  back.href = `${location.pathname}?balans=0`;
+  back.textContent = 'Back to the real game';
+  label.appendChild(back);
+  document.getElementById('screen-start').appendChild(label);
 }
 
 /**

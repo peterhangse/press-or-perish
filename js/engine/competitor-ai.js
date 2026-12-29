@@ -10,6 +10,8 @@
  * Day 4-5: competitor gets stronger
  */
 
+import { rules } from './balance.js';
+
 /**
  * Default ranges (Småstad) — used as fallback
  */
@@ -30,7 +32,7 @@ const DEFAULT_RANGES = {
 export function generateCompetitorScore(day, townConfig) {
   const ranges = townConfig?.competitorScoreRanges || DEFAULT_RANGES;
   const range = ranges[day] || ranges[3] || DEFAULT_RANGES[3];
-  return randomInt(range.min, range.max);
+  return randomInt(range.min, range.max) + rules.rival(townConfig?.id, day);
 }
 
 /**

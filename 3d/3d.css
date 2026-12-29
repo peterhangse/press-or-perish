@@ -231,3 +231,5 @@ html.i3d:not(.staende) .npc-expression-hint{max-width:84%}
 @media (max-aspect-ratio:1/1) and (min-aspect-ratio:1/2){.staende.i3d .desk-leads{bottom:112px}.staende.i3d .laser .las-rad{bottom:78px}}
 .staende.i3d .lead-card>*{zoom:.8}html.i3d:not(.staende) .lead-card>*{zoom:.82}html.i3d.lag:not(.staende) .lead-card>*{zoom:.84}
 .staende.i3d .results-title{align-self:flex-start}.lag.i3d .results-container{zoom:.8}
+/* An unlocked achievement lands over the room, never over the score or the button */
+.i3d .achievement-unlock-overlay{align-items:flex-start;justify-content:flex-start;padding:46px 0 0 14px}.staende.i3d .achievement-unlock-overlay{justify-content:center;padding:44px 0 0}

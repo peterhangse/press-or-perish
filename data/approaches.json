@@ -1,0 +1,516 @@
+{
+ "smastad": {
+  "mill_accident": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "missing_girl": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "land_deal": {
+   "right": "silence",
+   "wrong": "pressure",
+   "clue": "Sits heavily, cap in hand, starts to speak and stops"
+  },
+  "hundutställning": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "kyrkklockorna": {
+   "right": "pressure",
+   "wrong": "silence",
+   "clue": "Red-eyed, fists on the table, spoiling for an argument"
+  },
+  "stöld_på_ica": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "vägbygget": {
+   "right": "pressure",
+   "wrong": "friendly",
+   "clue": "Hides behind a thick binder, keeps repeating the word 'revised'"
+  },
+  "skolmaten": {
+   "right": "direct",
+   "wrong": "pressure",
+   "clue": "Has a typed list of complaints, wants to go through it point by point"
+  },
+  "branden_i_ladan": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "nya_parkeringen": {
+   "right": "pressure",
+   "wrong": "silence",
+   "clue": "Pleasant smile, answers before you have finished asking"
+  },
+  "ishallen": {
+   "right": "pressure",
+   "wrong": "friendly",
+   "clue": "Jaw tight, looking for someone to be angry at"
+  },
+  "döda_katten": {
+   "right": "silence",
+   "wrong": "friendly"
+  },
+  "biblioteksnedläggning": {
+   "right": "friendly",
+   "wrong": "pressure",
+   "clue": "Straightens the same row of books twice, voice almost gone"
+  },
+  "fackets_julbasar": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "vattenläckan": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "jättepumpan": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "strömavbrottet": {
+   "right": "silence",
+   "wrong": "friendly",
+   "clue": "Reads from the press release, then waits for you to leave"
+  },
+  "kyrkkören": {
+   "right": "friendly",
+   "wrong": "pressure",
+   "clue": "Coffee already poured, can't stop smiling"
+  },
+  "sjukskrivningarna": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "trafikolyckan": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "kommunens_julfest": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "hemlösa_hunden": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "fabriksnedläggning": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "sjukhus_vantetider": {
+   "right": "silence",
+   "wrong": "direct"
+  },
+  "skolstrejken": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "giftutsläpp": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "prästskandalen": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "brandkårsutryckning": {
+   "right": "pressure",
+   "wrong": "direct",
+   "clue": "Fists clenched, has the phone bill ready, wants someone to say it wasn't true"
+  },
+  "smuggelsprit": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "stöld_kommunförråd": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "dopingskandal": {
+   "right": "silence",
+   "wrong": "pressure",
+   "clue": "Sits heavily, cap in hand, starts to speak and stops"
+  },
+  "vargjakten": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "äldreboende_svält": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "illegal_soptipp": {
+   "right": "direct",
+   "wrong": "silence",
+   "clue": "Has spread out her own map before you sit down"
+  },
+  "flyktingmottagning": {
+   "right": "direct",
+   "wrong": "friendly",
+   "clue": "Red Cross armband, names and dates in a small notebook, no time for sympathy"
+  },
+  "telefonavlyssning": {
+   "right": "pressure",
+   "wrong": "silence",
+   "clue": "One hand inside her handbag, waiting to be doubted"
+  },
+  "ambulansbristen": {
+   "right": "direct",
+   "wrong": "friendly",
+   "clue": "Has written every date on the back of an envelope"
+  },
+  "bostadsbubblan": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "lärarbrist": {
+   "right": "silence",
+   "wrong": "direct",
+   "clue": "Polite smile, brushes chalk dust off her sleeve, waits until the corridor is quiet"
+  },
+  "polisvåld": {
+   "right": "silence",
+   "wrong": "pressure"
+  }
+ },
+ "industristad": {
+  "fabrikslunchen": {
+   "right": "direct",
+   "wrong": "pressure",
+   "clue": "Busy, wiping hands on apron, gives you two minutes"
+  },
+  "hamnkatten": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "rostiga_racket": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "fabriksvagen": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "fiskeklubben": {
+   "right": "silence",
+   "wrong": "direct"
+  },
+  "idrottsplanen": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "veterandagen": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "strejkhotet": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "asbestlarmet": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "arbetarbostader": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "osynliga_skadorna": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "tysta_dodsfall": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "kontorsfesten": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "nattskiftet": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "fackavgiften": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "skolgarden": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "staldammen": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "giftigt_grundvatten": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "hamnutbyggnaden": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "brukets_vatten": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "pensionsranet": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "loneforhandlingen": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "brandovningen": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "varvsarbetarna": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "soptippen": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "bygglovet": {
+   "right": "friendly",
+   "wrong": "direct",
+   "clue": "Keeps adjusting his tie, sweating, afraid someone saw him come"
+  },
+  "julbonusen": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "kemikaliedumpen": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "dubbelagenten": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "invandrarbaracken": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "fackforradaren": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "dodsolyckan": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "bostadsbranden": {
+   "right": "silence",
+   "wrong": "pressure",
+   "clue": "Keeps wiping his forehead, starts a sentence and drops it"
+  },
+  "svarta_listan": {
+   "right": "silence",
+   "wrong": "pressure",
+   "clue": "Keeps wiping his forehead, starts a sentence and drops it"
+  },
+  "skolmaten_skandalen": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "kommunvalet": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "forsakringsfusket": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "direktorsvillan": {
+   "right": "silence",
+   "wrong": "direct"
+  },
+  "hamnens_hemlighet": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "bergstroms_konto": {
+   "right": "pressure",
+   "wrong": "friendly"
+  }
+ },
+ "kuststad": {
+  "trasiga_naten": {
+   "right": "silence",
+   "wrong": "friendly",
+   "clue": "Turns his cap round and round, says nothing until he has to"
+  },
+  "fiskarens_brev": {
+   "right": "silence",
+   "wrong": "friendly",
+   "clue": "Turns his cap round and round, says nothing until he has to"
+  },
+  "hamnkattkolonin": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "kassaboken": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "forsvunna_loggboken": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "kustbevakningens_rapport": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "farja_forsenad": {
+   "right": "direct",
+   "wrong": "pressure",
+   "clue": "Honest eyes, answers what he is asked, no more, no less"
+  },
+  "strandsatta_resenarerna": {
+   "right": "silence",
+   "wrong": "direct"
+  },
+  "lindstroms_ode": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "fyren_som_slocknat": {
+   "right": "silence",
+   "wrong": "friendly"
+  },
+  "fyrmastaren": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "fiskauktionen": {
+   "right": "friendly",
+   "wrong": "silence"
+  },
+  "avloppsroret": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "strejkhotet": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "forsvunna_sjomannen": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "pastorns_vittnesmal": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "smugglingsrutten": {
+   "right": "silence",
+   "wrong": "direct",
+   "clue": "Nursing a beer, slow smile, all the time in the world"
+  },
+  "forsakringsfusket": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "forsakringshandlingarna": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "vaderstationen": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "pensionatets_gastbok": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "fiskfabriken": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "apotekets_recept": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "tonaret_pa_daack": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "rivalen": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "havsbiologen": {
+   "right": "pressure",
+   "wrong": "silence",
+   "clue": "Speaking fast, angry, daring you to say she is wrong"
+  },
+  "doktorns_journal": {
+   "right": "direct",
+   "wrong": "silence"
+  },
+  "tullkontrollanten": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "skeppsmekanikerns_ritningar": {
+   "right": "direct",
+   "wrong": "pressure"
+  },
+  "fiskarhustrun": {
+   "right": "friendly",
+   "wrong": "direct"
+  },
+  "rederiets_reskontra": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "sekreterarens_varning": {
+   "right": "direct",
+   "wrong": "friendly",
+   "clue": "Perfectly composed, dates and names already memorised"
+  },
+  "notchefen": {
+   "right": "direct",
+   "wrong": "friendly"
+  },
+  "sjomanshustrun": {
+   "right": "friendly",
+   "wrong": "pressure",
+   "clue": "Holding a photograph, turns it so that you can see him"
+  },
+  "hamnlotsens_hemlighet": {
+   "right": "silence",
+   "wrong": "friendly"
+  },
+  "flyktingens_vittnesmal": {
+   "right": "friendly",
+   "wrong": "pressure"
+  },
+  "skroten": {
+   "right": "pressure",
+   "wrong": "silence"
+  },
+  "kommunradet": {
+   "right": "pressure",
+   "wrong": "friendly"
+  },
+  "pensionaren": {
+   "right": "silence",
+   "wrong": "pressure"
+  },
+  "hamnmastaren": {
+   "right": "pressure",
+   "wrong": "friendly",
+   "clue": "Arms folded, half a smile, waiting for you to blink"
+  }
+ }
+}

@@ -1,6 +1,6 @@
-<!-- PRD_VERSION: 2.0 | STORIES: 120 | NPCS: 84 | TOWNS: 3 | ACHIEVEMENTS: 50 | UPDATED: 2026-10-16 -->
+<!-- PRD_VERSION: 2.0 | STORIES: 120 | NPCS: 84 | TOWNS: 3 | ACHIEVEMENTS: 50 | UPDATED: 2026-12-29 -->
 # PRESS OR PERISH — Complete Product Requirements Document
-## Version 2.0 · Last updated: 16 October 2026
+## Version 2.0 · Last updated: 29 December 2026
 
 ---
 
@@ -78,13 +78,13 @@ If the player selects Tutorial, they experience a 13-step narrative sequence:
 | Step | Type | Content |
 |------|------|---------|
 | 1 | Diploma | Stockholm University journalism degree. Player types their name on the diploma. |
-| 2 | Job Ad | Dagens Nyheter — prestigious, 80,000 kr/month |
+| 2 | Job Ad | Dagens Nyheter — prestigious, 7,500 kr/month |
 | 3 | Rejection | "Unfortunately, we are not currently hiring junior reporters." |
 | 4 | Job Ad | Expressen — "Minimum 5 years experience." |
 | 5 | Rejection | "No." — Bo Strömberg |
 | 6 | Job Ad | Göteborgs-Posten — 340 applicants for one position |
 | 7 | Rejection | "We have chosen to proceed with candidates who have professional experience." |
-| 8 | Job Ad | Småstad Paper — shabby, 21,500 kr/month, "No experience required." |
+| 8 | Job Ad | Småstad Paper — shabby, 2,000 kr/month, "No experience required." |
 | 9 | Acceptance | "You got the job. Nobody else applied." — Gunnar Ek |
 | 10 | Boss Meeting (warm) | "Welcome! It's good to have someone young on the team." |
 | 11 | Boss Meeting (serious) | "We're dying. Regionbladet is eating our lunch every single day." |

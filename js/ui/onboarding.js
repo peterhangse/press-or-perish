@@ -21,21 +21,21 @@ const SEQUENCE = [
     header: 'DAGENS NYHETER',
     tagline: 'Sweden\'s Largest Morning Paper · Est. 1864',
     body: 'WANTED: Investigative Reporter. Join our award-winning newsroom in the heart of Stockholm. Competitive salary, international assignments, press pass to Parliament.',
-    salary: '80,000 kr/month + benefits',
+    salary: '7,500 kr/month + benefits',
     style: 'prestigious',
   },
   {
     type: 'rejection',
     header: 'Dagens Nyheter',
     body: 'Thank you for your interest. Unfortunately, we are not currently hiring junior reporters. We wish you the best in your future career.',
-    sender: '— Margareta Svensson, HR Director',
+    sender: '— Margareta Svensson, Personnel Director',
   },
   {
     type: 'job-ad',
     header: 'EXPRESSEN',
     tagline: 'Breaking News. Breaking Ground.',
     body: 'REPORTER POSITION: Fast-paced environment. Must thrive under pressure. Minimum 5 years experience in daily news.',
-    salary: '60,000 kr/month',
+    salary: '5,500 kr/month',
     style: 'prestigious',
   },
   {
@@ -49,7 +49,7 @@ const SEQUENCE = [
     header: 'GÖTEBORGS-POSTEN',
     tagline: 'The West Coast\'s Leading Paper',
     body: 'JUNIOR REPORTER: Human interest and culture beat. University degree required. Portfolio of published work essential.',
-    salary: '45,000 kr/month',
+    salary: '4,100 kr/month',
     style: 'prestigious',
   },
   {
@@ -64,7 +64,7 @@ const SEQUENCE = [
     header: 'Småstad Paper',
     tagline: '',
     body: 'Reporter needed. Immediate start. No experience required. The pay is modest. Present yourself Monday morning.',
-    salary: '21,500 kr/month',
+    salary: '2,000 kr/month',
     style: 'shabby',
   },
   // Acceptance
@@ -172,7 +172,7 @@ export function startTownAdvance(townConfig, playerName, onComplete) {
       body: isIndustrial
         ? 'REPORTER WANTED: One experienced journalist to cover industry, labor, and local politics. Must handle pressure from factory owners and union bosses alike. Not for the faint of heart.'
         : 'Reporter needed. Immediate start.',
-      salary: '26,500 kr/month',
+      salary: '2,400 kr/month',
       style: 'industrial',
     }] : []),
     ...(isCoastal ? [{
@@ -180,7 +180,7 @@ export function startTownAdvance(townConfig, playerName, onComplete) {
       header: townConfig.newspaperName || 'Kuststad Paper',
       tagline: 'The Coast\'s Independent Voice Since 1874',
       body: 'REPORTER WANTED: One resilient journalist for harbor, maritime, and local affairs. Must not be afraid of early mornings, salt water, or powerful shipping interests. Seasickness disqualifying.',
-      salary: '28,000 kr/month',
+      salary: '2,600 kr/month',
       style: 'coastal',
     }] : []),
     // Acceptance from new boss

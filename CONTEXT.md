@@ -50,6 +50,8 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 - `prefers-reduced-motion: reduce` hanteras globalt i `css/variables.css`:
   animationer hoppar till slutläget, flash-overlay stängs av.
 - 50 achievements, 1 440 intervjuutfall totalt.
+- `difficulty` får bara vara `easy`, `medium` eller `hard`. Andra värden delas aldrig ut.
+- Spelet utspelar sig i november 1974. Texter och löner ska stämma med det.
 
 ## Regler/kontrakt (viktigt!)
 
@@ -67,8 +69,9 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 - Deploy: push till `main` → GitHub Actions (`firebase-hosting-merge.yml`)
   deployar live automatiskt till https://press-or-perish.web.app.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
-  dolda filer, `musik_audio/` och `tools/`).
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras (nu `v=14`).
+  dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
+  Ta inte bort dem, annars försvinner skyddet vid nästa push.
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras (nu `v=16`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -81,4 +84,4 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
   spelet 90° med CSS (`html.sideways`, `scaleCanvas()` byter bredd/höjd); valet sparas
   i `pop_sideways`.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=15`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=16`.

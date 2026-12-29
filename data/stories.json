@@ -181,7 +181,7 @@
             },
             {
               "tier": 3,
-              "response": "*long pause* Bengtsson removed all the safety equipment in March. We found emails — his secretary showed me — where he writes to the buyers that 'the equipment is in top condition'. All lies. Three injuries and he sells the place as if nothing happened. The insurance company doesn't know either.",
+              "response": "*long pause* Bengtsson removed all the safety equipment in March. We found letters — his secretary showed me — where he writes to the buyers that 'the equipment is in top condition'. All lies. Three injuries and he sells the place as if nothing happened. The insurance company doesn't know either.",
               "expression": "open",
               "feedback": "Jackpot — documented evidence trail, insurance fraud, all through patience.",
               "note": "Bengtsson removed all the safety equipment in March"
@@ -3097,7 +3097,7 @@
           "q1_note": "4,000 registered borrowers"
         },
         "direct": {
-          "q1_response": "It's in the 1977 budget proposal. The cultural affairs department has to save 200,000. The library costs 180,000. That's enough. We close on March first unless the council changes its mind.",
+          "q1_response": "It's in the 1975 budget proposal. The cultural affairs department has to save 200,000. The library costs 180,000. That's enough. We close on March first unless the council changes its mind.",
           "expression_hint": "Holds up the official memo she brought along",
           "q2_options": [
             {
@@ -3159,10 +3159,10 @@
             },
             {
               "tier": 0,
-              "response": "Borrowing went down a bit in 1975. But we have more visitors now — it's not just about books!",
+              "response": "Borrowing went down a bit in 1973. But we have more visitors now — it's not just about books!",
               "expression": "defiant",
               "feedback": "Partial admission — the statistics don't fully support it.",
-              "note": "Borrowing went down a bit in 1975"
+              "note": "Borrowing went down a bit in 1973"
             },
             {
               "tier": 2,
@@ -5555,7 +5555,7 @@
     "category": "labor",
     "npc_id": "sven_erik_berg",
     "npc_name": "Sven-Erik Berg",
-    "npc_title": "Union rep, IF Metall",
+    "npc_title": "Union rep, Metall",
     "interview": {
       "opening_line": "You came fast. Good. This needs to get out before they have time to hush it up.",
       "q1_options": [
@@ -5672,9 +5672,9 @@
           "outcomes": [
             {
               "tier": 3,
-              "response": "Meanwhile, two machines disappeared — shipped to Lisbon, we found the freight documents. And the municipality guaranteed a 4 million kronor loan last year for 'local investment and expansion.' That money was used to BUY the Lisbon factory. The CEO also applied for an EU RELOCATION GRANT — for creating jobs in Portugal. With OUR machines.",
+              "response": "Meanwhile, two machines disappeared — shipped to Lisbon, we found the freight documents. And the municipality guaranteed a 4 million kronor loan last year for 'local investment and expansion.' That money was used to BUY the Lisbon factory. The CEO also applied for a STATE RELOCATION GRANT — for creating jobs in Portugal. With OUR machines.",
               "expression": "open",
-              "feedback": "Confrontation about the dinner cracked it open — bribe attempt, municipal loan misused, EU grant fraud. The union rep couldn't hold back once pressed.",
+              "feedback": "Confrontation about the dinner cracked it open — bribe attempt, municipal loan misused, state grant fraud. The union rep couldn't hold back once pressed.",
               "note": "The municipality guaranteed a 4 million kronor loan..."
             },
             {
@@ -6807,7 +6807,7 @@
     "id": "brandkårsutryckning",
     "title": "The Response That Never Came",
     "description": "A family was injured when the fire brigade took 45 minutes to respond to a house fire.",
-    "lead_text": "We called 112 — they arrived after 45 minutes",
+    "lead_text": "We called 90 000 — they arrived after 45 minutes",
     "preview": "Handwritten letter with fire-scorched edges.",
     "source_type": "letter",
     "difficulty": "hard",
@@ -6893,7 +6893,7 @@
           "outcomes": [
             {
               "tier": 2,
-              "response": "The dispatch center closed at midnight. At night the alarm goes to Olsson's mobile phone. Olsson, who's the only one left at the station since the budget cuts.",
+              "response": "The dispatch center closed at midnight. At night the alarm goes to Olsson's telephone at home. Olsson, who's the only one left at the station since the budget cuts.",
               "expression": "neutral",
               "feedback": "Shutdown dispatch center + one-man station. System collapse.",
               "note": "Olsson, who's the only one left at the station since..."
@@ -6978,9 +6978,9 @@
             },
             {
               "tier": 2,
-              "response": "*long silence, then opens a folder* Here. Everything I have. Call log, hospital record, photos of the house. And a neighbor's video — she filmed the burning house. For 20 minutes. No fire brigade in sight.",
+              "response": "*long silence, then opens a folder* Here. Everything I have. Call log, hospital record, photos of the house. And a neighbor's Super 8 film — she filmed the burning house. For 20 minutes. No fire brigade in sight.",
               "expression": "open",
-              "feedback": "Video evidence + documentation. Incredible material.",
+              "feedback": "Film evidence + documentation. Incredible material.",
               "note": "For 20 minutes"
             },
             {
@@ -7030,7 +7030,7 @@
           "tone": "Exposing"
         },
         {
-          "text": "Video proof: House burned for 20 minutes without fire brigade",
+          "text": "Film proof: House burned for 20 minutes without fire brigade",
           "tone": "Evidence-based"
         },
         {
@@ -7406,7 +7406,7 @@
               "tier": 3,
               "response": "Renovating? *leans in* The council chairman's son. Don't tell my boss. The footage shows someone entering the copper room at 11 PM on a Tuesday. They used the chairman's spare key — the one 'nobody uses.' Loaded materials into a van with municipal plates. Thousands of kronor. All on camera.",
               "expression": "open",
-              "feedback": "Camera evidence, GPS trail, chairman's key, son's construction site. A complete investigation chain from one direct question.",
+              "feedback": "Camera evidence, van with municipal plates, chairman's key, son's construction site. A complete investigation chain from one direct question.",
               "note": "The council chairman's son"
             },
             {
@@ -8090,7 +8090,7 @@
     "npc_name": "Birgitta Ekberg",
     "npc_title": "Council member (FP), daughter of resident",
     "interview": {
-      "opening_line": "My mother is 84 years old and she's starving. In Sweden. 1975. How is that possible?",
+      "opening_line": "My mother is 84 years old and she's starving. In Sweden. 1974. How is that possible?",
       "q1_options": [
         {
           "archetype": "friendly",
@@ -8748,7 +8748,7 @@
           "outcomes": [
             {
               "tier": 2,
-              "response": "Come. I'll take you there now. You need to SEE it. No insulation, a kerosene lamp, mattresses on the floor. A water jug. It's 1975 — not 1875.",
+              "response": "Come. I'll take you there now. You need to SEE it. No insulation, a kerosene lamp, mattresses on the floor. A water jug. It's 1974 — not 1874.",
               "expression": "open",
               "feedback": "Invitation for site visit. Reportage material.",
               "note": "You need to SEE it. A water jug"
@@ -22625,7 +22625,7 @@
       "branches": {
         "friendly": {
           "q1_response": "Mercury levels in the harbor sediment are three times above the safe threshold. That's not from fishing boats. That's industrial contamination. Something is leaching into the basin from the harbor infrastructure or from vessels that dock here.",
-          "expression_hint": "Opens a laptop with bar graphs and data tables",
+          "expression_hint": "Opens a ring binder with bar graphs and data tables",
           "q1_note": "Mercury three times safe threshold — industrial contamination",
           "q2_options": [
             {
@@ -22703,7 +22703,7 @@
         },
         "pressure": {
           "q1_response": "Suppress? They're actively obstructing scientific research to protect the harbor's reputation. Or to protect something at pier 7. Mercury doesn't appear from nowhere. Something is wrong at that pier.",
-          "expression_hint": "Tablet showing data visualizations",
+          "expression_hint": "Unrolls graph paper with hand-drawn curves",
           "q1_note": "Active obstruction of science — pier 7 is the key",
           "q2_options": [
             {
@@ -26879,7 +26879,7 @@
     "lead_text": "Seven harbor workers with identical poisoning symptoms. This isn't coincidence.",
     "preview": "Typed pages from a medical journal, patient names redacted with black ink, accompanied by a hand-drawn symptom timeline chart.",
     "source_type": "letter",
-    "difficulty": "expert",
+    "difficulty": "hard",
     "base_value": 7,
     "category": "environment",
     "npc_id": "dr_sara_lind",
@@ -27131,7 +27131,7 @@
     "lead_text": "I've investigated NordSjö for eleven months. My editor killed the story.",
     "preview": "A rival journalist, nervous and out of breath, corners you outside the Kuststad Paper office with a brown leather briefcase.",
     "source_type": "street",
-    "difficulty": "expert",
+    "difficulty": "hard",
     "base_value": 7,
     "category": "corruption",
     "npc_id": "joakim_vass",
@@ -27383,7 +27383,7 @@
     "lead_text": "Every Thursday, men from Göteborg check in with cash and vanish before dawn.",
     "preview": "A handwritten letter enclosing photocopied pages from a boarding house guest register, with Thursday entries circled in blue ink.",
     "source_type": "letter",
-    "difficulty": "expert",
+    "difficulty": "hard",
     "base_value": 7,
     "category": "smuggling",
     "npc_id": "gunvor_west",
@@ -27635,7 +27635,7 @@
     "lead_text": "Forty-three prescriptions for people who don't exist. Someone is laundering.",
     "preview": "A woman in a white coat, visibly agitated, intercepts you in the street with a bundle of prescription copies tied with pharmacy string.",
     "source_type": "street",
-    "difficulty": "expert",
+    "difficulty": "hard",
     "base_value": 7,
     "category": "corruption",
     "npc_id": "katarina_hed",
@@ -27805,7 +27805,7 @@
             },
             {
               "tier": 1,
-              "response": "I separate my records by payment type. No insurance claim filed. Which means the county health system has no record of these prescriptions being filled. Persson writes them, they come to me, I fill them, cash is paid, and no government database ever registers that these drugs left my pharmacy for these 'patients.'",
+              "response": "I separate my records by payment type. No insurance claim filed. Which means the county health system has no record of these prescriptions being filled. Persson writes them, they come to me, I fill them, cash is paid, and no government register ever shows that these drugs left my pharmacy for these 'patients.'",
               "expression": "guarded",
               "feedback": "No insurance filing for any of the 43 prescriptions — entirely off-books from the county health system. The cash-only approach means there's no government cross-reference. Persson can issue prescriptions that only exist in her pharmacy records. A parallel, invisible drug supply chain.",
               "note": "Zero insurance claims — prescriptions exist only in pharmacy records, invisible to county system"
@@ -27887,7 +27887,7 @@
     "lead_text": "I inspected pier 7 by law. Lindqvist tried to block me. What I found haunts me.",
     "preview": "A woman with union credentials and shaking hands approaches outside the Kuststad Paper office, carrying a box of photographs.",
     "source_type": "street",
-    "difficulty": "elite",
+    "difficulty": "hard",
     "base_value": 8,
     "category": "missing_persons",
     "npc_id": "inger_lundberg_k",
@@ -28139,7 +28139,7 @@
     "lead_text": "I took envelopes for three years. But I kept a record. Every payment. Every date.",
     "preview": "A sealed brown envelope containing a handwritten exercise book, worn soft, smelling of cigarette smoke and sea air.",
     "source_type": "letter",
-    "difficulty": "elite",
+    "difficulty": "hard",
     "base_value": 8,
     "category": "corruption",
     "npc_id": "leif_karlsson_k",
@@ -28391,7 +28391,7 @@
     "lead_text": "Fourteen insurance claims for ships not in Lloyd's Register. All NordSjö.",
     "preview": "A large manila envelope, double-sealed with wax, containing insurance claim forms, Lloyd's Register extracts, and handwritten analysis on accounting paper.",
     "source_type": "letter",
-    "difficulty": "elite",
+    "difficulty": "hard",
     "base_value": 8,
     "category": "corruption",
     "npc_id": "henrietta_palm",
@@ -28643,7 +28643,7 @@
     "lead_text": "I weld NordSjö hulls. Those ships have hidden compartments. I built some.",
     "preview": "A cardboard tube containing rolled technical drawings, annotated in a mechanic's hand, with polaroid photographs wedged between the blueprints.",
     "source_type": "letter",
-    "difficulty": "elite",
+    "difficulty": "hard",
     "base_value": 8,
     "category": "smuggling",
     "npc_id": "rolf_danielsson",

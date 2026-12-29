@@ -160,7 +160,7 @@ function placera() {
   blad.matt = { b: kol * dx, h: rader * dy, cy };
 }
 function bordsvy() { // the camera height that lets every note fill the free part of the screen
-  const { b, h, cy } = blad.matt, w = innerWidth, H = innerHeight, topp = matt.hud, bott = matt.rad, fri = H - topp - bott - 12, hf = Math.tan(kam.fov * Math.PI / 360) * 2, D = Math.max(h * 1.1 / (hf * fri / H), b * 1.05 / (hf * kam.aspect)); const mitt = ((topp + fri / 2) / H - .5) * hf * D; return [[0, cy - D * .13 + mitt, .766 + D * .985], [0, cy + mitt, .766]];
+  const { b, h, cy } = blad.matt, w = innerWidth, H = innerHeight, topp = matt.hud, bott = matt.rad, fri = H - topp - bott - 12, hf = Math.tan(kam.fov * Math.PI / 360) * 2, D = Math.max(h * 1.1 / (hf * fri / H), b * 1.17 / (hf * kam.aspect)); const mitt = ((topp + fri / 2) / H - .5) * hf * D; return [[0, cy - D * .13 + mitt, .766 + D * .985], [0, cy + mitt, .766]];
 }
 const matt = { hud: 60, rad: 90 };
 /** Lays the leads on the desk. The web game's cards stay in the page and become the sheets you read. */

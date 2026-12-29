@@ -56,6 +56,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 | `js/rum.js` | Krokar för 3D, gör ingenting i 2D |
 | `3d/` | 3D-versionen: rum, figurer, röster, texturer och eget utseende |
 | `tools/` | Python-auditverktyg (stdlib) — `validate.py`, `audit_prd.py` m.fl. |
+| `tools/3d/` | Skripten som bygger 3D-platserna, se `LÄSMIG.md` där |
 | `PRD.md` | 17 sektioners kravdokument v2.0 (maskinläsbar versionsrad + räknare) |
 
 ## Mekanik (dagsslinga)

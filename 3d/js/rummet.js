@@ -21,13 +21,13 @@ export const aktiv = true;
 
 const V = a => new THREE.Vector3(a[0], a[2], -a[1]);               // layout.json has z up, three.js has y up
 const lugn = matchMedia('(prefers-reduced-motion:reduce)').matches, liten = Math.min(innerWidth, innerHeight) < 560, vanta = s => new Promise(r => setTimeout(r, s * 1000));
-const staende = () => innerHeight > innerWidth, rot = document.documentElement;
+const staende = () => innerHeight > innerWidth, rot = document.documentElement, pek = rot.classList.contains('pek'); // pek = the version for a large touch screen, see touch/
 let pa = false, r, scen, kam, komp, bloom, ton, L, F, BOSS, INFO, stadId = 'smastad', chefer;
 const tex = {}, mats = {}, modell = {}, rum = {}, figurer = {}; let PLATS = {}, nu = null, tid = 'morgon', person = null, damm, regn, bas = {}, hog = [];
 
 /** Fills the whole window on top of the 3D picture. Upright phones get a layout of their own (class "staende"). */
 export function skala() {
-  const w = innerWidth, h = innerHeight, upp = h > w, s = upp ? Math.min(w / 250, h / 440) : h < 560 ? h / 330 : Math.min(h / 420, w / 640);
+  const w = innerWidth, h = innerHeight, upp = h > w, s = upp && pek ? Math.min(w / 420, h / 746) : upp ? Math.min(w / 250, h / 440) : h < 560 ? h / 330 : Math.min(h / 420, w / 640);
   rot.classList.toggle('lag', !upp && h < 560); rot.classList.toggle('staende', upp); rot.style.setProperty('--canvas-w', w / s + 'px'); rot.style.setProperty('--canvas-h', h / s - 34 + 'px');
   document.getElementById('game-wrapper').style.transform = `translate(-50%, -50%) scale(${s})`;
 }
@@ -165,7 +165,7 @@ function bordsvy() { // the camera height that lets every note fill the free par
 const matt = { hud: 60, rad: 90 };
 /** Lays the leads on the desk. The web game's cards stay in the page and become the sheets you read. */
 export function bord(leads, day, bossNote, box) {
-  if (!pa) return; stad(stadId); const g = box.querySelector('.desk-leads'), kort = [...g.children]; vidBordet = false; gaTill('redaktion'); satt(chefer[stadId]); person.uttryck(box.dataset.und <= -5 ? 'hostile' : day === 0 ? 'open' : 'guarded'); kamera(uppvy(), 0); skift(0, 0, true); dampa(1);
+  if (!pa) return; stad(stadId); const g = box.querySelector('.desk-leads'), kort = [...g.children]; vidBordet = false; gaTill('redaktion'); if (pek) { pekbord(leads, day, bossNote, box, kort); return; } satt(chefer[stadId]); person.uttryck(box.dataset.und <= -5 ? 'hostile' : day === 0 ? 'open' : 'guarded'); kamera(uppvy(), 0); skift(0, 0, true); dampa(1);
   rensaBord(); geo ||= lappgeo(); leads.forEach((s, i) => { const t = ritaLapp(s, i), m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, color: '#c2baaa', roughness: .95, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .05 })); m.castShadow = m.receiveShadow = true; m.userData = { i, lyft: 0, ut: 0 }; rum.redaktion.add(m); blad.push(m); }); placera();
   // A bar for the reading view
   const rad = document.createElement('div'); rad.className = 'las-rad'; const kn = (t, l, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-paper'; b.textContent = t; b.setAttribute('aria-label', l); b.onclick = f; rad.append(b); return b; }; const fore = kn('‹', 'Previous paper', () => till(vald() - 1)); kn('Back to the desk', 'Back to the desk', () => stang()); const efter = kn('›', 'Next paper', () => till(vald() + 1)); g.after(rad);
@@ -188,6 +188,18 @@ export function bord(leads, day, bossNote, box) {
   box.classList.remove('laser', 'vid-bordet'); bordsduk = box;
   if (day === 0) { chef(bossNote.text); box.querySelector('.flyin-backdrop')?.addEventListener('click', () => { Ljud.avbryt(); setTimeout(ner, 350); }, { once: true }); }
   else { const t = bossNote ? chef(bossNote.text) : Promise.resolve(); setTimeout(ner, 7000); t.then(async x => { await vanta(x ? .15 : 2.6); if (x) await x.slut; ner(); }); }
+}
+/** Shrinks the text of a paper just enough for the tip and its source to be read in full */
+export function passaPapper(k) { const t = k.querySelector('.lead-text'), n = k.querySelector('.lead-npc'); for (const f of [1, .94, .88, .82, .76]) { k.style.setProperty('--f', f); if (t.offsetTop + t.offsetHeight <= n.offsetTop - 1) break; } }
+/** Large touch screen: all the papers lie readable on the desk at once, and one tap picks a paper */
+function pekbord(leads, day, bossNote, box, kort) {
+  rensaBord(); satt(chefer[stadId]); person.uttryck(day === 0 ? 'open' : 'guarded'); kamera(uppvy(), 0); staende() ? skift(0, .2, true) : skift(0, 0, true); dampa(1); box.classList.remove('vid-bordet'); bordsduk = box; let klart = false;
+  kort.forEach(passaPapper); document.fonts?.ready.then(() => kort.forEach(passaPapper));
+  kort.forEach((k, i) => { k.style.setProperty('--i', i); k.addEventListener('click', () => hamtaPlats(platsFor(leads[i]))); });
+  const ner = () => { if (klart || !box.isConnected) return; klart = true; kamera(staende() ? [[0, .1, 2.2], [0, .62, .766]] : [[0, .16, 1.75], [0, .64, .766]], 1.1); skift(0, 0); dampa(.62); box.classList.add('vid-bordet'); };
+  box.onclick = e => { if (!klart && !e.target.closest('.flyin-backdrop')) { Ljud.avbryt(); ner(); } };
+  if (day === 0) { chef(bossNote.text); box.querySelector('.flyin-backdrop')?.addEventListener('click', () => { Ljud.avbryt(); setTimeout(ner, 250); }, { once: true }); return; }
+  const t = bossNote ? chef(bossNote.text) : Promise.resolve(); setTimeout(ner, 6000); t.then(async x => { await vanta(x ? .15 : 2.4); if (x) await x.slut; ner(); });
 }
 function rensaBord() { blad.forEach(b => { b.removeFromParent(); b.material.map.dispose(); b.material.dispose(); }); blad = []; over = null; vidBordet = false; }
 const uppvy = () => { const k = L.rum.redaktion.kamera.upp; return staende() ? [[0, .35, 1.36], [.35, 3.2, 1.2]] : k; };
@@ -259,6 +271,7 @@ function ruta(ms) {
   regn.material.uniforms.t.value = t; damm.rotation.y = Math.sin(t * .05) * .12; damm.position.y = Math.sin(t * .13) * .05;
   for (const b of blad) { const d = b.userData; d.lyft += ((b === over && vidBordet ? 1 : 0) - d.lyft) * Math.min(1, dt * 12); b.position.copy(d.p); b.position.y += d.lyft * .03; q0.set(d.lyft * .1, d.r * (1 - d.lyft), 0); b.quaternion.setFromEuler(q0); }
   if (++bildnr % (liten ? 20 : 2) === 0) r.shadowMap.needsUpdate = true; // people move slowly, so the shadows need not follow every frame
-  ton.uniforms.t.value = t % 10; komp.render(); if (dt > .042) { if (++langsam === 50) { bloom.enabled = false; r.setPixelRatio(1); komp.setPixelRatio(1); } } else langsam = Math.max(0, langsam - 1);
+  ton.uniforms.t.value = t % 10; if (dt > .042) { if (++langsam === 50) { bloom.enabled = false; r.setPixelRatio(1); komp.setPixelRatio(1); } else if (pek && langsam === 110) { r.setPixelRatio(.7); komp.setPixelRatio(.7); r.shadowMap.enabled = false; scen.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } else if (pek && langsam === 170) { r.setPixelRatio(.5); komp.setPixelRatio(.5); } } else langsam = Math.max(0, langsam - 1);
+  komp.render(); // after a change of quality, which empties the picture
 }
 window.__rum = { get nu() { return nu; }, get pa() { return pa; }, blad: () => blad, K, kam: () => kam, figur: () => person, get vidBordet() { return vidBordet; }, ljud: () => Ljud.status(), stat: () => { r.info.autoReset = false; r.info.reset(); komp.render(); const i = { ritanrop: r.info.render.calls, trianglar: r.info.render.triangles }; r.info.autoReset = true; return i; }, minne: () => ({ ...r.info.memory, program: r.info.programs?.length }) };

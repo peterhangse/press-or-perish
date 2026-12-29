@@ -5,20 +5,21 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 5 dagar × 3 städer utan att bli sparkad. Ren vanilla JS/HTML/CSS, **ingen build,**
 **ingen backend** — dombaserad rendering, inte `<canvas>`.
 
-## Två versioner, ett spel (dec 2026)
+## Tre versioner, ett spel (dec 2026)
 
-Spelaren väljer 2D eller 3D på startsidan. **2D är originalet och ska alltid finnas kvar.**
+Spelaren väljer 2D, 3D eller Touch på startsidan. **2D är originalet och ska alltid finnas kvar.**
 Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 
 - `index.html` = 2D. `3d/index.html` = samma spel med 3D-rum bakom.
-- Båda kör samma `js/`, `css/`, `data/` och `audio/`. En ändring i en text eller en regel syns i båda.
+  `touch/index.html` = 3D-versionen för en stor pekskärm (runt 32 tum), se nedan.
+- Alla kör samma `js/`, `css/`, `data/` och `audio/`. En ändring i en text eller en regel syns i alla.
 - `js/rum.js` är krokarna: tomma funktioner som spelet anropar när ett rum kan reagera.
   `3d/index.html` byter via sin import map ut `js/rum.js` mot `3d/js/rummet.js` och
   `js/engine/audio-manager.js` mot `3d/js/audio-manager.js`. En ny krok måste finnas i båda filerna.
 - Ska något bara gälla 3D: `if (Rum.aktiv)`. Utseendet för 3D ligger i `3d/3d.css`, som laddas sist.
 - `3d/index.html` är en kopia av `index.html` med `<base href="../">`. Ändras HTML-strukturen
-  i den ena ska den andra ändras också.
-- Sparfil, topplista och prestationer delas (samma localStorage), så en vecka går att fortsätta i den andra.
+  i den ena ska den andra ändras också, och `touch/index.html` med dem.
+- 2D och 3D delar sparfil, topplista och prestationer (samma localStorage), så en vecka går att fortsätta i den andra.
 - Saknas WebGL eller fallerar en fil visar 3D-sidan 2D-utseendet i stället.
 - three.js laddas från jsDelivr. Rösterna är AI-gjorda (Kokoro-82M, Apache 2.0) och märkta så på startsidan.
   Alla 120 intervjuer och de tre cheferna är inlästa. En ändrad replik måste läsas in på nytt, annars säger rösten den gamla texten.
@@ -33,6 +34,12 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - **Text i 3D:** texten skrivs i samma takt som i 2D och rösten går bredvid. Källans hela svar ska synas ovanför frågorna.
   Ryms det inte visas "Read it all" (`matta()` i `rummet.js`). Ändras textstorlekar i `3d/3d.css` ska alla storyer kontrolleras,
   de längsta är `skeppsmekanikerns_ritningar`, `lindstroms_ode` och `apotekets_recept`.
+- **Touch (`touch/`):** 3D-sidan med klassen `pek` på `<html>`, plus `touch.css`, `touch.js` och `lagring.js`.
+  Fungerar liggande och stående. Allt går med ett tryck, inga svep. Tangentbord för namnet finns på skärmen.
+  `pekbord()` i `rummet.js` lägger ut alla papper samtidigt och krymper texten på ett papper som annars inte ryms.
+  Efter 120 sekunder utan tryck kommer en varning, och 30 sekunder senare raderas besökarens namn, vecka och prestationer.
+  `?vila=20` ändrar tiden vid test. Egen lagring med prefixet `pek_`, topplistan sparar bara initialer.
+  Tryckytorna är mätta till minst 18 mm på 32 tum. Visas skärmen på en mindre panel blir de mindre i samma mån.
 
 ## Teknik (verifierat)
 
@@ -56,6 +63,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 | `js/rum.js` | Krokar för 3D, gör ingenting i 2D |
 | `3d/` | 3D-versionen: rum, figurer, röster, texturer och eget utseende |
 | `tools/` | Python-auditverktyg (stdlib) — `validate.py`, `audit_prd.py` m.fl. |
+| `touch/` | Versionen för stor pekskärm: layout, tangentbord på skärmen, nollställning |
 | `tools/3d/` | Skripten som bygger 3D-platserna, se `LÄSMIG.md` där |
 | `PRD.md` | 17 sektioners kravdokument v2.0 (maskinläsbar versionsrad + räknare) |
 
@@ -106,7 +114,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=21`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i `index.html`, `3d/index.html` och `touch/index.html` (nu `v=22`).
 - **Bugtest:** `tools/bugtest/` innehåller en testrobot som spelar slumpmässigt och kontrollerar regler efter varje steg.
   `apa.py` spelar (Chrome, `--motor webkit` för Safari, `--motor firefox`), `regler.js` är reglerna, `regler.mjs` prövar
   alla utfall och all text, `ovrigt.py` tar tangentbord, minne och trasigt nät, `kontrast.py` mäter läsbarhet.
@@ -125,4 +133,4 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
   3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=21`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=22`.

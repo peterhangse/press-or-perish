@@ -1,0 +1,104 @@
+/* Large touch screen (about 32 inches), standing visitor. Loaded last, on top of 3d.css.
+   One unit is about 2.6 px at 1920 x 1080, so 28 units is about 27 mm on a 32 inch screen. */
+.pek,.pek *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:#0000;touch-action:manipulation;cursor:default}
+.pek body{overscroll-behavior:none}
+.pek .btn-paper,.pek .start-btn,.pek .question-btn,.pek .lead-card,.pek .desk-investigate-btn{transition:transform .12s,opacity .2s}
+.pek :is(.btn-paper,.start-btn,.desk-investigate-btn):active{transform:scale(.96)!important}
+
+/* Top bar */
+.pek #game-wrapper .mute-btn,.pek #game-wrapper .achievements-btn{width:32px;height:32px;top:1px;right:4px}
+.pek #game-wrapper .achievements-btn{right:40px}.pek #hud-bar{padding-right:80px!important}
+.pek .lamna{position:absolute;left:92px;top:3px;height:28px;padding:0 12px;border:1px solid #a3947088;border-radius:3px;background:#1a1208b8;color:#cfc4a8;font:11px var(--font-body);z-index:240;display:none}
+.pek #game-wrapper:has(#hud-bar.visible) .lamna{display:block}.pek.staende .lamna{left:auto;right:8px;top:auto;bottom:6px;height:26px;z-index:20}
+
+/* Start */
+.pek .start-hint{font-size:15px;color:var(--paper)}.pek .start-reveal{gap:9px}.pek .start-btn{min-width:210px;min-height:38px;font-size:17px}.pek .start-btn-secondary{font-size:14px;min-height:32px}
+.pek .start-switch{padding:8px 16px;font-size:11px}.pek .highscore-overlay button{min-height:34px;min-width:110px;font-size:13px}.pek .highscore-row{font-size:13px;padding-block:4px}
+.pek .ach-close-btn{width:36px;height:36px;font-size:18px}.pek .achievements-panel{max-width:none}
+
+/* Letters and the editor */
+.pek .onboarding-continue{min-height:36px;font-size:15px;padding:8px 26px}.pek .boss-bubble{font-size:14px}
+.pek .transition-hint{font-size:13px}.pek .transition-date,.pek .transition-mood{font-size:14px}
+
+/* The desk: all papers readable at once */
+.pek .desk-top-bar{height:0}
+.pek .bord-hint,.pek .las-rad{display:none!important}
+.pek .desk-leads,.pek.staende .desk-leads{inset:8px 10px 60px;display:grid!important;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:9px;padding:0!important;overflow:visible;opacity:1;pointer-events:none;align-items:stretch}
+.pek .desk-leads:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;inset:40px 60px 76px}
+.pek .desk-leads>.lead-card,.pek .desk-leads>.lead-card:hover,.pek .desk-leads>.lead-card.selected,.pek .desk-leads>.lead-card:first-child,.pek .desk-leads>.lead-card:last-child{width:auto;height:auto;max-height:none;margin:0;padding:10px 12px 8px;gap:4px;opacity:0!important;overflow:hidden;translate:0 60px;rotate:calc((var(--i) * 37deg - 111deg) / 90);transition:opacity .3s calc(var(--i) * 55ms),translate .42s calc(var(--i) * 55ms) cubic-bezier(.2,.8,.3,1),scale .16s,box-shadow .16s;box-shadow:0 6px 16px #000a,0 1px 3px #0007}
+.pek .vid-bordet .desk-leads{pointer-events:auto}
+.pek .vid-bordet .desk-leads>.lead-card,.pek .vid-bordet .desk-leads>.lead-card:hover{opacity:1!important;translate:0 0}
+.pek .vid-bordet .desk-leads>.lead-card.selected{opacity:1!important;translate:0 0;scale:1.05;rotate:0deg;z-index:6;outline:3px solid var(--lamp);box-shadow:0 18px 40px #000d}
+.pek .vid-bordet .desk-leads:has(.selected)>.lead-card:not(.selected){filter:none;opacity:.72!important;transition-delay:0s}
+.pek .lead-card[data-typ=street],.pek .desk-leads>.lead-card[data-typ=street]{padding-left:26px;padding-top:20px;background-size:16px 16px,auto,auto,auto}
+.pek .desk-leads>.lead-card[data-typ=document]{padding:14px 16px 12px}
+.pek .lead-card>*{zoom:1!important}
+.pek .desk-leads>.lead-card{display:block!important}.pek .lead-badge{float:right;margin:0 0 3px 6px;font-size:9px;padding:2px 6px 1px}.pek .lead-headline{font-size:calc(14.5px*var(--f,1));line-height:1.08}.pek .lead-text{font-size:calc(11px*var(--f,1));line-height:1.28;margin-top:4px;clear:both}.pek .lead-headline+.lead-text{clear:none}.pek .lead-preview{display:none!important}
+.pek .lead-npc{position:absolute;left:12px;right:12px;bottom:8px;font-size:calc(9.6px*var(--f,1));line-height:1.2;padding-top:4px;margin:0}.pek .lead-card[data-typ=street] .lead-npc{left:26px}.pek .lead-card[data-typ=document] .lead-npc{left:16px;right:16px;bottom:13px}
+.pek .desk-action-bar{padding:6px 12px 9px;background:linear-gradient(#0a080600,#0a0806e6 55%)!important;opacity:1!important;pointer-events:auto!important}
+.pek #screen-desk .desk-selected-label{display:block!important;visibility:visible!important;font-size:13px;padding-left:0}
+.pek #screen-desk .desk-investigate-btn{display:block!important;min-height:38px;min-width:190px;font-size:17px}
+.pek #screen-desk .desk-investigate-btn:disabled{opacity:.35}
+.pek #screen-desk:not(.vid-bordet) .desk-action-bar{opacity:0!important}
+.pek .boss-note{max-width:250px;font-size:14px;padding:12px 16px;left:50%;right:auto;translate:-50% 0;top:60%}.pek .boss-note-close{display:none}.pek #screen-desk.vid-bordet .boss-note{opacity:0;pointer-events:none}
+.pek .flyin-note{font-size:14px;max-width:270px}
+
+/* Interview */
+html.pek:not(.staende) .interview-right{zoom:.92;width:55%;max-width:460px}
+.pek .question-btn,html.pek:not(.staende) .question-btn{min-height:32px;padding:5px 12px}.pek .interview-questions,html.pek:not(.staende) .interview-questions{gap:5px}
+.pek .question-btn:active{transform:scale(.98);background:#fff6d8}
+.pek .interview-questions .btn-paper{min-height:38px;font-size:15px}
+.pek .interview-dialogue.typing::after{content:'Tap anywhere to show all';font-size:11px}
+.pek .mer .interview-phase-label{min-height:26px;align-items:center}.pek .mer .interview-phase-label::after{font-size:12px;padding:6px 10px;border:1px solid #a3947088;border-radius:3px}
+.pek .las-allt .interview-dialogue::after{font-size:14px;padding:9px 16px}
+
+/* Evening */
+.pek .results-sleep-btn,.pek .results-continue,.pek #screen-gameover>.btn-paper{min-height:38px;font-size:16px;min-width:170px}
+
+/* Upright screen: the person on top, everything you touch in the lower half */
+.pek.staende #screen-start .start-title{font-size:38px}
+.pek.staende #hud-bar{padding:0 12px;padding-right:84px!important}.pek.staende .deficit-warning{right:84px;font-size:9px}.pek.staende .clock-phase{font-size:9px!important}.pek.staende .week-day{width:20px;height:20px;font-size:11px}.pek.staende .deficit-bar{width:54px}
+.pek.staende .desk-leads{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);inset:10px 12px 92px}
+.pek.staende .desk-leads:has(>:nth-child(3):last-child){grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);inset:60px 50px 90px}
+@media (max-aspect-ratio:1/1){.pek.staende .lead-headline{font-size:calc(15px*var(--f,1))}.pek.staende .lead-text{font-size:calc(11.5px*var(--f,1));line-height:1.28}.pek.staende .lead-npc{font-size:calc(9.8px*var(--f,1));padding-top:4px}}
+.pek.staende .boss-note{left:50px;right:50px;translate:0;max-width:none}
+.pek.staende .desk-action-bar{gap:6px;padding:0 12px 38px}.pek.staende #screen-desk .desk-selected-label{display:none!important}
+.pek.staende .interview-layout{zoom:1}.pek.staende .interview-right{padding:0 14px 40px;gap:9px}
+.pek.staende .interview-right::after{min-height:190px;flex:0 6 270px}
+.pek.staende .dialogue-line{font-size:13px;line-height:1.4;padding:9px 13px}.pek.staende .question-text{font-size:12.5px;line-height:1.3}.pek.staende .question-btn{min-height:36px;padding:7px 13px}.pek.staende .question-archetype{font-size:10px}
+.pek.staende .npc-name{font-size:21px}.pek.staende .npc-title{font-size:13px}.pek.staende .npc-expression-hint{font-size:13px;padding:5px 10px}.pek.staende .feedback-line{font-size:12px}.pek.staende .interview-phase-label{font-size:11px}
+.pek.staende .interview-story-header{padding:8px 14px}.pek.staende .interview-story-title{font-size:16px}.pek.staende .interview-story-desc{font-size:12px}
+.pek.staende .interview-notesheet{width:150px;padding:8px 9px 9px 24px}.pek.staende .notesheet-header{display:block;font-size:11px}.pek.staende .notesheet-text{font-size:11px;line-height:14px;-webkit-line-clamp:5}
+.pek.staende .interview-left:has(.notesheet-item) .npc-expression-hint{max-width:calc(100% - 160px)}
+.pek.staende .results-container{zoom:1.12;padding-top:210px!important}.pek.staende #screen-results{padding:0 26px 44px}.pek.staende .results-boss-sticky{max-width:170px;font-size:13px;top:20px}
+.pek.staende #screen-gameover{padding:260px 34px 44px}
+.pek.staende [data-steg=boss] .onboarding-container{left:26px;right:26px;bottom:60px}.pek.staende .onboarding-container{max-width:340px;margin-inline:auto}
+
+/* Keys on the screen */
+.tangenter{position:absolute;left:0;right:0;bottom:0;z-index:400;padding:12px 10px 14px;background:#1a1208f5;border-top:2px solid #6d6045;display:flex;flex-direction:column;gap:6px;align-items:center;animation:tangent-upp .22s ease-out}
+@keyframes tangent-upp{from{translate:0 100%}}
+.tangenter-namn{display:flex;align-items:baseline;gap:14px;margin-bottom:4px;color:#cfc4a8;font:12px var(--font-body)}
+.tangenter-text{min-width:190px;padding:2px 12px 4px;border-bottom:2px solid var(--lamp);color:var(--paper);font:22px var(--font-headline);min-height:32px}
+.tangenter-text::after{content:'';display:inline-block;width:2px;height:20px;margin-left:3px;vertical-align:-3px;background:var(--lamp);animation:blink-cursor 1s steps(2) infinite}
+@keyframes blink-cursor{50%{opacity:0}}
+.tangentrad{display:flex;gap:6px;justify-content:center;width:100%}
+.tangent{flex:0 1 46px;height:36px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);font:17px var(--font-headline);box-shadow:0 3px 0 #8a7a58}
+.tangent.nere{transform:translateY(3px);box-shadow:none;background:#fff6d8}
+.tangent.bred{flex-basis:76px}.tangent.mellanslag{flex-basis:260px;font-size:13px}.tangent.klar{flex-basis:150px;background:var(--lamp)}.tangent:disabled{opacity:.35}
+.pek.staende .tangent{flex-basis:31px;height:40px;font-size:15px}.pek.staende .tangentrad{gap:4px}.pek.staende .tangenter{padding-bottom:44px}.pek.staende .tangent.mellanslag{flex-basis:200px}.pek.staende .tangent.klar{flex-basis:130px}
+.pek:has(.tangenter) .name-prompt-overlay{display:none}.pek:has(.tangenter) .lamna{display:none!important}
+
+/* Nobody there */
+.vila{position:absolute;inset:0;z-index:600;display:grid;place-items:center;background:#0a0806c8}
+.vila-kort{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 34px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #000;max-width:360px;text-align:center}
+.vila-rubrik{font:24px var(--font-headline)}.vila-text{font:14px/1.4 var(--font-body)}.vila .vila-knapp{min-height:44px;min-width:220px;font-size:17px;background:var(--lamp)}
+.vila-sluta{min-height:34px;padding:0 18px;border:0;background:none;text-decoration:underline;color:var(--ink);font:13px var(--font-body)}
+@media (prefers-reduced-motion:reduce){.tangenter{animation:none}.pek .desk-leads>.lead-card{transition:none}}
+.pek .start-btn:focus-visible{outline:none}
+.pek #screen-gameover .gameover-restart{min-height:40px}
+.pek.staende .lead-badge{font-size:8px;padding:2px 5px 1px;margin-left:4px}.pek.staende .desk-leads>.lead-card{padding:9px 11px 7px}
+
+/* The papers of the introduction, larger for someone standing */
+html.pek:not(.staende) #screen-onboarding:not([data-steg=boss]) .onboarding-container{zoom:1.28}.pek.staende #screen-onboarding:not([data-steg=boss]) .onboarding-container{zoom:1.14}
+.pek .boss-bubble{font-size:15px}
+html.pek:not(.staende) #screen-onboarding:not([data-steg=boss]) .onboarding-container:has(.diploma){zoom:1.14}

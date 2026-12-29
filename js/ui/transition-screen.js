@@ -51,7 +51,7 @@ export function show(day, deficit, onDone, extraOpts = {}) {
 
     const hint = document.createElement('div');
     hint.className = 'transition-hint';
-    hint.textContent = 'Click or press Enter to continue';
+    hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
     container.appendChild(hint);
 
     SFX.play('ambientTick');
@@ -119,7 +119,7 @@ export function show(day, deficit, onDone, extraOpts = {}) {
   // Click to skip hint
   const hint = document.createElement('div');
   hint.className = 'transition-hint';
-  hint.textContent = 'Click or press Enter to continue';
+  hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap anywhere to continue' : 'Click or press Enter to continue';
   container.appendChild(hint);
 
   // Auto-advance after 3 seconds, or click to skip

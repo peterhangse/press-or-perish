@@ -62,7 +62,9 @@ Each town is a self-contained 5-day run with its own stories (40 per town, 120 t
 ## 2. HOW TO PLAY — FULL PLAYER JOURNEY
 
 ### 2.1 First Launch: Start Screen
-The start screen first asks which version to play: **2D, the original**, or **3D, inside the newsroom**. Both run the same game, texts, rules, music, save file, achievements and highscores, so a week started in one can be continued in the other. The menu in each version has a link to the other. The 2D original must always remain available. On an upright phone the choice is shown at once: 2D is laid out sideways, 3D has its own upright layout. The 3D page lives in `3d/`, see CONTEXT.md.
+The start screen first asks which version to play: **2D, the original**, **3D, inside the newsroom**, or **Touch, for a big touch screen**. All run the same game, texts, rules, music, achievements and endings. 2D and 3D share one save file, so a week started in one can be continued in the other. The menu in each version has a link to the other. The 2D original must always remain available. On an upright phone the choice is shown at once: 2D is laid out sideways, 3D has its own upright layout. The 3D page lives in `3d/`, see CONTEXT.md.
+
+The touch version (`touch/`) is made for a shared screen of about 32 inches, lying or upright. Everything works with one tap: all papers on the desk are readable at once, names are typed on keys on the screen, and a tap anywhere shows the whole line. After 120 seconds without a tap it asks if the player is still there, and 30 seconds later it clears the name, the week and the achievements for the next visitor. It keeps its own save, and its highscores show initials only.
 
 The game opens to a desktop-style start screen with the title **"PRESS OR PERISH"** in large typewritten text. The title is initially non-interactive — clicking it triggers the title music and reveals the menu below.
 

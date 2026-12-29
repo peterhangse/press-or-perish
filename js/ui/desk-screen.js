@@ -244,7 +244,7 @@ function showFlyInNote(container, bossNote, pinnedNote) {
 
   const hint = document.createElement('div');
   hint.style.cssText = 'font-family: var(--font-body); font-size: 8px; color: var(--ink-faded); margin-top: 8px; text-align: center;';
-  hint.textContent = 'Click to continue';
+  hint.textContent = document.documentElement.classList.contains('pek') ? 'Tap to continue' : 'Click to continue';
 
   modal.appendChild(name);
   modal.appendChild(text);

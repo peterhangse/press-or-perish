@@ -48,6 +48,15 @@
         ]
       },
       {
+        "source": "/3d/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "**/*.json",
         "headers": [
           {

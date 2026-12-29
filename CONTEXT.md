@@ -8,7 +8,7 @@ i 1970-talets Småland. Spelaren är nyutexaminerad reporter som måste överlev
 ## Två versioner, ett spel (dec 2026)
 
 Spelaren väljer 2D eller 3D på startsidan. **2D är originalet och ska alltid finnas kvar.**
-Taggen `original-2d` pekar på spelet som det såg ut innan 3D kom till.
+Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 
 - `index.html` = 2D. `3d/index.html` = samma spel med 3D-rum bakom.
 - Båda kör samma `js/`, `css/`, `data/` och `audio/`. En ändring i en text eller en regel syns i båda.
@@ -23,7 +23,8 @@ Taggen `original-2d` pekar på spelet som det såg ut innan 3D kom till.
 - three.js laddas från jsDelivr. Rösterna är AI-gjorda (Kokoro-82M, Apache 2.0) och märkta så på startsidan.
   Småstad är helt inläst, Industristad delvis, Kuststad inte. Rader utan röst skrivs ut med skrivmaskinsljud.
 - **Trafik:** Firebase gratisnivå är 10 GB i månaden för hela sajten, och går den över stängs även 2D av.
-  Lägg därför inget tungt i `3d/` i onödan. Första 3D-besöket hämtar ungefär 7 MB, varje intervju 0,7 MB till.
+  Lägg därför inget tungt i `3d/` i onödan. Bild-, modell- och ljudfiler i `3d/` ligger i webbläsarens cache i sju dagar,
+  så en ändrad fil behöver ett nytt namn. Första 3D-besöket hämtar ungefär 7 MB, varje intervju 0,7 MB till.
 
 ## Teknik (verifierat)
 

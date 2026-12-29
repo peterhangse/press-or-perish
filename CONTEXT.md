@@ -106,7 +106,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=19`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=20`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -120,4 +120,4 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
   3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=19`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=20`.

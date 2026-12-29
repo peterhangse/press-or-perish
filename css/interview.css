@@ -584,3 +584,8 @@
   border-color: #6a7a74;
   background: linear-gradient(180deg, #e0e0d8 0%, #d4d0c8 100%);
 }
+
+/* During an interview the sound and achievement buttons sit in the top bar, so that they never cover the notes */
+html:not(.i3d) #game-wrapper:has(#screen-interview.active) .mute-btn,
+html:not(.i3d) #game-wrapper:has(#screen-interview.active) .achievements-btn { bottom: auto; top: 4px; left: 112px; min-height: 22px; }
+html:not(.i3d) #game-wrapper:has(#screen-interview.active) .achievements-btn { left: 156px; }

@@ -708,7 +708,7 @@ function showStep(container, sequence) {
       }
       currentStep++;
       showStep(container, sequence);
-    });
+    }, { once: true });
     wrapper.appendChild(btn);
   }
 

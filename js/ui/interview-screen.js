@@ -395,7 +395,7 @@ function handleQ2(q1Archetype, q2Index, questionText) {
               });
             }, 600);
           }
-        });
+        }, { once: true });
       } else {
         continueBtn.textContent = 'Write article →';
         continueBtn.style.marginTop = '6px';
@@ -425,7 +425,7 @@ function handleQ2(q1Archetype, q2Index, questionText) {
               });
             }, 350);
           }
-        });
+        }, { once: true });
       }
       questions.appendChild(continueBtn);
     });
@@ -487,9 +487,10 @@ function typewriteDialogue(container, speaker, text, type, onDone) {
     textEl.textContent = text;
     textEl.classList.remove('typewriter-cursor');
     Rum.prat(0);
-    if (Rum.aktiv) { container.scrollTop = container.scrollHeight; container.classList.remove('typing'); }
+    container.classList.remove('typing');
     if (onDone) onDone();
-    if (Rum.aktiv) container.scrollTop = container.scrollHeight;
+    // The questions or the button that just appeared take room, so the end of the answer has to be brought back into view
+    container.scrollTop = container.scrollHeight;
   }
   function nextWord() {
     if (done) return;

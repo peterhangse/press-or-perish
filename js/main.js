@@ -111,6 +111,20 @@ async function boot() {
   // Add achievements button (visible across all screens)
   AchievementsUI.addAchievementButton();
 
+  // A double click must never count as two choices: the second one would skip a day or start two games
+  let lastButton = null;
+  let lastClick = 0;
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest?.('.btn-paper, .start-btn, .desk-investigate-btn, .question-btn, .start-title');
+    if (!button) return;
+    if (button === lastButton && e.timeStamp - lastClick < 500) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+    lastButton = button;
+    lastClick = e.timeStamp;
+  }, true);
+
   // Add dev skip buttons
   addDevButtons();
 

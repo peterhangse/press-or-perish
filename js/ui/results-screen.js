@@ -200,7 +200,7 @@ function showPhase2(wrapper, opts) {
   btn.addEventListener('click', () => {
     SFX.play('click');
     if (opts.onContinue) opts.onContinue();
-  });
+  }, { once: true });
   phase2Bottom.appendChild(btn);
 
   wrapper.appendChild(phase2Bottom);

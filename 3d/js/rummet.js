@@ -11,6 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Figur } from './figur.js';
 import * as Ljud from '../../js/engine/audio-manager.js';
 import * as SFX from '../../js/engine/sfx-engine.js';
@@ -22,7 +23,7 @@ const V = a => new THREE.Vector3(a[0], a[2], -a[1]);               // layout.jso
 const lugn = matchMedia('(prefers-reduced-motion:reduce)').matches, liten = Math.min(innerWidth, innerHeight) < 560, vanta = s => new Promise(r => setTimeout(r, s * 1000));
 const staende = () => innerHeight > innerWidth, rot = document.documentElement;
 let pa = false, r, scen, kam, komp, bloom, ton, L, F, BOSS, INFO, stadId = 'smastad', chefer;
-const tex = {}, mats = {}, modell = {}, rum = {}, figurer = {}; let nu = null, tid = 'morgon', person = null, damm, regn, bas = {}, hog = [];
+const tex = {}, mats = {}, modell = {}, rum = {}, figurer = {}; let PLATS = {}, nu = null, tid = 'morgon', person = null, damm, regn, bas = {}, hog = [];
 
 /** Fills the whole window on top of the 3D picture. Upright phones get a layout of their own (class "staende"). */
 export function skala() {
@@ -40,22 +41,23 @@ export const klar = (async () => {
 
 async function bygg() {
   const duk = document.getElementById('bild'); r = new THREE.WebGLRenderer({ canvas: duk, antialias: !liten, powerPreference: 'high-performance' });
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+  r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   scen = new THREE.Scene(); kam = new THREE.PerspectiveCamera(50, 1, .03, 60); scen.add(kam);
   ton = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, m: { value: 1 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D tDiffuse;uniform float t,m;varying vec2 v;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec3 c=texture2D(tDiffuse,v).rgb;float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,.88);c*=mix(vec3(.93,.98,1.06),vec3(1.05,1.,.93),smoothstep(0.,.6,g));vec2 d=v-.5;c*=1.-dot(d,d)*.85;c+=(h(v*917.+t)-.5)*.028;gl_FragColor=vec4(c*m,1.);}' });
   komp = new EffectComposer(r); komp.addPass(new RenderPass(scen, kam)); bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .16, .5, 1.6); komp.addPass(bloom); komp.addPass(new OutputPass()); komp.addPass(ton);
   const TL = new THREE.TextureLoader(), stapel = document.getElementById('start-laddar'); let k = 0, tot = 1; const steg = () => { if (stapel) stapel.style.setProperty('--k', ++k / tot); };
   const bild = (f, srgb) => TL.loadAsync(f).then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; steg(); return t; });
-  let M; [L, F, M] = await Promise.all([J('layout.json'), J('figures.json'), J('materials.json')]); chefer = L.chefer;
+  let M, pl; [L, F, M, pl] = await Promise.all([J('layout.json'), J('figures.json'), J('materials.json'), J('platser.json')]); chefer = L.chefer; PLATS = pl.story;
+  for (const [n, p] of Object.entries(pl.platser)) { L.rum[n] = { ...p, delar: null }; L.ljus[n] = p.ljus; L.omgivning[n] = { morgon: p.omgivning }; }
   const ytor = [...new Set(Object.values(M).map(m => m.tex).filter(Boolean))]; tot = ytor.length * 2 + 5;
-  const allt = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('3d/allt.glb').then(g => { for (let i = 0; i < 5; i++) steg(); return g.scene; });
+  const allt = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('3d/allt2.glb').then(g => { for (let i = 0; i < 5; i++) steg(); return g.scene; });
   await Promise.all(ytor.flatMap(n => [bild(`3d/texturer/${n}_farg.jpg`, true).then(t => { tex[n] = t; }), bild(`3d/texturer/${n}_normal.jpg`).then(t => { tex[n + '_n'] = t; })]));
   for (const [n, m] of Object.entries(M)) {
     const o = { color: m.farg, roughness: m.rough, metalness: m.metal * .75, map: m.tex && tex[m.tex], normalMap: m.tex && tex[m.tex + '_n'], normalScale: new THREE.Vector2(.7, .7) };
     mats[n] = m.glod ? new THREE.MeshBasicMaterial({ color: new THREE.Color(m.farg).multiplyScalar(m.glod * .32), fog: false }) : new THREE.MeshStandardMaterial(m.genomskin ? { ...o, transparent: true, opacity: m.genomskin, depthWrite: false } : o); mats[n].name = n;
   }
   mats.siluett = new THREE.MeshBasicMaterial({ color: '#1a202b' }); for (const n of ['tapet', 'tra_morkt', 'golv', 'linoleum']) bas[n] = { c: mats[n].color.clone(), map: mats[n].map, nm: mats[n].normalMap };
-  const g = await allt; for (const n of [...new Set(Object.values(L.rum).flatMap(x => x.delar.map(d => d.modell)))]) { const q = modell[n] = new THREE.Group(), o = g.getObjectByName(n); q.add(o); o.traverse(d => { if (!d.isMesh) return; d.material = mats[d.material.name] || d.material; const gl = /^glas/.test(d.material.name), lj = /^ljus/.test(d.material.name); d.castShadow = !gl && !lj && !/^(rum_|stad)/.test(n); d.receiveShadow = !lj; }); }
+  const g = await allt; for (const n of [...new Set(Object.values(L.rum).flatMap(x => (x.delar || []).map(d => d.modell)))]) { const q = modell[n] = new THREE.Group(), o = g.getObjectByName(n); q.add(o); kla(o, !/^(rum_|stad)/.test(n)); }
   vader(); addEventListener('resize', storlek); storlek(); addEventListener('pointermove', e => { mus.x = e.clientX / innerWidth * 2 - 1; mus.y = e.clientY / innerHeight * 2 - 1; });
   await Promise.all(['26px "Special Elite"', '26px "Courier Prime"', '26px "Bebas Neue"', '26px "Reenie Beanie"'].map(f => document.fonts.load(f).catch(() => 0)));
   gaTill('redaktion'); satt(chefer.smastad); person.uttryck('guarded'); kamera(L.rum.redaktion.kamera.titel, 0); requestAnimationFrame(ruta);
@@ -63,11 +65,29 @@ async function bygg() {
 function storlek() { const w = innerWidth, h = innerHeight; r.setPixelRatio(Math.min(devicePixelRatio, liten ? 1.6 : 1.5)); r.setSize(w, h, false); komp.setPixelRatio(r.getPixelRatio()); komp.setSize(w, h); kam.aspect = w / h; const b = 46; kam.fov = w >= h ? b : Math.min(84, 2 * Math.atan(Math.tan(b * Math.PI / 360) * Math.max(1, 1.12 / kam.aspect)) * 180 / Math.PI); if (blad.length) { placera(); if (vidBordet) kamera(bordsvy(), 0); } }
 
 // ---------- Rooms ----------
+/** Our materials and shadow settings on a loaded model */
+function kla(o, skugga) { o.traverse(d => { if (!d.isMesh) return; d.material = mats[d.material.name] || d.material; const n = d.material.name, gl = /^glas/.test(n), lj = /^ljus/.test(n); d.castShadow = skugga && !gl && !lj; d.receiveShadow = !lj; }); }
+/** Everything that stands still becomes one mesh per material: far fewer draw calls on a phone */
+function slaIhop(delar) {
+  const hopar = new Map(), ut = new THREE.Group(); delar.updateMatrixWorld(true);
+  delar.traverse(d => {
+    if (!d.isMesh) return; const g0 = d.geometry, g = new THREE.BufferGeometry(); for (const [n, k] of [['position', 3], ['normal', 3], ['uv', 2]]) { const a = g0.attributes[n], b = new Float32Array(g0.attributes.position.count * k); if (a) for (let i = 0; i < a.count; i++) { b[i * k] = a.getX(i); b[i * k + 1] = a.getY(i); if (k === 3) b[i * k + 2] = a.getZ(i); } g.setAttribute(n, new THREE.BufferAttribute(b, k)); }
+    const N = g0.attributes.position.count; g.setIndex(g0.index ? [...g0.index.array] : [...Array(N).keys()]); g.applyMatrix4(d.matrixWorld); const nyckel = d.material.name + (d.castShadow ? '1' : '0') + (d.receiveShadow ? '1' : '0'); if (!hopar.has(nyckel)) hopar.set(nyckel, { m: d.material, c: d.castShadow, r: d.receiveShadow, g: [] }); hopar.get(nyckel).g.push(g);
+  });
+  for (const h of hopar.values()) { const m = new THREE.Mesh(h.g.length > 1 ? mergeGeometries(h.g) : h.g[0], h.m); m.castShadow = h.c; m.receiveShadow = h.r; m.matrixAutoUpdate = false; ut.add(m); } return ut;
+}
+/** The interview places are fetched one at a time, when a paper that leads there is opened */
+const hamtning = {}; let laddare;
+function hamtaPlats(n) { if (!L.rum[n] || L.rum[n].delar) return Promise.resolve(); return hamtning[n] ||= (laddare ||= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)).loadAsync(`3d/platser/${n}.glb`).then(g => { kla(g.scene, true); modell['plats_' + n] = g.scene; L.rum[n].delar = [{ modell: 'plats_' + n, x: 0, y: 0, z: 0, rot: 0, skala: 1 }]; }).catch(e => { console.warn('Place missing:', n, e); delete hamtning[n]; }); }
+const platsFor = s => PLATS[stadId]?.[s.id] || 'kafe';
+const himlar = {}; function himmel([a, b]) { return himlar[a + b] ||= (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, a); g.addColorStop(.55, b); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(); }
 function byggRum(n) {
-  const d = L.rum[n], g = new THREE.Group(); g.visible = false;
-  for (const p of d.delar) { const o = modell[p.modell].clone(); o.position.copy(V([p.x, p.y, p.z])); o.rotation.y = p.rot * Math.PI / 180; o.scale.setScalar(p.skala); g.add(o); if (p.modell === 'stad') { g.userData.stad = utsikt(V([p.x, p.y, p.z])); g.add(g.userData.stad); } }
+  const d = L.rum[n], g = new THREE.Group(), still = new THREE.Group(); g.visible = false; let ut = d.utsikt;
+  for (const p of d.delar) { const o = modell[p.modell].clone(); o.position.copy(V([p.x, p.y, p.z])); o.rotation.y = p.rot * Math.PI / 180; o.scale.setScalar(p.skala); still.add(o); if (p.modell === 'stad') ut = [p.x, p.y, p.z]; }
+  g.add(slaIhop(still)); if (ut) { g.userData.stad = utsikt(V(ut)); g.add(g.userData.stad); }
   g.userData.ljus = L.ljus[n].map(l => { let a; const c = new THREE.Color(l.farg);
     if (l.typ === 'punkt') a = new THREE.PointLight(c, l.lumen / 95, l.radie * 1.6, 1.7);
+    else if (l.typ === 'sol') { a = new THREE.DirectionalLight(c, l.lumen); a.target.position.copy(V(l.mot)); g.add(a.target); Object.assign(a.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, far: 18 }); }
     else { a = new THREE.SpotLight(c, l.typ === 'spot' ? l.lumen / 95 : l.lumen / 62, l.typ === 'spot' ? 4 : 12, (l.vinkel || 56) * Math.PI / 180, .9, 1.55); a.target.position.copy(V(l.mot)); g.add(a.target); }
     a.position.copy(V([l.x, l.y, l.z])); if (l.skugga || (l.typ === 'yta' && !liten)) { a.castShadow = true; a.shadow.mapSize.setScalar(l.typ === 'punkt' ? 512 : 1024); a.shadow.bias = -.0012; a.shadow.normalBias = .018; a.shadow.radius = 5; a.shadow.camera.near = .06; } g.add(a); return { a, tid: l.tid }; });
   g.userData.hemi = new THREE.HemisphereLight('#fff', '#fff', 1); g.add(g.userData.hemi); scen.add(g); rum[n] = g;
@@ -85,12 +105,21 @@ export function stad(id) {
   for (const g of Object.values(rum)) utsiktFor(g);
 }
 const utsiktFor = g => g.userData.stad?.children.forEach(m => { m.visible = m.userData.stad === stadId; });
-function gaTill(n, t = 'morgon') {
-  if (nu) rum[nu].visible = false; nu = n; tid = t; if (!rum[n]) byggRum(n); const g = rum[n]; g.visible = true; utsiktFor(g); for (const l of g.userData.ljus) l.a.visible = !l.tid || l.tid === t;
-  const o = L.omgivning[n][t] || L.omgivning[n].morgon, kall = { industristad: '#8e98a8', kuststad: '#8cb0b4' }[stadId], c = new THREE.Color(o[0]); if (kall) c.lerp(new THREE.Color(kall), t === 'kvall' ? .15 : .6);
-  g.userData.hemi.color.copy(c); g.userData.hemi.groundColor.set(o[1]); g.userData.hemi.intensity = o[2] * 2.1; scen.background = c.clone().multiplyScalar(t === 'kvall' ? .16 : .75); regn.visible = L.rum[n].regn; regn.position.z = n === 'kafe' ? -4 : -5; Ljud.rumsljud(L.rum[n].ljud); hog.forEach(m => m.removeFromParent()); hog = [];
+/** Midday weather outdoors, so that two stories at the same place do not look the same. The story's id decides which. */
+const DAG = {
+  sol: { himmel: ['#8ea3b8', '#d9cdb4'], omgivning: ['#b8c4d0', '#7a6a40', 1.05], dimma: ['#c4c6be', 12, 60], sol: ['#ffdcaa', 2.5], lampa: .35, regn: false, ljud: 'vind' },
+  gratt: { himmel: ['#7c8996', '#b9c0c2'], omgivning: ['#aebccb', '#66645e', 1.15], dimma: ['#a9b2b8', 9, 50], sol: ['#dfe6ee', 1.3], lampa: .4, regn: false, ljud: 'vind' },
+  regn: { himmel: ['#566372', '#8d99a2'], omgivning: ['#a2b0c0', '#66646a', 1.45], dimma: ['#85929e', 7, 40], sol: ['#d0dcea', .9], lampa: .6, regn: -.4, ljud: 'regn' },
+  dimma: { himmel: ['#a4adb0', '#c0c4c0'], omgivning: ['#c0c8cc', '#706e68', 1.1], dimma: ['#b4bab8', 3.5, 19], sol: ['#fff0d8', .8], lampa: .7, regn: false, ljud: 'vind' },
+};
+const UTE = { gard: ['sol', 'gratt', 'regn', 'dimma'], hamn: ['gratt', 'dimma', 'regn', 'sol'], gata: ['regn', 'gratt', 'dimma'] };
+const dagsvader = (n, id) => UTE[n] && DAG[UTE[n][[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % UTE[n].length]];
+function gaTill(n, t = 'morgon', v = null) {
+  if (nu) rum[nu].visible = false; nu = n; tid = t; if (!rum[n]) byggRum(n); const g = rum[n]; g.visible = true; utsiktFor(g); for (const l of g.userData.ljus) { l.a.visible = !l.tid || l.tid === t; l.styrka ??= l.a.intensity; l.a.intensity = l.styrka * (v && !l.a.isDirectionalLight ? v.lampa : 1); if (v && l.a.isDirectionalLight) { l.a.color.set(v.sol[0]); l.a.intensity = v.sol[1]; } }
+  const o = v?.omgivning || L.omgivning[n][t] || L.omgivning[n].morgon, kall = { industristad: '#8e98a8', kuststad: '#8cb0b4' }[stadId], c = new THREE.Color(o[0]); if (kall) c.lerp(new THREE.Color(kall), t === 'kvall' ? .15 : .6);
+  g.userData.hemi.color.copy(c); g.userData.hemi.groundColor.set(o[1]); g.userData.hemi.intensity = o[2] * 2.1; const R = v ? { ...v, ljud: n === 'hamn' && v.ljud === 'vind' ? 'hav' : v.ljud } : L.rum[n], dis = R.dimma; scen.background = R.himmel ? himmel(R.himmel) : c.clone().multiplyScalar(t === 'kvall' ? .16 : .75); scen.fog = dis ? new THREE.Fog(new THREE.Color(dis[0]).lerp(new THREE.Color(kall || dis[0]), .25), dis[1], dis[2]) : null; regn.visible = R.regn !== false; regn.position.z = typeof R.regn === 'number' ? R.regn : n === 'kafe' ? -4 : -5; Ljud.rumsljud(R.ljud); hog.forEach(m => m.removeFromParent()); hog = []; r.shadowMap.needsUpdate = true;
 }
-function satt(id, n = nu) { if (person) person.removeFromParent(); person = null; if (!id || !F.figures[id]) return null; person = figurer[id] ||= new Figur(F, id); const p = L.rum[n].person; person.position.copy(V([p.x, p.y, p.z])); rum[n].add(person); person.uttryck('neutral'); return person; }
+function satt(id, n = nu) { if (person) person.removeFromParent(); person = null; if (!id || !F.figures[id]) return null; person = figurer[id] ||= new Figur(F, id); person.visible = true; const p = L.rum[n].person; person.position.copy(V([p.x, p.y, p.z])); rum[n].add(person); person.uttryck('neutral'); return person; }
 function vader() {
   const N = 900, a = new Float32Array(N * 6), f = new Float32Array(N * 2); for (let i = 0; i < N; i++) { const x = Math.random() * 9 - 5.5, y = Math.random() * 5, z = -Math.random() * 5, h = .1 + Math.random() * .16; a.set([x, y, z, x + .012, y + h, z], i * 6); f[i * 2] = f[i * 2 + 1] = Math.random() * 5; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('f', new THREE.BufferAttribute(f, 1));
@@ -116,10 +145,13 @@ function ritaLapp(s, i) {
   if (typ === 'document') { x.strokeStyle = '#3a3020'; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48); }
   const m = { letter: ['LETTER', '#8a6a2a'], document: ['DOCUMENT', '#4a6a3a'], street: ['STREET TIP', '#5a3a6a'] }[typ] || ['TIP', '#5a4a2a']; x.font = '40px "Bebas Neue"'; x.letterSpacing = '3px'; const mw = x.measureText(m[0]).width + 30; x.fillStyle = m[1]; x.fillRect(v, 50, mw, 48); x.fillStyle = '#efe6d0'; x.textBaseline = 'middle'; x.fillText(m[0], v + 16, 76); x.letterSpacing = '0px'; x.textBaseline = 'alphabetic'; y = 112;
   let px = 84, rader; x.fillStyle = '#1a1208'; do { px -= 4; x.font = `${px}px "Special Elite"`; rader = radbryt(x, s.title, W - v - 40); } while ((rader.length > 3 || rader.some(q => x.measureText(q).width > W - v - 30)) && px > 48); for (const q of rader) { y += px * 1.04; x.fillText(q, v, y); }
-  y += 26; x.fillStyle = '#4a3f28'; const lp = 38; x.font = `${lp}px "Courier Prime"`; const plats = Math.max(0, Math.floor((H - 40 - y) / (lp * 1.16))), alla = radbryt(x, s.lead_text || '', W - v - 44), del = alla.slice(0, plats); if (del.length < alla.length && del.length) del[del.length - 1] = del.at(-1).replace(/[.,]?$/, '…'); for (const q of del) { y += lp * 1.16; x.fillText(q, v, y); }
+  x.font = 'bold 33px "Courier Prime"'; const vem = radbryt(x, `${s.npc_name || ''}, ${s.npc_title || ''}`, W - v - 44), kall = vem.slice(0, 2); if (vem.length > 2) kall[1] = kall[1].replace(/[,.]?$/, '…'); let ky = H - 36 - (kall.length - 1) * 36; const kant = ky - 44; x.fillStyle = '#4a3f2866'; x.fillRect(v, kant, W - v - 46, 3); x.fillStyle = '#2a2012'; for (const q of kall) { x.fillText(q, v, ky); ky += 36; }
+  y += 26; x.fillStyle = '#4a3f28'; const lp = 38; x.font = `${lp}px "Courier Prime"`; const plats = Math.max(0, Math.floor((kant - 8 - y) / (lp * 1.16))), alla = radbryt(x, s.lead_text || '', W - v - 44), del = alla.slice(0, plats); if (del.length < alla.length && del.length) del[del.length - 1] = del.at(-1).replace(/[.,]?$/, '…'); for (const q of del) { y += lp * 1.16; x.fillText(q, v, y); }
   if (fro * 7 % 100 < 28) { x.strokeStyle = stadId === 'kuststad' ? '#6a8a9a44' : stadId === 'industristad' ? '#2a2a3044' : '#7a4a1a55'; x.lineWidth = 12; x.beginPath(); x.arc(W * (fro % 2 ? .92 : .1), H * .84, 92, 0, 7); x.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
 }
+/** A pencil tick on a paper that has been read, so you remember which ones you have seen */
+function bocka(b) { const t = b.material.map, c = t.image, x = c.getContext('2d'); x.strokeStyle = '#2244aacc'; x.lineWidth = 13; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(622, 78); x.lineTo(646, 106); x.lineTo(694, 40); x.stroke(); t.needsUpdate = true; return true; }
 function lappgeo() { const g = new THREE.PlaneGeometry(1, 1, 10, 8); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = Math.max(0, Math.abs(x) + Math.abs(z) - .72); p.setY(i, h * h * .09); } g.computeVertexNormals(); return g; }
 let geo;
 function placera() {
@@ -139,7 +171,7 @@ export function bord(leads, day, bossNote, box) {
   const rad = document.createElement('div'); rad.className = 'las-rad'; const kn = (t, l, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-paper'; b.textContent = t; b.setAttribute('aria-label', l); b.onclick = f; rad.append(b); return b; }; const fore = kn('‹', 'Previous paper', () => till(vald() - 1)); kn('Back to the desk', 'Back to the desk', () => stang()); const efter = kn('›', 'Next paper', () => till(vald() + 1)); g.after(rad);
   const hint = document.createElement('div'); hint.className = 'bord-hint'; hint.textContent = liten ? 'Tap a paper to read it' : 'Click a paper to read it'; box.append(hint);
   let oppen = false, tst = 0; const vald = () => kort.findIndex(k => k.classList.contains('selected')), mitten = () => { const b = g.getBoundingClientRect(), c = b.left + b.width / 2; return kort.map((k, i) => [Math.abs(k.getBoundingClientRect().left + k.getBoundingClientRect().width / 2 - c), i]).sort((a, b) => a[0] - b[0])[0][1]; };
-  const markera = i => { if (vald() !== i) kort[i].click(); fore.disabled = i <= 0; efter.disabled = i >= kort.length - 1; };
+  const markera = i => { if (vald() !== i) kort[i].click(); blad[i].userData.last ||= !!bocka(blad[i]); hamtaPlats(platsFor(leads[i])); fore.disabled = i <= 0; efter.disabled = i >= kort.length - 1; };
   const till = (i, mjuk = true) => { i = Math.max(0, Math.min(kort.length - 1, i)); const k = kort[i]; g.scrollTo({ left: k.offsetLeft - (g.clientWidth - k.offsetWidth) / 2, behavior: mjuk && !lugn ? 'smooth' : 'auto' }); };
   const oppna = i => { if (oppen) return; oppen = true; box.classList.add('laser'); dampa(.42); till(i, false); markera(i); box.querySelector('.desk-investigate-btn').focus({ preventScroll: true }); };
   const stang = () => { oppen = false; const i = vald(); if (i >= 0) kort[i].click(); box.classList.remove('laser'); dampa(1); };
@@ -184,9 +216,16 @@ export function steg(s, alla) {
 /** An interview. Karl's sawmill has its own room, the others meet at the café. */
 let story = null;
 const filFor = s => INFO[stadId]?.[s.id];
-export function intervju(s, npc) {
-  story = s; const i = filFor(s); if (i) Ljud.forbered(i.fil); if (!pa) return; rensaBord(); const p = L.plats[s.id] && stadId === 'smastad' ? L.plats[s.id] : L.plats._annars, k = L.rum[p].kamera; gaTill(p); if (!satt(s.npc_id)) satt(npc?.id); person?.uttryck(i?.hum || 'guarded'); const [q, m] = k.intervju; kamera(k.in_, 0); kamera(staende() ? [[q[0], q[1] - .32, q[2] + .06], [m[0], m[1], m[2] + .02]] : [[q[0], q[1] - .16, q[2] + .02], [m[0], m[1], m[2] + .05]], 2.4); staende() ? skift(.15, .185, true) : skift(.14, 0, true); dampa(1);
+export async function intervju(s, npc) {
+  passa.disconnect(); requestAnimationFrame(() => document.querySelectorAll('.interview-dialogue,.interview-questions,.interview-story-header').forEach(e => passa.observe(e)));
+  story = s; const i = filFor(s); if (i) Ljud.forbered(i.fil); if (!pa) return; rensaBord(); let p = platsFor(s);
+  if (!L.rum[p].delar) { K.ljus = 0; dampa(0); if (person) person.visible = false; await Promise.race([hamtaPlats(p), vanta(5)]); if (story !== s || document.body.dataset.skarm !== 'interview') return; if (!L.rum[p].delar) p = 'kafe'; K.ljus = 0; }
+  const k = p === 'redaktion' ? { intervju: [[.05, .62, 1.42], [.35, 3.2, 1.14]], in_: [[-.6, -.2, 1.6], [.3, 3.2, 1.2]] } : L.rum[p].kamera; gaTill(p, 'morgon', dagsvader(p, s.id)); if (!satt(s.npc_id)) satt(npc?.id); person?.uttryck(i?.hum || 'guarded'); const [q, m] = k.intervju; kamera(k.in_, 0); kamera(staende() ? [[q[0], q[1] - .32, q[2] + .06], [m[0], m[1], m[2] + .02]] : [[q[0], q[1] - .16, q[2] + .02], [m[0], m[1], m[2] + .05]], 2.4); staende() ? skift(.15, .185, true) : skift(.14, 0, true); dampa(1);
 }
+/** The person's name and clue end where the conversation starts, however tall the questions are. If the answer still does not fit above the questions, a tap shows all of it. */
+const matta = () => { const d = document.getElementById('interview-dialogue'), l = d?.closest('.interview-layout'); if (!l) return; l.style.setProperty('--tal', d.offsetTop + 'px'); const q = document.getElementById('interview-questions'); if (!q.children.length) l.classList.remove('trang'); else if (q.scrollHeight > q.clientHeight + 3) l.classList.add('trang'); d.scrollTop = d.scrollHeight; const svar = [...d.querySelectorAll('.dialogue-line.npc')].pop(); if (!l.classList.contains('las-allt')) l.classList.toggle('mer', !!svar && !!l.querySelector('.question-btn') && svar.offsetTop - d.offsetTop < d.scrollTop - 8); };
+const passa = new ResizeObserver(matta);
+document.addEventListener('click', e => { const l = e.target.closest?.('.interview-layout'); if (!l) return; if (e.target.closest('.interview-notesheet')) e.target.closest('.interview-notesheet').classList.toggle('oppen'); else if (e.target.closest('.question-btn')) l.classList.remove('las-allt', 'mer'); else if (e.target.closest('.interview-story-header')) e.target.closest('.interview-story-header').classList.toggle('oppen'); else if (l.matches('.mer') && e.target.closest('.interview-dialogue,.interview-phase-label')) { l.classList.toggle('las-allt'); matta(); } });
 export function uttryck(n) { person?.uttryck(n); }
 /** The player has asked: the person reacts before answering */
 export function fragad(a) { Ljud.avbryt(); person?.uttryck({ friendly: 'open', direct: 'guarded', pressure: 'defiant', silence: 'nervous' }[a] || 'neutral'); }
@@ -210,7 +249,7 @@ export function slut(klarade, d, namn) {
 }
 
 // ---------- Frames ----------
-const klocka = new THREE.Timer(); let langsam = 0; const q0 = new THREE.Euler();
+const klocka = new THREE.Timer(); let langsam = 0, bildnr = 0; const q0 = new THREE.Euler();
 function ruta(ms) {
   requestAnimationFrame(ruta); if (document.hidden) return; klocka.update(ms); const da = Math.min(.25, klocka.getDelta()), dt = Math.min(.05, da), t = klocka.getElapsed(), w = innerWidth, h = innerHeight;
   if (K.a) { const a = K.a; a.t += da / a.s; const e = a.t >= 1 ? 1 : a.t < .5 ? 4 * a.t ** 3 : 1 - (-2 * a.t + 2) ** 3 / 2; K.p.lerpVectors(a.p0, a.P, e); K.m.lerpVectors(a.m0, a.M, e); if (a.t >= 1) K.a = null; }
@@ -219,6 +258,7 @@ function ruta(ms) {
   if (person) { const m = Ljud.mun(); person.prat += ((m ?? pratar) - person.prat) * Math.min(1, dt * 22); person.uppdatera(dt); }
   regn.material.uniforms.t.value = t; damm.rotation.y = Math.sin(t * .05) * .12; damm.position.y = Math.sin(t * .13) * .05;
   for (const b of blad) { const d = b.userData; d.lyft += ((b === over && vidBordet ? 1 : 0) - d.lyft) * Math.min(1, dt * 12); b.position.copy(d.p); b.position.y += d.lyft * .03; q0.set(d.lyft * .1, d.r * (1 - d.lyft), 0); b.quaternion.setFromEuler(q0); }
+  if (++bildnr % (liten ? 4 : 2) === 0) r.shadowMap.needsUpdate = true; // people move slowly, so the shadows need not follow every frame
   ton.uniforms.t.value = t % 10; komp.render(); if (dt > .042) { if (++langsam === 50) { bloom.enabled = false; r.setPixelRatio(1); komp.setPixelRatio(1); } } else langsam = Math.max(0, langsam - 1);
 }
-window.__rum = { get nu() { return nu; }, get pa() { return pa; }, blad: () => blad, K, kam: () => kam, figur: () => person, get vidBordet() { return vidBordet; }, ljud: () => Ljud.status() };
+window.__rum = { get nu() { return nu; }, get pa() { return pa; }, blad: () => blad, K, kam: () => kam, figur: () => person, get vidBordet() { return vidBordet; }, ljud: () => Ljud.status(), stat: () => { r.info.autoReset = false; r.info.reset(); komp.render(); const i = { ritanrop: r.info.render.calls, trianglar: r.info.render.triangles }; r.info.autoReset = true; return i; } };

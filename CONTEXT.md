@@ -25,6 +25,13 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - **Trafik:** Firebase gratisnivå är 10 GB i månaden för hela sajten, och går den över stängs även 2D av.
   Lägg därför inget tungt i `3d/` i onödan. Bild-, modell- och ljudfiler i `3d/` ligger i webbläsarens cache i sju dagar,
   så en ändrad fil behöver ett nytt namn. Första 3D-besöket hämtar ungefär 7 MB, varje intervju 0,7 MB till.
+- **Intervjuplatser:** 16 platser (kök, gård, hamn, kyrka, krog med flera). `3d/data/platser.json` säger vilken story som
+  hör till vilken plats, var kameran står och hur ljuset är. Modellen `3d/platser/<plats>.glb` hämtas när spelaren öppnar papperet.
+  En story utan plats hamnar på kaféet. Utomhus väljer storyns id vädret (`DAG` och `UTE` i `rummet.js`). Klockan visar 12.00
+  vid intervjun, så det ska vara dagsljus ute.
+- **Text i 3D:** texten skrivs i samma takt som i 2D och rösten går bredvid. Källans hela svar ska synas ovanför frågorna.
+  Ryms det inte visas "Read it all" (`matta()` i `rummet.js`). Ändras textstorlekar i `3d/3d.css` ska alla storyer kontrolleras,
+  de längsta är `skeppsmekanikerns_ritningar`, `lindstroms_ode` och `apotekets_recept`.
 
 ## Teknik (verifierat)
 
@@ -94,7 +101,7 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
 - Firebase-projekt `press-or-perish`, publicerar från reporoten (ignorerar `*.md`,
   dolda filer, `musik_audio/` och `tools/`). Säkerhetsrubrikerna ligger i `firebase.json`.
   Ta inte bort dem, annars försvinner skyddet vid nästa push.
-- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=17`).
+- Cache-busting: höj `?v=<n>` i `index.html` när CSS/JS ändras i både `index.html` och `3d/index.html` (nu `v=18`).
 - `tools/validate.py` är trasig mot nuvarande `npcs.json` (förväntar dict per
   stad, filen är en lista) — känt fel, inte rättat.
 ## Tillgänglighet och mobil (dec 2026)
@@ -108,4 +115,4 @@ Commit `f1e3b28` är spelet som det såg ut innan 3D kom till.
   när telefonen vänds. Valet sparas inte, så att båda versionerna alltid går att välja.
   3D har ett eget läge för stående mobil.
 - Minsta träffytor: chefslappens kryss 24 px, ljud- och prestationsknappen minst 24 px höga.
-- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=17`.
+- Favicon (inline SVG) och metabeskrivning i `index.html`. Cache-bust `?v=18`.

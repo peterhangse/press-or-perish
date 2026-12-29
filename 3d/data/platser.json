@@ -1,0 +1,1279 @@
+{
+ "platser": {
+  "kok": {
+   "ljud": "regn",
+   "regn": -3.4,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0.15,
+     "y": 0.6,
+     "z": 1.88,
+     "farg": "#ffc080",
+     "lumen": 520,
+     "radie": 5,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 1.0,
+     "y": 2.0,
+     "z": 2.1,
+     "farg": "#ffc890",
+     "lumen": 260,
+     "radie": 4
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    },
+    {
+     "typ": "yta",
+     "x": -0.7,
+     "y": 2.8,
+     "z": 1.6,
+     "mot": [
+      0.1,
+      0.8,
+      0.8
+     ],
+     "farg": "#b8cce0",
+     "lumen": 2400
+    }
+   ],
+   "omgivning": [
+    "#a8b4c0",
+    "#b08a58",
+    0.6
+   ]
+  },
+  "kontor": {
+   "ljud": "tyst",
+   "regn": -3.6,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.5,
+     "z": 2.3,
+     "farg": "#e4f0e4",
+     "lumen": 760,
+     "radie": 6,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    },
+    {
+     "typ": "yta",
+     "x": -0.75,
+     "y": 2.9,
+     "z": 1.6,
+     "mot": [
+      0.2,
+      1.0,
+      0.8
+     ],
+     "farg": "#c0d0e0",
+     "lumen": 1900
+    }
+   ],
+   "omgivning": [
+    "#b8c4c4",
+    "#8a8468",
+    0.62
+   ]
+  },
+  "skola": {
+   "ljud": "tyst",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "yta",
+     "x": -3.1,
+     "y": 1.0,
+     "z": 1.9,
+     "mot": [
+      0.2,
+      1.4,
+      0.8
+     ],
+     "farg": "#d8e2ea",
+     "lumen": 5200
+    },
+    {
+     "typ": "punkt",
+     "x": 0.6,
+     "y": 1.2,
+     "z": 2.6,
+     "farg": "#ffe0b0",
+     "lumen": 620,
+     "radie": 7,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#c4ccc8",
+    "#a08858",
+    0.7
+   ]
+  },
+  "kyrka": {
+   "ljud": "tyst",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.42,
+    "z": 0.76,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.15,
+      -0.72,
+      1.42
+     ],
+     [
+      0,
+      1.42,
+      1.2
+     ]
+    ],
+    "in_": [
+     [
+      -1.3,
+      -1.4,
+      2.2
+     ],
+     [
+      0.3,
+      4.5,
+      1.6
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "yta",
+     "x": -3.4,
+     "y": 1.6,
+     "z": 3.0,
+     "mot": [
+      0.3,
+      1.5,
+      0.8
+     ],
+     "farg": "#c8d6e8",
+     "lumen": 5600
+    },
+    {
+     "typ": "punkt",
+     "x": 0.4,
+     "y": 2.6,
+     "z": 3.0,
+     "farg": "#ffcf90",
+     "lumen": 1100,
+     "radie": 9,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 5.4,
+     "z": 2.2,
+     "farg": "#ffc070",
+     "lumen": 900,
+     "radie": 6
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#b8c4d4",
+    "#8a8070",
+    0.85
+   ]
+  },
+  "fabrik": {
+   "ljud": "sagverk",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": -0.4,
+     "y": 5.6,
+     "z": 1.7,
+     "farg": "#ff8030",
+     "lumen": 2600,
+     "radie": 11
+    },
+    {
+     "typ": "punkt",
+     "x": 0.5,
+     "y": 1.0,
+     "z": 2.6,
+     "farg": "#ffd8a0",
+     "lumen": 1000,
+     "radie": 7,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": -1.6,
+     "y": -0.2,
+     "z": 1.7,
+     "farg": "#8098b8",
+     "lumen": 260,
+     "radie": 5
+    },
+    {
+     "typ": "punkt",
+     "x": 3,
+     "y": 4,
+     "z": 4.4,
+     "farg": "#a8c0d8",
+     "lumen": 700,
+     "radie": 9
+    }
+   ],
+   "omgivning": [
+    "#7a8494",
+    "#6a4a34",
+    0.5
+   ]
+  },
+  "hamn": {
+   "ljud": "hav",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      0.12,
+      -0.46,
+      1.46
+     ],
+     [
+      0,
+      1.42,
+      1.04
+     ]
+    ],
+    "in_": [
+     [
+      -1.4,
+      -1.2,
+      1.9
+     ],
+     [
+      0.6,
+      5,
+      1.1
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "sol",
+     "x": -3.5,
+     "y": -1.5,
+     "z": 5,
+     "mot": [
+      0,
+      1.6,
+      0.6
+     ],
+     "farg": "#dfe6ee",
+     "lumen": 1.7,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 2.45,
+     "y": 3.5,
+     "z": 3.0,
+     "farg": "#ffc070",
+     "lumen": 700,
+     "radie": 6
+    },
+    {
+     "typ": "punkt",
+     "x": 0.4,
+     "y": -0.3,
+     "z": 1.7,
+     "farg": "#e8c8a0",
+     "lumen": 150,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#aebccb",
+    "#5a6068",
+    1.05
+   ],
+   "dimma": [
+    "#a9b7c3",
+    9,
+    52
+   ],
+   "himmel": [
+    "#7f93a8",
+    "#b9c5cd"
+   ]
+  },
+  "gard": {
+   "ljud": "vind",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.46,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      0.1,
+      -0.42,
+      1.5
+     ],
+     [
+      0,
+      1.44,
+      1.08
+     ]
+    ],
+    "in_": [
+     [
+      1.5,
+      -1.0,
+      1.9
+     ],
+     [
+      -1,
+      6,
+      1.1
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "sol",
+     "x": 4,
+     "y": -1.5,
+     "z": 4.2,
+     "mot": [
+      0,
+      1.6,
+      0.6
+     ],
+     "farg": "#ffdcaa",
+     "lumen": 2.5,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": -0.5,
+     "y": -0.4,
+     "z": 1.7,
+     "farg": "#e8d0a8",
+     "lumen": 130,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#b8c4d0",
+    "#7a6a40",
+    1.05
+   ],
+   "dimma": [
+    "#c4c6be",
+    12,
+    60
+   ],
+   "himmel": [
+    "#8ea3b8",
+    "#d9cdb4"
+   ],
+   "utsikt": [
+    0,
+    30,
+    -1
+   ]
+  },
+  "krog": {
+   "ljud": "regn",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.0,
+     "z": 1.75,
+     "farg": "#ffb45c",
+     "lumen": 300,
+     "radie": 5,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": -1.1,
+     "y": 1.1,
+     "z": 1.7,
+     "farg": "#ffb45c",
+     "lumen": 300,
+     "radie": 4
+    },
+    {
+     "typ": "punkt",
+     "x": 1.1,
+     "y": 1.1,
+     "z": 1.7,
+     "farg": "#ffb45c",
+     "lumen": 300,
+     "radie": 4
+    },
+    {
+     "typ": "punkt",
+     "x": 0.3,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c89868",
+     "lumen": 130,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#6a6460",
+    "#6a4428",
+    0.5
+   ]
+  },
+  "vakt": {
+   "ljud": "hav",
+   "regn": -3.2,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "yta",
+     "x": 0,
+     "y": 2.6,
+     "z": 1.6,
+     "mot": [
+      0,
+      0.6,
+      0.8
+     ],
+     "farg": "#b4c8dc",
+     "lumen": 4600
+    },
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.0,
+     "z": 1.9,
+     "farg": "#ffc880",
+     "lumen": 420,
+     "radie": 5,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0.5,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#d0b890",
+     "lumen": 150,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#a4b6c8",
+    "#7a7464",
+    0.7
+   ],
+   "dimma": [
+    "#93a4b4",
+    14,
+    95
+   ],
+   "himmel": [
+    "#66798e",
+    "#a9b6c0"
+   ]
+  },
+  "butik": {
+   "ljud": "tyst",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.5,
+     "z": 2.4,
+     "farg": "#f4f0dc",
+     "lumen": 900,
+     "radie": 6,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    },
+    {
+     "typ": "punkt",
+     "x": -1.4,
+     "y": 1.4,
+     "z": 2.3,
+     "farg": "#f4f0dc",
+     "lumen": 320,
+     "radie": 5
+    }
+   ],
+   "omgivning": [
+    "#c8c8b8",
+    "#a08c60",
+    0.7
+   ]
+  },
+  "klinik": {
+   "ljud": "tyst",
+   "regn": -3.4,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.4,
+     "z": 2.3,
+     "farg": "#e8f4f4",
+     "lumen": 820,
+     "radie": 6,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    },
+    {
+     "typ": "yta",
+     "x": -1.0,
+     "y": 2.8,
+     "z": 1.6,
+     "mot": [
+      0.2,
+      1.0,
+      0.8
+     ],
+     "farg": "#c4d6e6",
+     "lumen": 2000
+    }
+   ],
+   "omgivning": [
+    "#c8d4d6",
+    "#a0a494",
+    0.72
+   ]
+  },
+  "gata": {
+   "ljud": "regn",
+   "regn": -0.4,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      0.1,
+      -0.46,
+      1.48
+     ],
+     [
+      0,
+      1.42,
+      1.06
+     ]
+    ],
+    "in_": [
+     [
+      1.2,
+      -1.2,
+      1.9
+     ],
+     [
+      -0.6,
+      5,
+      1.2
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "sol",
+     "x": -2.5,
+     "y": -1.5,
+     "z": 6,
+     "mot": [
+      0,
+      1.6,
+      0.6
+     ],
+     "farg": "#c4d2e2",
+     "lumen": 0.6,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": 1.3,
+     "y": 3.0,
+     "z": 2.9,
+     "farg": "#ffb050",
+     "lumen": 2600,
+     "radie": 9
+    },
+    {
+     "typ": "punkt",
+     "x": -3.05,
+     "y": 8.9,
+     "z": 2.9,
+     "farg": "#ffb050",
+     "lumen": 1100,
+     "radie": 8
+    },
+    {
+     "typ": "punkt",
+     "x": 0.3,
+     "y": -0.3,
+     "z": 1.8,
+     "farg": "#dcc8b0",
+     "lumen": 520,
+     "radie": 5
+    },
+    {
+     "typ": "punkt",
+     "x": -1.6,
+     "y": 2.6,
+     "z": 0.7,
+     "farg": "#ffd8a0",
+     "lumen": 240,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#3c4a66",
+    "#2c2a34",
+    0.62
+   ],
+   "dimma": [
+    "#1c2433",
+    6,
+    34
+   ],
+   "himmel": [
+    "#101624",
+    "#2a3446"
+   ]
+  },
+  "bibliotek": {
+   "ljud": "tyst",
+   "regn": -5.0,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.7,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 1.6,
+     "z": 2.5,
+     "farg": "#ffd49a",
+     "lumen": 820,
+     "radie": 7,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": -0.98,
+     "y": 0.76,
+     "z": 1.05,
+     "farg": "#ffc070",
+     "lumen": 130,
+     "radie": 2.5
+    },
+    {
+     "typ": "punkt",
+     "x": 0.35,
+     "y": -0.2,
+     "z": 1.6,
+     "farg": "#c8b090",
+     "lumen": 120,
+     "radie": 4
+    },
+    {
+     "typ": "yta",
+     "x": 0,
+     "y": 4.4,
+     "z": 1.8,
+     "mot": [
+      0,
+      1.2,
+      0.8
+     ],
+     "farg": "#b8c8da",
+     "lumen": 2600
+    }
+   ],
+   "omgivning": [
+    "#a8b0b4",
+    "#8a7048",
+    0.55
+   ]
+  },
+  "ishall": {
+   "ljud": "tyst",
+   "regn": false,
+   "person": {
+    "x": 0,
+    "y": 1.4,
+    "z": 0.74,
+    "rot": 0
+   },
+   "kamera": {
+    "intervju": [
+     [
+      -0.1,
+      -0.44,
+      1.44
+     ],
+     [
+      0,
+      1.38,
+      1.0
+     ]
+    ],
+    "in_": [
+     [
+      -1.0,
+      -1.0,
+      1.6
+     ],
+     [
+      0.2,
+      1.9,
+      1.05
+     ]
+    ]
+   },
+   "ljus": [
+    {
+     "typ": "punkt",
+     "x": 0,
+     "y": 2.5,
+     "z": 5.2,
+     "farg": "#dcecf4",
+     "lumen": 3600,
+     "radie": 12,
+     "skugga": true
+    },
+    {
+     "typ": "punkt",
+     "x": -5,
+     "y": 8,
+     "z": 5.4,
+     "farg": "#dcecf4",
+     "lumen": 2200,
+     "radie": 14
+    },
+    {
+     "typ": "punkt",
+     "x": 5,
+     "y": 8,
+     "z": 5.4,
+     "farg": "#dcecf4",
+     "lumen": 2200,
+     "radie": 14
+    },
+    {
+     "typ": "punkt",
+     "x": 0.3,
+     "y": -0.3,
+     "z": 1.7,
+     "farg": "#e0c8a0",
+     "lumen": 170,
+     "radie": 4
+    }
+   ],
+   "omgivning": [
+    "#b4c8d6",
+    "#a8bcc8",
+    0.8
+   ],
+   "dimma": [
+    "#8fa4b2",
+    10,
+    44
+   ],
+   "himmel": [
+    "#5a6a76",
+    "#8fa4b2"
+   ]
+  }
+ },
+ "story": {
+  "smastad": {
+   "ambulansbristen": "kok",
+   "biblioteksnedläggning": "bibliotek",
+   "bostadsbubblan": "kafe",
+   "branden_i_ladan": "gard",
+   "brandkårsutryckning": "kok",
+   "dopingskandal": "gard",
+   "döda_katten": "kontor",
+   "fabriksnedläggning": "fabrik",
+   "fackets_julbasar": "fabrik",
+   "flyktingmottagning": "gard",
+   "giftutsläpp": "klinik",
+   "hemlösa_hunden": "gard",
+   "hundutställning": "kafe",
+   "illegal_soptipp": "gard",
+   "ishallen": "ishall",
+   "jättepumpan": "gard",
+   "kommunens_julfest": "kontor",
+   "kyrkklockorna": "gard",
+   "kyrkkören": "kyrka",
+   "land_deal": "gard",
+   "lärarbrist": "skola",
+   "mill_accident": "sagverk",
+   "missing_girl": "kok",
+   "nya_parkeringen": "kontor",
+   "polisvåld": "kok",
+   "prästskandalen": "kyrka",
+   "sjukhus_vantetider": "kok",
+   "sjukskrivningarna": "kok",
+   "skolmaten": "skola",
+   "skolstrejken": "skola",
+   "smuggelsprit": "krog",
+   "strömavbrottet": "kontor",
+   "stöld_kommunförråd": "kontor",
+   "stöld_på_ica": "butik",
+   "telefonavlyssning": "gata",
+   "trafikolyckan": "gata",
+   "vargjakten": "redaktion",
+   "vattenläckan": "gata",
+   "vägbygget": "kontor",
+   "äldreboende_svält": "klinik"
+  },
+  "industristad": {
+   "arbetarbostader": "kok",
+   "asbestlarmet": "fabrik",
+   "bergstroms_konto": "kontor",
+   "bostadsbranden": "gata",
+   "brandovningen": "fabrik",
+   "brukets_vatten": "kok",
+   "bygglovet": "kontor",
+   "direktorsvillan": "kontor",
+   "dodsolyckan": "fabrik",
+   "dubbelagenten": "krog",
+   "fabrikslunchen": "kafe",
+   "fabriksvagen": "kontor",
+   "fackavgiften": "kafe",
+   "fackforradaren": "krog",
+   "fiskeklubben": "gard",
+   "forsakringsfusket": "klinik",
+   "giftigt_grundvatten": "gard",
+   "hamnens_hemlighet": "hamn",
+   "hamnkatten": "hamn",
+   "hamnutbyggnaden": "gard",
+   "idrottsplanen": "gata",
+   "invandrarbaracken": "gata",
+   "julbonusen": "kontor",
+   "kemikaliedumpen": "gata",
+   "kommunvalet": "kontor",
+   "kontorsfesten": "kontor",
+   "loneforhandlingen": "kontor",
+   "nattskiftet": "fabrik",
+   "osynliga_skadorna": "kok",
+   "pensionsranet": "kok",
+   "rostiga_racket": "fabrik",
+   "skolgarden": "gard",
+   "skolmaten_skandalen": "skola",
+   "soptippen": "kok",
+   "staldammen": "gard",
+   "strejkhotet": "fabrik",
+   "svarta_listan": "krog",
+   "tysta_dodsfall": "kok",
+   "varvsarbetarna": "hamn",
+   "veterandagen": "gata"
+  },
+  "kuststad": {
+   "apotekets_recept": "butik",
+   "avloppsroret": "butik",
+   "doktorns_journal": "klinik",
+   "farja_forsenad": "hamn",
+   "fiskarens_brev": "hamn",
+   "fiskarhustrun": "kok",
+   "fiskauktionen": "hamn",
+   "fiskfabriken": "fabrik",
+   "flyktingens_vittnesmal": "kyrka",
+   "forsakringsfusket": "kontor",
+   "forsakringshandlingarna": "kontor",
+   "forsvunna_loggboken": "gata",
+   "forsvunna_sjomannen": "kyrka",
+   "fyren_som_slocknat": "vakt",
+   "fyrmastaren": "vakt",
+   "hamnkattkolonin": "hamn",
+   "hamnlotsens_hemlighet": "vakt",
+   "hamnmastaren": "vakt",
+   "havsbiologen": "klinik",
+   "kassaboken": "gata",
+   "kommunradet": "gata",
+   "kustbevakningens_rapport": "gata",
+   "lindstroms_ode": "hamn",
+   "notchefen": "hamn",
+   "pastorns_vittnesmal": "kyrka",
+   "pensionaren": "kok",
+   "pensionatets_gastbok": "kafe",
+   "rederiets_reskontra": "gata",
+   "rivalen": "hamn",
+   "sekreterarens_varning": "kafe",
+   "sjomanshustrun": "kok",
+   "skeppsmekanikerns_ritningar": "fabrik",
+   "skroten": "hamn",
+   "smugglingsrutten": "krog",
+   "strandsatta_resenarerna": "krog",
+   "strejkhotet": "hamn",
+   "tonaret_pa_daack": "hamn",
+   "trasiga_naten": "hamn",
+   "tullkontrollanten": "kontor",
+   "vaderstationen": "vakt"
+  }
+ }
+}

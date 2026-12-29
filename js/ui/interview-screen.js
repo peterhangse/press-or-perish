@@ -490,7 +490,7 @@ function typewriteDialogue(container, speaker, text, type, onDone) {
     textEl.textContent = text;
     textEl.classList.remove('typewriter-cursor');
     Rum.prat(0);
-    if (Rum.aktiv) container.scrollTop = container.scrollHeight;
+    if (Rum.aktiv) { container.scrollTop = container.scrollHeight; container.classList.remove('typing'); }
     if (onDone) onDone();
     if (Rum.aktiv) container.scrollTop = container.scrollHeight;
   }
@@ -506,7 +506,9 @@ function typewriteDialogue(container, speaker, text, type, onDone) {
   // In 3D a tap on the conversation shows the whole line at once
   if (Rum.aktiv) setTimeout(() => container.addEventListener('click', finish), 50);
   rost.then((r) => {
-    if (r) step = Math.max(60, (r.d * 930) / words.length);
+    // The text keeps the pace of the original. The voice goes on beside it until the player asks the next question.
+    if (r) step = Math.min(125, Math.max(60, (r.d * 930) / words.length));
+    if (Rum.aktiv) container.classList.add('typing');
     nextWord();
   });
 }

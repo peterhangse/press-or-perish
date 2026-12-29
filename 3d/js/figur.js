@@ -16,6 +16,8 @@ export class Figur extends THREE.Group {
     const sep = (b, dz = 0) => { const m = mesh([{ ...b, rot: 0 }], b.x, b.y, b.z + dz, this.huvud); m.position.y = (NACKE - b.y) * u; m.userData = { x: m.position.x, y: m.position.y, rot: -b.rot * Math.PI / 180 }; m.castShadow = false; return m; };
     this.bryn = [part('browL')[0], part('browR')[0]].map(b => b && sep(b)); this.mun = sep(part('mouth')[0]); part('eye').forEach(b => sep(b)); this.pup = part('pupil').map(b => sep(b));
     const hud = part('head').slice().sort((a, b) => b.w * b.h - a.w * a.h)[0].c; this.lock = part('eye').map(e => { const m = sep({ ...e, w: e.w + .1, h: e.h * 1.1, z: e.z + .3, d: .2, c: hud, rot: 0 }); m.userData.h = e.h * u * 1.1; return m; });
+    // Trousers down to the floor, for those who stand outdoors. Behind a table they are never seen.
+    const kropp = part('body').slice().sort((a, b) => b.w * b.h - a.w * a.h)[0], ben = new THREE.Mesh(new RoundedBoxGeometry(kropp.w * u * .86, .78, kropp.d * u * .8, 2, .02), new THREE.MeshStandardMaterial({ color: new THREE.Color(kropp.c).multiplyScalar(.32), roughness: .9 })); ben.position.set((kropp.x - 7.5) * u, -.37, kropp.z * u - .01); ben.castShadow = ben.receiveShadow = true; this.add(ben);
     this.arm = new THREE.Group(); this.add(this.arm); this.hand = ['L', 'R'].map((s, i) => { const g = new THREE.Group(), bs = D.filter(b => (b.part === 'fore' || b.part === 'hand') && (i ? b.x > 7.5 : b.x < 7.5)); mesh(bs, 7.5, 18, 0, g); this.arm.add(g); return g; });
   }
   uttryck(n) { this.mal = this.moods[n] || this.moods.neutral; }
